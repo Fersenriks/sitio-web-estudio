@@ -20,8 +20,8 @@ const works = PROJECTS.slice(0, 3);
     <div class="glow glow-v" style="width:520px;height:520px;left:-220px;top:180px" aria-hidden="true"></div>
     <div class="glow glow-a" style="width:480px;height:600px;right:-200px;top:-80px" aria-hidden="true"></div>
 
-    <section class="container" style="padding-top:48px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;gap:56px">
-      <h1 class="d display-xl" style="text-align:center">Webs que<br /><span class="gt">traen clientes.</span></h1>
+    <section class="container intro" style="padding-top:48px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;gap:56px">
+      <h1 class="d display-xl" style="text-align:center">Webs que<br /><span class="gt gt-anim">traen clientes.</span></h1>
 
       <div class="hero-grid">
         <div class="hero-stats">
@@ -49,7 +49,7 @@ const works = PROJECTS.slice(0, 3);
           <p class="lead">Landing pages, webs corporativas, tiendas online y aplicaciones web llave en mano. Ves una demo gratuita antes de decidir.</p>
           <div class="row">
             <a href="/presupuesto/" class="btn btn-primary">Solicitar demo gratis</a>
-            <a href="/portfolio/" class="btn btn-outline">Proyectos ↗</a>
+            <a href="/portfolio/" class="btn btn-outline">Proyectos <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -80,7 +80,7 @@ const works = PROJECTS.slice(0, 3);
           <p class="lead" style="max-width:560px">Si tu web se hizo con el bono Kit Digital y no estás contento con lo que te aporta, la rediseñamos sin coste inicial. Solo pagas cuando la nueva web te convenza.</p>
           <div class="row">
             <a href="/servicios/rescate-web-kit-digital/#auditoria" class="btn btn-primary">Auditar mi web gratis</a>
-            <a href="/servicios/rescate-web-kit-digital/" class="btn btn-outline">Cómo funciona ↗</a>
+            <a href="/servicios/rescate-web-kit-digital/" class="btn btn-outline">Cómo funciona <span class="arr" aria-hidden="true">↗</span></a>
           </div>
           <p class="tiny subtle">Servicio independiente, no vinculado a Red.es ni al programa Kit Digital.</p>
         </div>
@@ -104,7 +104,7 @@ const works = PROJECTS.slice(0, 3);
     <div class="container">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px">
         <h2 class="d display-l" style="max-width:720px">Diseños que <span class="gt">puedes abrir</span></h2>
-        <a href="/portfolio/" class="btn btn-outline">Todos los proyectos ↗</a>
+        <a href="/portfolio/" class="btn btn-outline">Todos los proyectos <span class="arr" aria-hidden="true">↗</span></a>
       </div>
       <div class="grid">
         {works.map((w) => (
@@ -130,7 +130,7 @@ const works = PROJECTS.slice(0, 3);
           <li class="step"><span class="step-num">{s.num}</span><h3>{s.title}</h3><p>{s.text}</p></li>
         ))}
       </ol>
-      <p style="text-align:center;margin-top:48px"><a href="/proceso/" class="btn btn-outline">Ver el proceso completo ↗</a></p>
+      <p style="text-align:center;margin-top:48px"><a href="/proceso/" class="btn btn-outline">Ver el proceso completo <span class="arr" aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 

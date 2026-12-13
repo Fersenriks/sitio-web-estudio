@@ -6,7 +6,7 @@ const { title, description, updated } = Astro.props;
 ---
 <Base title={title} description={description} breadcrumbs={[{ name: title, href: Astro.url.pathname }]}>
   <section class="container page-hero" style="padding-bottom:32px">
-    <div class="stack">
+    <div class="stack intro">
       <Breadcrumbs items={[{ name: title }]} />
       <h1 class="d display-m">{title}</h1>
       <p class="lbl">Última actualización: {updated}</p>

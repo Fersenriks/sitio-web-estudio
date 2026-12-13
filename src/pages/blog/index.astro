@@ -15,7 +15,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('es-ES', { day: 'numer
 >
   <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
   <section class="container page-hero">
-    <div class="stack">
+    <div class="stack intro">
       <Breadcrumbs items={[{ name: 'Blog' }]} />
       <p class="lbl lbl-accent">Blog</p>
       <h1 class="d display-l">Guías <span class="gt">sin rodeos</span></h1>
@@ -29,7 +29,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('es-ES', { day: 'numer
           <span class="lbl"><time datetime={p.frontmatter.date}>{fmt(p.frontmatter.date)}</time></span>
           <h2 class="d" style="font-size:22px;font-weight:500;line-height:1.25">{p.frontmatter.title}</h2>
           <p class="muted" style="font-size:15px">{p.frontmatter.description}</p>
-          <span style="color:var(--amber);font-weight:600;margin-top:auto">Leer →</span>
+          <span style="color:var(--amber);font-weight:600;margin-top:auto">Leer <span class="arr" aria-hidden="true">→</span></span>
         </a>
       ))}
     </div>

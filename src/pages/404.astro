@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="Página no encontrada" description="La página que buscas no existe o ha cambiado de dirección." noindex>
   <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px" aria-hidden="true"></div>
-  <section class="container" style="padding:96px 24px 140px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
+  <section class="container intro" style="padding:96px 24px 140px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
     <span class="d gt" style="font-size:clamp(80px,14vw,160px);line-height:1">404</span>
     <h1 class="d heading">Esta página no existe</h1>
     <p class="lead">Puede que haya cambiado de dirección. Prueba desde el inicio o mira nuestros servicios.</p>
     <div class="row" style="justify-content:center">
       <a href="/" class="btn btn-primary">Ir al inicio</a>
-      <a href="/servicios/" class="btn btn-outline">Servicios ↗</a>
+      <a href="/servicios/" class="btn btn-outline">Servicios <span class="arr" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </Base>

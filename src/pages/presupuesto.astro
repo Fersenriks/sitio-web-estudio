@@ -12,7 +12,7 @@ import { LINKS } from '../config';
 >
   <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
   <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
-  <section class="container" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+  <section class="container intro" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
     <div class="stack" style="flex:1 1 420px">
       <Breadcrumbs items={[{ name: 'Presupuesto' }]} />
       <p class="lbl lbl-accent">Demo y presupuesto</p>
@@ -26,8 +26,8 @@ import { LINKS } from '../config';
         <li>Código, dominio y accesos a tu nombre</li>
       </ul>
       <div class="row">
-        <a href={LINKS.whatsapp('Hola, quiero una demo gratis de mi web')} class="btn btn-outline" target="_blank" rel="noopener">Prefiero WhatsApp ↗</a>
-        <a href={LINKS.telegram} class="btn btn-outline" target="_blank" rel="noopener">Telegram ↗</a>
+        <a href={LINKS.whatsapp('Hola, quiero una demo gratis de mi web')} class="btn btn-outline" target="_blank" rel="noopener">Prefiero WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
+        <a href={LINKS.telegram} class="btn btn-outline" target="_blank" rel="noopener">Telegram <span class="arr" aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div style="flex:1 1 480px"><ContactForm name="demo" title="Tu proyecto en un minuto" /></div>

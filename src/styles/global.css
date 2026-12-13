@@ -81,7 +81,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .split { display: flex; flex-wrap: wrap; gap: 56px; }
 .split > :first-child { flex: 1 1 320px; }
 .split > :last-child { flex: 2 1 560px; }
-.page-clip { position: relative; overflow: hidden; }
+.page-clip { position: relative; overflow-x: clip; }
 
 /* Luces */
 .glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.45; pointer-events: none; z-index: 0; }
@@ -101,10 +101,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 0 28px; border-radius: 999px;
   font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 0;
-  transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
   white-space: nowrap;
 }
-.btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--gradient); color: var(--on-accent); }
 .btn-primary:hover { color: var(--on-accent); filter: brightness(1.06); }
 .btn-white { background: #fff; color: var(--on-accent); }
@@ -116,7 +114,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pill-tag { display: inline-block; align-self: flex-start; border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* Cabecera */
-.site-header { position: relative; z-index: 20; }
+.site-header { position: sticky; top: 0; z-index: 40; }
+.site-header.scrolled { background: rgba(20, 20, 20, 0.72); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
+.site-header .container { transition: padding 0.3s; }
 .site-header .container { display: flex; align-items: center; gap: 24px; padding-top: 24px; padding-bottom: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
 .logo:hover { color: var(--text); }

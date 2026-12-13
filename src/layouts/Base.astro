@@ -2,6 +2,7 @@
 import '@fontsource-variable/unbounded/wght.css';
 import '@fontsource-variable/onest/wght.css';
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { BRAND, CONTACT, LINKS } from '../config';
@@ -73,6 +74,7 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
 <html lang="es">
 <head>
   <meta charset="utf-8" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
@@ -98,6 +100,7 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
   <script type="application/ld+json" set:html={JSON.stringify(allSchema)} />
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <a href="#main" class="skip-link">Saltar al contenido</a>
   <div class="page-clip">
     <Header />
@@ -127,5 +130,6 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
       bar.classList.remove('show');
     });
   </script>
+  <script>import '../scripts/motion.ts';</script>
 </body>
 </html>

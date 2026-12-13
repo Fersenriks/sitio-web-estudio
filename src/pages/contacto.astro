@@ -12,7 +12,7 @@ import { CONTACT, LINKS } from '../config';
 >
   <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
   <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
-  <section class="container" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+  <section class="container intro" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
     <div class="stack" style="flex:1 1 420px">
       <Breadcrumbs items={[{ name: 'Contacto' }]} />
       <p class="lbl lbl-accent">Contacto</p>
@@ -24,7 +24,7 @@ import { CONTACT, LINKS } from '../config';
           <span style="font-size:15px;font-weight:500">Respuesta en menos de 2 h ↗</span>
         </a>
         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-          <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-outline btn-lg" style="justify-content:flex-start">Telegram ↗</a>
+          <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-outline btn-lg" style="justify-content:flex-start">Telegram <span class="arr" aria-hidden="true">↗</span></a>
           <a href={LINKS.email} class="btn btn-outline btn-lg" style="justify-content:flex-start">Email</a>
         </div>
         <dl class="cdl">
