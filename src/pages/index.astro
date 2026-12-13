@@ -6,6 +6,7 @@ import ServiceCards from '../components/ServiceCards.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { HOME_FAQ, STEPS, PROJECTS } from '../data/content';
+import { withBase } from '../lib/url';
 import { faqSchema } from '../lib/schema';
 import { BRAND } from '../config';
 
@@ -110,7 +111,7 @@ const works = PROJECTS.slice(0, 3);
         {works.map((w) => (
           <a href="/portfolio/" class="card work-card">
             <div class="work-cover" style={`background:${w.cover}`}>
-              <div class="work-screen"><div style="height:12px;width:55%;background:#F2F0ED;border-radius:3px"></div><div style="height:7px;width:80%;background:rgba(255,255,255,.18);border-radius:3px"></div><div style="flex:1;background:rgba(255,255,255,.06);border-radius:8px;margin-top:6px"></div></div>
+              {w.image ? <img class="work-shot" src={withBase(w.image)} alt={`Diseño de ${w.title}`} width="800" height="600" loading="lazy" decoding="async" /> : <div class="work-screen"><div style="height:12px;width:55%;background:#F2F0ED;border-radius:3px"></div><div style="height:7px;width:80%;background:rgba(255,255,255,.18);border-radius:3px"></div><div style="flex:1;background:rgba(255,255,255,.06);border-radius:8px;margin-top:6px"></div></div>}
               <span class="work-badge">PDF{w.pages ? ` · ${w.pages} pág.` : ''}</span>
             </div>
             <span class="lbl" style="padding:0 10px">{w.type}</span>
@@ -161,6 +162,7 @@ const works = PROJECTS.slice(0, 3);
   .work-card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; padding: 14px 14px 24px; color: var(--text); }
   .work-card:hover { color: var(--text); border-color: var(--line-strong); }
   .work-cover { aspect-ratio: 4/3; border-radius: 12px; padding: 26px 26px 0; display: flex; align-items: flex-end; position: relative; }
+  .work-shot { display: block; width: 100%; height: 80%; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; }
   .work-screen { background: #141414; border-radius: 10px 10px 0 0; width: 100%; height: 80%; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
   .work-badge { position: absolute; top: 14px; right: 14px; background: #141414; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; }
   @media (max-width: 900px) {
