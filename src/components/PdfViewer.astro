@@ -82,7 +82,7 @@
     dl.href = pdf;
     $('.pdfv-loading').hidden = false;
     try {
-      doc = await pdfjs.getDocument(pdf).promise;
+      doc = await pdfjs.getDocument({ url: pdf }).promise;
       $('[data-pages]').textContent = String(doc.numPages);
       canvas.hidden = false;
       await render();
