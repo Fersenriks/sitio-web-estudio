@@ -1,0 +1,38 @@
+# Sitio web del estudio (Tesela, nombre de trabajo)
+
+Web estática en [Astro](https://astro.build): versión en español primero; EN/UK/RU se añadirán en `/en/`, `/uk/`, `/ru/` con `hreflang`.
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera dist/
+```
+
+## Dónde cambiar cada cosa
+
+| Qué | Archivo |
+| --- | --- |
+| Nombre, NIF, dirección, WhatsApp, Telegram, email | `src/config.ts` |
+| Servicios (textos, plazos, FAQ) | `src/data/services.ts` |
+| Portfolio, FAQ generales, pasos | `src/data/content.ts` |
+| Colores y estilos | `src/styles/global.css` |
+| Artículos del blog | `src/pages/blog/*.md` |
+| Textos legales | `src/pages/aviso-legal.astro`, `politica-de-*.astro` |
+
+### Añadir un proyecto al portfolio
+1. Copia el PDF a `public/portfolio/pdf/<nombre>.pdf`.
+2. En `src/data/content.ts`, rellena título, tipo, descripción, `pdf: '/portfolio/pdf/<nombre>.pdf'`, `pages` y pon `ready: true`.
+
+`public/portfolio/pdf/ejemplo.pdf` es solo un marcador para probar el visor.
+
+## Despliegue
+
+- **Netlify (producción):** conecta el repositorio; `netlify.toml` ya define build, cabeceras y redirecciones. Define `SITE_URL` con el dominio final. Los formularios usan Netlify Forms: activa las notificaciones por email en *Site settings → Forms*.
+- **GitHub Pages (vista previa):** `.github/workflows/pages.yml` publica cada push a `main` en `https://<usuario>.github.io/sitio-web-estudio/` con `robots.txt` en *Disallow*. Los formularios no envían en Pages (solo funcionan en Netlify).
+
+## SEO e IA
+- Schema.org: `ProfessionalService`, `WebSite`, `Service` (sin precios), `FAQPage`, `BreadcrumbList`, `HowTo`, `BlogPosting`.
+- `sitemap-index.xml`, `robots.txt` (permite bots de IA), `llms.txt`.
+- Bloque «En resumen» en cada página clave.

@@ -1,0 +1,19 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { BRAND } from '../config';
+---
+<Legal title="Política de cookies" description={`Qué cookies y tecnologías similares usa el sitio web de ${BRAND.name}.`} updated="13 de diciembre de 2026">
+  <h2>Qué usamos</h2>
+  <p>Este sitio no utiliza cookies de analítica, publicidad ni redes sociales. Las fuentes tipográficas se sirven desde nuestro propio servidor, sin conexiones a terceros.</p>
+  <table>
+    <thead><tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr></thead>
+    <tbody>
+      <tr><td>cookie-ok</td><td>Almacenamiento local, técnica</td><td>Recordar que has cerrado el aviso de cookies</td><td>Hasta que borres los datos del navegador</td></tr>
+    </tbody>
+  </table>
+  <p>Las tecnologías técnicas estrictamente necesarias están exentas de consentimiento según el artículo 22.2 de la LSSI-CE.</p>
+  <h2>Si añadimos analítica</h2>
+  <p>Si en el futuro incorporamos herramientas de analítica, actualizaremos esta política y te pediremos el consentimiento antes de activarlas.</p>
+  <h2>Cómo borrar los datos</h2>
+  <p>Puedes eliminar las cookies y el almacenamiento local desde la configuración de tu navegador.</p>
+</Legal>

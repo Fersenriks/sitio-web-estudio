@@ -1,0 +1,46 @@
+---
+import { BRAND, CONTACT, LINKS } from '../config';
+import { SERVICES } from '../data/services';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="glow glow-v" style="width:500px;height:300px;left:30%;bottom:-200px;opacity:.3" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="d gt" style="font-size:30px">{BRAND.name.toLowerCase()}</span>
+        <span class="subtle" style="line-height:1.6">Estudio de desarrollo web. Webs llave en mano para pymes y autónomos en España y Europa.</span>
+      </div>
+      <nav class="footer-col" aria-labelledby="f-serv">
+        <h2 id="f-serv">Servicios</h2>
+        {SERVICES.map((s) => <a href={`/servicios/${s.slug}/`}>{s.title}</a>)}
+        <a href="/servicios/rescate-web-kit-digital/">Rescate web Kit Digital</a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-est">
+        <h2 id="f-est">Estudio</h2>
+        <a href="/portfolio/">Portfolio</a>
+        <a href="/proceso/">Proceso</a>
+        <a href="/sobre-nosotros/">Sobre nosotros</a>
+        <a href="/blog/">Blog</a>
+        <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+        <a href="/presupuesto/">Pedir presupuesto</a>
+      </nav>
+      <div class="footer-col">
+        <h2>Contacto</h2>
+        <a href={LINKS.whatsapp()} rel="noopener" target="_blank">WhatsApp</a>
+        <a href={LINKS.telegram} rel="noopener" target="_blank">Telegram</a>
+        <a href={LINKS.email}>{CONTACT.email}</a>
+        <span class="subtle">{CONTACT.hours}</span>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© {year} {BRAND.name}</span>
+      <a href="/politica-de-privacidad/">Política de privacidad</a>
+      <a href="/politica-de-cookies/">Cookies</a>
+      <a href="/aviso-legal/">Aviso legal</a>
+      <a href="/sitemap-index.xml">Mapa del sitio</a>
+    </div>
+  </div>
+</footer>

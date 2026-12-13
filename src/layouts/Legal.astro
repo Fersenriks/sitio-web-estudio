@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+<Base title={title} description={description} breadcrumbs={[{ name: title, href: Astro.url.pathname }]}>
+  <section class="container page-hero" style="padding-bottom:32px">
+    <div class="stack">
+      <Breadcrumbs items={[{ name: title }]} />
+      <h1 class="d display-m">{title}</h1>
+      <p class="lbl">Última actualización: {updated}</p>
+      <p class="note">Borrador. Los datos entre corchetes se completarán cuando el titular esté dado de alta como autónomo. Recomendamos que un profesional revise estos textos antes del lanzamiento.</p>
+    </div>
+  </section>
+  <section class="container section-tight"><div class="prose"><slot /></div></section>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Summary from '../components/Summary.astro';
+import { LINKS } from '../config';
+---
+<Base
+  title="Solicitar demo gratis y presupuesto de tu web"
+  description="Cuéntanos qué necesitas: en 48 h te enseñamos una demo gratuita de tu web y un presupuesto a medida, cerrado y sin compromiso."
+  breadcrumbs={[{ name: 'Presupuesto', href: '/presupuesto/' }]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
+  <section class="container" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <div class="stack" style="flex:1 1 420px">
+      <Breadcrumbs items={[{ name: 'Presupuesto' }]} />
+      <p class="lbl lbl-accent">Demo y presupuesto</p>
+      <h1 class="d" style="font-size:clamp(34px,5vw,50px);line-height:1.1;letter-spacing:-0.03em">Solicita tu <span class="gt">demo gratis</span></h1>
+      <p class="lead">Cuéntanos qué necesitas: en 48 h te enseñamos una demo de tu web y un presupuesto a medida. Sin compromiso.</p>
+      <Summary>no publicamos tarifas porque cada web es distinta. Tras una conversación corta preparamos una demo visual gratuita en 48 h y un presupuesto cerrado que no cambia durante el proyecto.</Summary>
+      <ul class="checks">
+        <li>Demo visual de tu web en 48 h, gratis</li>
+        <li>Presupuesto cerrado antes de empezar</li>
+        <li>Plazos claros: landing en 3–5 días</li>
+        <li>Código, dominio y accesos a tu nombre</li>
+      </ul>
+      <div class="row">
+        <a href={LINKS.whatsapp('Hola, quiero una demo gratis de mi web')} class="btn btn-outline" target="_blank" rel="noopener">Prefiero WhatsApp ↗</a>
+        <a href={LINKS.telegram} class="btn btn-outline" target="_blank" rel="noopener">Telegram ↗</a>
+      </div>
+    </div>
+    <div style="flex:1 1 480px"><ContactForm name="demo" title="Tu proyecto en un minuto" /></div>
+  </section>
+</Base>

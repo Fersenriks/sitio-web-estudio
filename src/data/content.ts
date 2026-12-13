@@ -1,0 +1,67 @@
+import type { Faq } from './services';
+
+export const MARQUEE = [
+  'Landing pages',
+  'Webs corporativas',
+  'Tiendas online',
+  'Aplicaciones web',
+  'Rescate Kit Digital',
+  'SEO',
+  'Demo en 48 h',
+];
+
+export const STEPS = [
+  { num: '01', title: 'Mensaje y objetivos', text: 'Nos escribes por WhatsApp, Telegram o email: objetivos y referencias. Resultado: un briefing claro.' },
+  { num: '02', title: 'Demo gratuita en 48 h', text: 'Ves la estructura y el estilo de tu web antes de pagar nada.' },
+  { num: '03', title: 'Diseño y desarrollo', text: 'Presupuesto cerrado, diseño para tu aprobación, maquetación y formularios.' },
+  { num: '04', title: 'Lanzamiento y SEO', text: 'Publicación, dominio, analítica, SEO técnico y entrega de accesos.' },
+];
+
+export const HOME_FAQ: Faq[] = [
+  { q: '¿Cuánto cuesta una web?', a: 'Cada proyecto es distinto, así que preparamos un presupuesto a medida tras una breve conversación o una demo. El precio queda cerrado antes de empezar.' },
+  { q: '¿Cuánto tarda el desarrollo?', a: 'Una landing, 3–5 días laborables. Una web corporativa, 1–2 semanas; una tienda online, 2–3 semanas; una aplicación web, desde 3 semanas.' },
+  { q: '¿Qué necesitas de mí para empezar?', a: 'Una conversación corta, tu logo y textos si los tienes. Si no, te ayudamos a prepararlos.' },
+  { q: '¿La web será mía?', a: 'Sí. Código, dominio, hosting y todos los accesos son tuyos tras el pago.' },
+  { q: 'Mi web es del Kit Digital y no me convence. ¿Podéis ayudar?', a: 'Sí. La auditamos gratis y la rediseñamos sin coste inicial; solo pagas cuando estés contento con el resultado.' },
+  { q: '¿Hacéis posicionamiento?', a: 'Hacemos SEO técnico en el lanzamiento y ofrecemos mantenimiento mensual: velocidad, analítica y contenido.' },
+];
+
+export const EXTRA_FAQ: Faq[] = [
+  { q: '¿Qué es la demo gratuita?', a: 'Una primera versión visual de tu web (estructura y estilo) que preparamos en 48 h para que decidas con algo concreto delante. No tiene coste ni compromiso.' },
+  { q: '¿Cómo se paga?', a: 'Normalmente un anticipo al aprobar el presupuesto y el resto al lanzar la web. En el programa de rescate Kit Digital no hay anticipo.' },
+  { q: '¿Trabajáis con clientes fuera de España?', a: 'Sí. Trabajamos en remoto con clientes de España y del resto de Europa, en español, inglés, ucraniano o ruso.' },
+  { q: '¿Emitís factura?', a: 'Sí, emitimos factura con IVA.' },
+  { q: '¿Qué pasa después del lanzamiento?', a: 'Te entregamos todos los accesos. Si quieres, seguimos con un plan de mantenimiento mensual sin permanencia.' },
+  { q: '¿Mi web aparecerá en ChatGPT o Perplexity?', a: 'Preparamos cada web para que los asistentes de IA la entiendan: datos estructurados, textos claros, preguntas frecuentes y archivo llms.txt.' },
+];
+
+export const KIT_FAQ: Faq[] = [
+  { q: '¿De verdad es gratis?', a: 'La auditoría y el rediseño no tienen coste inicial. Solo pagas cuando estés contento con cómo funciona la nueva web.' },
+  { q: '¿Para quién es?', a: 'Para negocios que hicieron su web con el Kit Digital y no están contentos con el resultado: pocas visitas, pocos contactos o una web que no les representa.' },
+  { q: '¿Pierdo algo de mi Kit Digital?', a: 'No. Es un servicio independiente; tu web y tu dominio siguen siendo tuyos.' },
+  { q: '¿Y si no me convence?', a: 'Si la nueva web no te convence, no pagas por el rediseño.' },
+  { q: '¿Cuánto tarda?', a: 'La auditoría, 48 h; la nueva web suele estar lista en 1–2 semanas.' },
+];
+
+// Portfolio: de momento son marcadores. Para añadir un proyecto real:
+// 1) sube el PDF a public/portfolio/pdf/<slug>.pdf
+// 2) rellena sus datos y pon `ready: true`.
+export type Project = {
+  slug: string;
+  title: string;
+  type: 'Landing page' | 'Web corporativa' | 'Tienda online' | 'Aplicación web';
+  summary: string;
+  pages: number | null;
+  pdf: string | null;
+  cover: string; // fondo de la tarjeta
+  ready: boolean;
+};
+
+export const PROJECTS: Project[] = [
+  { slug: 'proyecto-1', title: '[Proyecto 1] — landing de clínica', type: 'Landing page', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.] El PDF actual es un ejemplo para probar el visor.', pages: 4, pdf: '/portfolio/pdf/ejemplo.pdf', cover: 'linear-gradient(135deg,#EC4F8A,#F59A2F)', ready: false },
+  { slug: 'proyecto-2', title: '[Proyecto 2] — web de constructora', type: 'Web corporativa', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: '#2A2A2A', ready: false },
+  { slug: 'proyecto-3', title: '[Proyecto 3] — tienda de ropa', type: 'Tienda online', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: 'linear-gradient(135deg,#6B2A7A,#EC4F8A)', ready: false },
+  { slug: 'proyecto-4', title: '[Proyecto 4] — área de cliente', type: 'Aplicación web', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: '#2A2A2A', ready: false },
+  { slug: 'proyecto-5', title: '[Proyecto 5] — landing de curso', type: 'Landing page', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: '#2A2A2A', ready: false },
+  { slug: 'proyecto-6', title: '[Proyecto 6] — web de restaurante', type: 'Web corporativa', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: 'linear-gradient(135deg,#EC4F8A,#F59A2F)', ready: false },
+];

@@ -1,0 +1,16 @@
+---
+import { ALL_SERVICE_CARDS } from '../data/services';
+interface Props { exclude?: string; headingLevel?: 'h2' | 'h3' }
+const { exclude } = Astro.props;
+const cards = ALL_SERVICE_CARDS.filter((c) => c.slug !== exclude);
+---
+<div class="grid">
+  {cards.map((s) => (
+    <a href={`/servicios/${s.slug}/`} class="card svc-card">
+      <div class="top"><span class="d gt" style="font-size:15px">{s.num}</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <h3>{s.title}</h3>
+      <p>{s.short}</p>
+      <div class="foot"><span class="cta">{s.cta}</span><span class="time">{s.time}</span></div>
+    </a>
+  ))}
+</div>

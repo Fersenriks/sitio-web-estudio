@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Summary from '../components/Summary.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const steps = [
+  { n: '01', t: 'Mensaje y objetivos', time: 'Día 0', d: 'Nos escribes por WhatsApp, Telegram o email. Una conversación corta sobre tu negocio, tus clientes y qué debe conseguir la web.', out: 'Briefing de una página' },
+  { n: '02', t: 'Demo gratuita', time: '48 h', d: 'Preparamos la estructura y el estilo visual de tu web para que decidas con algo concreto delante.', out: 'Demo visual + presupuesto cerrado' },
+  { n: '03', t: 'Diseño', time: '1–5 días', d: 'Diseñamos todas las pantallas para escritorio y móvil. Las revisas en PDF y nos dices qué cambiar.', out: 'Diseño aprobado' },
+  { n: '04', t: 'Desarrollo', time: '2–15 días', d: 'Maquetamos, conectamos formularios y mensajería, configuramos SEO técnico, velocidad y analítica.', out: 'Web en un enlace de prueba' },
+  { n: '05', t: 'Lanzamiento', time: '1 día', d: 'Publicamos en tu dominio con SSL, damos de alta Search Console y te entregamos todos los accesos.', out: 'Web publicada y accesos' },
+  { n: '06', t: 'Después', time: 'Opcional', d: 'Mantenimiento mensual sin permanencia: cambios, copias, SEO y un informe claro de resultados.', out: 'Informe mensual' },
+];
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Cómo trabajamos una web, del primer mensaje al lanzamiento',
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.t, text: s.d })),
+};
+---
+<Base
+  title="Proceso: cómo trabajamos tu web paso a paso"
+  description="Del primer mensaje al lanzamiento: briefing, demo gratuita en 48 h, diseño, desarrollo, publicación y mantenimiento. Plazos y entregables en cada paso."
+  breadcrumbs={[{ name: 'Proceso', href: '/proceso/' }]}
+  schema={[howTo]}
+>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
+  <section class="container page-hero">
+    <div class="stack">
+      <Breadcrumbs items={[{ name: 'Proceso' }]} />
+      <p class="lbl lbl-accent">Proceso</p>
+      <h1 class="d display-l">Del primer mensaje <span class="gt">al lanzamiento</span></h1>
+      <p class="lead">Pasos cortos, plazos claros y un entregable concreto en cada uno. Siempre sabes en qué punto está tu web.</p>
+      <Summary>el proceso tiene seis pasos: briefing, demo gratuita en 48 h, diseño, desarrollo, lanzamiento y mantenimiento opcional. Una landing completa suele estar lista en 3–5 días laborables.</Summary>
+    </div>
+  </section>
+  <section class="section-tight">
+    <ol class="container" style="list-style:none;display:flex;flex-direction:column;gap:16px">
+      {steps.map((s) => (
+        <li class="card pstep">
+          <span class="d gt" style="font-size:40px">{s.n}</span>
+          <div style="display:flex;flex-direction:column;gap:8px;flex:1 1 360px">
+            <h2 class="d" style="font-size:24px;font-weight:500">{s.t}</h2>
+            <p class="muted">{s.d}</p>
+          </div>
+          <dl class="pfacts">
+            <div><dt class="lbl">Plazo</dt><dd>{s.time}</dd></div>
+            <div><dt class="lbl">Resultado</dt><dd>{s.out}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .pstep { padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-start; }
+  .pfacts { margin: 0; display: flex; flex-direction: column; gap: 10px; flex: 0 1 260px; }
+  .pfacts dd { margin: 2px 0 0; font-weight: 600; }
+</style>

@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Summary from '../../components/Summary.astro';
+import FaqList from '../../components/FaqList.astro';
+import KitForm from '../../components/KitForm.astro';
+import { KIT_FAQ } from '../../data/content';
+import { faqSchema, serviceSchema } from '../../lib/schema';
+import { BRAND, LINKS } from '../../config';
+
+const site = Astro.site!;
+const path = '/servicios/rescate-web-kit-digital/';
+const pains = [
+  { big: '0', t: 'Visitas', d: 'La web existe, pero casi nadie la encuentra.' },
+  { big: '0', t: 'Llamadas o formularios', d: 'Los pocos que entran se van sin contactar.' },
+  { big: 'p. 5+', t: 'En Google', d: 'No apareces cuando buscan tu servicio en tu zona.' },
+  { big: '6 s', t: 'Carga en móvil', d: 'Lenta y difícil de usar desde el teléfono.' },
+  { big: '1:1', t: 'Plantilla genérica', d: 'Igual que la de cientos de negocios.' },
+  { big: '?', t: 'Sin datos', d: 'No sabes qué funciona ni qué no.' },
+];
+const steps = [
+  { n: '01', t: 'Auditoría gratuita', d: 'En 48 h revisamos tráfico, velocidad, SEO y conversión.' },
+  { n: '02', t: 'Plan y demo', d: 'Te enseñamos cómo quedará la nueva web antes de tocar nada.' },
+  { n: '03', t: 'Rediseño sin coste', d: 'Nueva web rápida y optimizada, lista en 1–2 semanas.' },
+  { n: '04', t: 'Pagas si te convence', d: 'Pagas cuando estés contento con cómo funciona la nueva web.' },
+];
+const summary = 'si tu web se hizo con el bono Kit Digital y no estás satisfecho con el resultado, hacemos una auditoría gratuita en 48 h y la rediseñamos sin coste inicial. Solo pagas cuando la nueva web te convenza. Servicio independiente, no vinculado a Red.es.';
+---
+<Base
+  title="Rescate web Kit Digital: rediseño sin coste inicial"
+  description="¿Tu web del Kit Digital no trae clientes? Auditoría gratuita en 48 h y rediseño sin coste inicial: pagas solo cuando la nueva web te convenza."
+  breadcrumbs={[{ name: 'Servicios', href: '/servicios/' }, { name: 'Rescate web Kit Digital', href: path }]}
+  schema={[serviceSchema({ name: 'Rescate web Kit Digital', description: summary, url: new URL(path, site).href, site }), faqSchema(KIT_FAQ)]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px" aria-hidden="true"></div>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px" aria-hidden="true"></div>
+
+  <section class="container" style="padding-top:32px;padding-bottom:96px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
+    <Breadcrumbs items={[{ name: 'Servicios', href: '/servicios/' }, { name: 'Rescate web Kit Digital' }]} />
+    <span class="pill-tag" style="align-self:center">Rescate web · Kit Digital</span>
+    <h1 class="d" style="font-size:clamp(36px,6vw,64px);line-height:1.06;letter-spacing:-0.03em;max-width:1000px">Tu web del Kit Digital, <span class="gt">rediseñada gratis</span></h1>
+    <p class="lead" style="max-width:700px">¿Hiciste tu web con el bono Kit Digital y no te aporta visitas, llamadas ni clientes? La auditamos y la rediseñamos sin coste inicial. Solo pagas cuando la nueva web te convenza.</p>
+    <div class="row" style="justify-content:center">
+      <a href="#auditoria" class="btn btn-primary btn-lg">Auditar mi web gratis</a>
+      <a href={LINKS.whatsapp('Hola, mi web es del Kit Digital y quiero la auditoría gratuita')} class="btn btn-outline btn-lg" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div>
+    <ul class="row small muted" style="list-style:none;padding:0;gap:28px;justify-content:center"><li>✓ 0 € por adelantado</li><li>✓ Auditoría en 48 h</li><li>✓ Pagas si te convence</li></ul>
+    <div style="text-align:left"><Summary>{summary}</Summary></div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="d display-m" style="text-align:center;margin-bottom:48px">¿Te <span class="gt">suena</span>?</h2>
+      <div class="grid-4" style="gap:16px">
+        {pains.map((p) => (
+          <div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+            <span class="d gt" style="font-size:28px">{p.big}</span>
+            <span style="font-size:17px;font-weight:600">{p.t}</span>
+            <span class="muted" style="font-size:15px;line-height:1.55">{p.d}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="glow glow-a" style="width:500px;height:400px;right:-200px;top:-120px;opacity:.3" aria-hidden="true"></div>
+    <div class="container" style="padding-top:96px;padding-bottom:96px">
+      <h2 class="d display-m" style="text-align:center;margin-bottom:56px">Cómo <span class="gt">funciona</span></h2>
+      <ol class="grid-4" style="list-style:none;padding:0">
+        {steps.map((st) => <li class="step"><span class="step-num">{st.n}</span><h3>{st.t}</h3><p>{st.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+      <div class="card" style="flex:1 1 440px;padding:36px;display:flex;flex-direction:column;gap:16px">
+        <span class="lbl subtle">Antes</span>
+        <h3 class="d" style="font-size:26px;font-weight:500">Web de plantilla</h3>
+        <ul class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5"><li>Textos genéricos que no explican qué haces</li><li>Sin botón de llamada ni WhatsApp visibles</li><li>Lenta en móvil, invisible en Google</li><li>Nadie mide visitas ni contactos</li></ul>
+      </div>
+      <div class="card" style="flex:1 1 440px;padding:36px;display:flex;flex-direction:column;gap:16px;border-color:rgba(245,154,47,.45);position:relative;overflow:hidden">
+        <div class="glow glow-a" style="width:300px;height:240px;right:-100px;bottom:-120px;opacity:.5" aria-hidden="true"></div>
+        <span class="lbl gt z">Después</span>
+        <h3 class="d z" style="font-size:26px;font-weight:500">Web que trabaja para ti</h3>
+        <ul class="checks z" style="font-size:15px;line-height:1.5"><li>Mensaje claro y oferta en la primera pantalla</li><li>Llamada, WhatsApp y formulario a un toque</li><li>Rápida, con SEO local y ficha de Google</li><li>Analítica: sabes cuántos clientes llegan</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <h2 class="d display-m">Preguntas sobre el <span class="gt">rescate</span></h2>
+      <FaqList items={KIT_FAQ} />
+    </div>
+  </section>
+
+  <section id="auditoria" class="section-tight">
+    <div class="container">
+      <div class="panel" style="padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+        <div class="glow glow-v" style="width:420px;height:320px;left:-140px;top:-140px;opacity:.6" aria-hidden="true"></div>
+        <div class="z" style="flex:1 1 400px;display:flex;flex-direction:column;gap:16px">
+          <h2 class="d" style="font-size:clamp(30px,4vw,40px);line-height:1.1">Pide tu <span class="gt">auditoría gratis</span></h2>
+          <p class="lead">Déjanos la dirección de tu web. En 48 h te enviamos qué falla y cómo lo arreglamos.</p>
+          <p class="tiny subtle">Servicio independiente de {BRAND.name}, no vinculado a Red.es ni al programa Kit Digital. Condiciones concretas en la propuesta de cada proyecto.</p>
+        </div>
+        <KitForm />
+      </div>
+    </div>
+  </section>
+</Base>
