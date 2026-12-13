@@ -54,11 +54,12 @@ export type Project = {
   pages: number | null;
   pdf: string | null;
   cover: string; // fondo de la tarjeta
+  image?: string; // captura de la portada del diseño (opcional)
   ready: boolean;
 };
 
 export const PROJECTS: Project[] = [
-  { slug: 'proyecto-1', title: '[Proyecto 1] — landing de clínica', type: 'Landing page', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.] El PDF actual es un ejemplo para probar el visor.', pages: 4, pdf: '/portfolio/pdf/ejemplo.pdf', cover: 'linear-gradient(135deg,#EC4F8A,#F59A2F)', ready: false },
+  { slug: 'handyman-valencia', title: 'Toni Ferrer — manitas en Valencia', type: 'Web corporativa', summary: 'Concepto de diseño: web de 3 páginas para un manitas a domicilio. Urgencias en menos de 60 min, «manitas por un día» con planes cerrados y contacto directo por teléfono y WhatsApp. ES / EN, pensada para móvil.', pages: 3, pdf: '/portfolio/pdf/handyman-valencia.pdf', cover: '#FF5A1F', image: '/portfolio/covers/handyman-valencia.jpg', ready: true },
   { slug: 'proyecto-2', title: '[Proyecto 2] — web de constructora', type: 'Web corporativa', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: '#2A2A2A', ready: false },
   { slug: 'proyecto-3', title: '[Proyecto 3] — tienda de ropa', type: 'Tienda online', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: 'linear-gradient(135deg,#6B2A7A,#EC4F8A)', ready: false },
   { slug: 'proyecto-4', title: '[Proyecto 4] — área de cliente', type: 'Aplicación web', summary: '[Dos líneas sobre el cliente, el objetivo y el resultado.]', pages: null, pdf: null, cover: '#2A2A2A', ready: false },

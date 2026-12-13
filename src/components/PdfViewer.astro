@@ -56,7 +56,11 @@
     const base = p.getViewport({ scale: 1 });
     const fit = (stage.clientWidth - 32) / base.width;
     const scale = fit * (zoom / 100);
-    const dpr = window.devicePixelRatio || 1;
+    // Las páginas largas (webs completas) pueden superar el límite de tamaño de canvas
+    // (≈16,7 Mpx en Safari/iOS): bajamos la densidad lo justo para no pasarnos.
+    const MAX_PX = 16_000_000;
+    const css = base.width * scale * base.height * scale;
+    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, Math.sqrt(MAX_PX / css)));
     const vp = p.getViewport({ scale: scale * dpr });
     canvas.width = vp.width;
     canvas.height = vp.height;
