@@ -1,5 +1,8 @@
 ---
 // Visor de PDF en un <dialog>. Se abre desde cualquier botón con data-pdf-open.
+import { langOf, UI } from '../i18n';
+const lang = langOf(Astro.url);
+const t = UI[lang].pdf;
 ---
 <dialog class="pdfv" aria-labelledby="pdfv-title">
   <div class="pdfv-box">
@@ -9,25 +12,25 @@
         <span class="lbl pdfv-tags" style="font-size:11px"></span>
       </div>
       <div class="pdfv-group">
-        <button type="button" class="pdfv-btn" data-act="prev" aria-label="Página anterior">‹</button>
+        <button type="button" class="pdfv-btn" data-act="prev" aria-label={t.prev}>‹</button>
         <span class="pdfv-count" aria-live="polite"><span data-page>1</span> / <span data-pages>–</span></span>
-        <button type="button" class="pdfv-btn" data-act="next" aria-label="Página siguiente">›</button>
+        <button type="button" class="pdfv-btn" data-act="next" aria-label={t.next}>›</button>
       </div>
       <div class="pdfv-group">
-        <button type="button" class="pdfv-btn" data-act="out" aria-label="Reducir">−</button>
+        <button type="button" class="pdfv-btn" data-act="out" aria-label={t.out}>−</button>
         <span class="pdfv-count"><span data-zoom>100</span>%</span>
-        <button type="button" class="pdfv-btn" data-act="in" aria-label="Ampliar">+</button>
+        <button type="button" class="pdfv-btn" data-act="in" aria-label={t.in}>+</button>
       </div>
-      <button type="button" class="pdfv-close" data-act="close" aria-label="Cerrar">×</button>
+      <button type="button" class="pdfv-close" data-act="close" aria-label={t.close}>×</button>
     </div>
     <div class="pdfv-stage">
-      <canvas aria-label="Página del diseño"></canvas>
-      <p class="pdfv-empty muted" hidden>El diseño de este proyecto se publicará pronto. Mientras tanto, pide una demo de tu web: es gratis.</p>
-      <p class="pdfv-loading muted" hidden>Cargando…</p>
+      <canvas aria-label={t.canvas}></canvas>
+      <p class="pdfv-empty muted" hidden>{t.empty}</p>
+      <p class="pdfv-loading muted" hidden>{t.loading}</p>
     </div>
     <div class="pdfv-foot">
       <span class="small muted pdfv-summary"></span>
-      <a href="/presupuesto/" class="btn btn-primary" style="min-height:44px">Solicitar demo</a>
+      <a href={lang === 'en' ? '/en/free-demo/' : '/presupuesto/'} class="btn btn-primary" style="min-height:44px">{t.cta}</a>
     </div>
   </div>
 </dialog>

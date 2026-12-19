@@ -1,6 +1,13 @@
 ---
 import { BRAND, CONTACT, LINKS } from '../config';
 import { SERVICES } from '../data/services';
+import { SERVICES_EN } from '../data/services.en';
+import { langOf, UI } from '../i18n';
+const lang = langOf(Astro.url);
+const t = UI[lang];
+const services = lang === 'en' ? SERVICES_EN : SERVICES;
+const svcBase = lang === 'en' ? '/en/services/' : '/servicios/';
+const kitHref = lang === 'en' ? '/en/services/kit-digital-website-rescue/' : '/servicios/rescate-web-kit-digital/';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -9,38 +16,31 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div class="footer-col">
         <span class="d gt" style="font-size:30px">{BRAND.name.toLowerCase()}</span>
-        <span class="subtle" style="line-height:1.6">Estudio de desarrollo web. Webs llave en mano para pymes y autónomos en España y Europa.</span>
+        <span class="subtle" style="line-height:1.6">{t.footerAbout}</span>
       </div>
       <nav class="footer-col" aria-labelledby="f-serv">
-        <h2 id="f-serv">Servicios</h2>
-        {SERVICES.map((s) => <a href={`/servicios/${s.slug}/`}>{s.title}</a>)}
-        <a href="/servicios/rescate-web-kit-digital/">Rescate web Kit Digital</a>
+        <h2 id="f-serv">{t.footerServices}</h2>
+        {services.map((s) => <a href={`${svcBase}${s.slug}/`}>{s.title}</a>)}
+        <a href={kitHref}>{t.kitRescue}</a>
       </nav>
       <nav class="footer-col" aria-labelledby="f-est">
-        <h2 id="f-est">Estudio</h2>
-        <a href="/portfolio/">Portfolio</a>
-        <a href="/proceso/">Proceso</a>
-        <a href="/sobre-nosotros/">Sobre nosotros</a>
-        <a href="/blog/">Blog</a>
-        <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
-        <a href="/presupuesto/">Pedir presupuesto</a>
+        <h2 id="f-est">{t.footerStudio}</h2>
+        {t.footerLinks.map(([href, label]) => <a href={href}>{label}</a>)}
       </nav>
       <div class="footer-col">
-        <h2>Contacto</h2>
-        <a href={LINKS.whatsapp()} rel="noopener" target="_blank">WhatsApp</a>
+        <h2>{t.footerContact}</h2>
+        <a href={LINKS.whatsapp(t.waText)} rel="noopener" target="_blank">WhatsApp</a>
         <a href={LINKS.telegram} rel="noopener" target="_blank">Telegram</a>
         <a href={LINKS.email}>{CONTACT.email}</a>
-        <span class="subtle">{CONTACT.hours}</span>
+        <span class="subtle">{t.hours}</span>
       </div>
     </div>
   </div>
   <div class="container">
     <div class="footer-bottom">
       <span>© {year} {BRAND.name}</span>
-      <a href="/politica-de-privacidad/">Política de privacidad</a>
-      <a href="/politica-de-cookies/">Cookies</a>
-      <a href="/aviso-legal/">Aviso legal</a>
-      <a href="/sitemap-index.xml">Mapa del sitio</a>
+      {t.legalLinks.map(([href, label]) => <a href={href}>{label}</a>)}
+      <a href="/sitemap-index.xml">{t.sitemap}</a>
     </div>
   </div>
 </footer>
