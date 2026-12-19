@@ -25,7 +25,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('es-ES', { day: 'numer
   <section class="section-tight">
     <div class="container grid">
       {posts.map((p) => (
-        <a href={p.url + '/'} class="card pad post">
+        <a href={p.url.replace(/\/?$/, '/')} class="card pad post">
           <span class="lbl"><time datetime={p.frontmatter.date}>{fmt(p.frontmatter.date)}</time></span>
           <h2 class="d" style="font-size:22px;font-weight:500;line-height:1.25">{p.frontmatter.title}</h2>
           <p class="muted" style="font-size:15px">{p.frontmatter.description}</p>

@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/Post.astro
 title: 'How much does a website cost in Spain? What drives the price'
+seoTitle: 'How much does a website cost in Spain?'
 description: 'What determines the price of a website: type of site, design, copy, features, languages and maintenance. And how to ask for a quote that will not change.'
 date: '2026-12-13'
 summary: 'the price of a website depends mainly on its type (landing page, business website, store or app), whether the design is custom, who writes the copy and which integrations you need. The most reliable way to find out is to ask for a demo and a fixed quote.'

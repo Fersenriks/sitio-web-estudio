@@ -1,7 +1,8 @@
 ---
 layout: ../../layouts/Post.astro
 title: '¿Cuánto cuesta una web en España? Qué influye en el precio'
-description: 'Qué factores determinan el precio de una página web: tipo de web, diseño, textos, funcionalidades, idiomas y mantenimiento. Y cómo pedir un presupuesto que no cambie.'
+seoTitle: '¿Cuánto cuesta una web en España? Qué influye'
+description: 'Qué determina el precio de una página web: tipo de web, diseño, textos, funcionalidades, idiomas y mantenimiento. Y cómo pedir un presupuesto cerrado.'
 date: '2026-12-13'
 summary: 'el precio de una web depende sobre todo del tipo (landing, corporativa, tienda o aplicación), de si el diseño es a medida, de quién escribe los textos y de las integraciones. La forma más fiable de saberlo es pedir una demo y un presupuesto cerrado.'
 ---
