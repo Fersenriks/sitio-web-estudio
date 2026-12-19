@@ -51,7 +51,7 @@ export const SERVICES_EN: Service[] = [
     num: '02',
     title: 'Business website',
     h1: ['A business website', 'that sells for you'],
-    metaTitle: 'Business website design for companies and freelancers',
+    metaTitle: 'Business website design for companies',
     metaDescription:
       'A multi-page business website: services, about us, blog and several languages. Ready in 1–2 weeks, free demo in 48 hours and a tailored quote.',
     short: 'A company website with several pages: services, about us, blog, several languages.',
@@ -81,7 +81,7 @@ export const SERVICES_EN: Service[] = [
     num: '03',
     title: 'Online store',
     h1: ['An online store', 'ready to sell'],
-    metaTitle: 'Online store development: catalogue, payments and shipping',
+    metaTitle: 'Online store development with payments',
     metaDescription:
       'An online store with catalogue, cart, card and Bizum payments, shipping and an easy admin panel. Ready in 2–3 weeks. Free demo and a tailored quote.',
     short: 'Catalogue, cart, payments, shipping and an easy-to-use admin panel.',

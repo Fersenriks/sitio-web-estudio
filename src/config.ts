@@ -7,7 +7,7 @@ export const BRAND = {
   address: '[Dirección fiscal]',
   tagline: 'Webs que traen clientes',
   description:
-    'Estudio de desarrollo web en España: landing pages, webs corporativas, tiendas online y aplicaciones web llave en mano. Demo gratuita en 48 h y presupuesto a medida.',
+    'Estudio de desarrollo web en España: landing pages, webs corporativas, tiendas online y aplicaciones web a medida. Demo gratuita en 48 h y presupuesto a medida.',
   areaServed: ['España', 'Unión Europea'],
   languages: ['es', 'en', 'uk', 'ru'],
   foundingYear: 2026,

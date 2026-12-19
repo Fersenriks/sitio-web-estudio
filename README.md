@@ -34,5 +34,7 @@ npm run build    # genera dist/
 
 ## SEO e IA
 - Schema.org: `ProfessionalService`, `WebSite`, `Service` (sin precios), `FAQPage`, `BreadcrumbList`, `HowTo`, `BlogPosting`.
-- `sitemap-index.xml`, `robots.txt` (permite bots de IA), `llms.txt`.
+- `sitemap-index.xml` (con `lastmod` según el último commit de cada página), `robots.txt` (permite bots de IA), `llms.txt`.
+- Imágenes Open Graph por página en `public/og/`. Si cambias títulos o añades páginas, regenéralas: `npm run build && npm run og && npm run build` (necesita Playwright con Chromium). Sin imagen propia se usa `public/og.png`.
+- Artículos: `seoTitle` opcional en el frontmatter si el título es demasiado largo para Google (≤ 60 caracteres con la marca).
 - Bloque «En resumen» en cada página clave.
