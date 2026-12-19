@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Summary from '../../components/Summary.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const steps = [
+  { n: '01', t: 'Message and goals', time: 'Day 0', d: 'You message us on WhatsApp, Telegram or email. A short conversation about your business, your clients and what the website needs to achieve.', out: 'One-page brief' },
+  { n: '02', t: 'Free demo', time: '48 h', d: 'We prepare the structure and visual style of your website so you can decide with something concrete in front of you.', out: 'Visual demo + fixed quote' },
+  { n: '03', t: 'Design', time: '1–5 days', d: 'We design every screen for desktop and mobile. You review them as a PDF and tell us what to change.', out: 'Approved design' },
+  { n: '04', t: 'Build', time: '2–15 days', d: 'We build the pages, connect forms and messaging, and set up technical SEO, speed and analytics.', out: 'Website on a preview link' },
+  { n: '05', t: 'Launch', time: '1 day', d: 'We publish on your domain with SSL, set up Search Console and hand over all logins.', out: 'Live website and logins' },
+  { n: '06', t: 'Afterwards', time: 'Optional', d: 'Monthly maintenance with no minimum term: changes, backups, SEO and a clear results report.', out: 'Monthly report' },
+];
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How we build a website, from first message to launch',
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.t, text: s.d })),
+};
+---
+<Base
+  title="Process: how we build your website, step by step"
+  description="From first message to launch: brief, free demo in 48 hours, design, build, go-live and maintenance. Timelines and deliverables at every step."
+  breadcrumbs={[{ name: 'Process', href: '/en/process/' }]}
+  schema={[howTo]}
+>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
+  <section class="container page-hero">
+    <div class="stack intro">
+      <Breadcrumbs items={[{ name: 'Process' }]} />
+      <p class="lbl lbl-accent">Process</p>
+      <h1 class="d display-l">From first message <span class="gt">to launch</span></h1>
+      <p class="lead">Short steps, clear timelines and a concrete deliverable at each one. You always know where your website stands.</p>
+      <Summary>the process has six steps: brief, free demo in 48 hours, design, build, launch and optional maintenance. A complete landing page is usually ready in 3–5 working days.</Summary>
+    </div>
+  </section>
+  <section class="section-tight">
+    <ol class="container" style="list-style:none;display:flex;flex-direction:column;gap:16px">
+      {steps.map((s) => (
+        <li class="card pstep">
+          <span class="d gt" style="font-size:40px">{s.n}</span>
+          <div style="display:flex;flex-direction:column;gap:8px;flex:1 1 360px">
+            <h2 class="d" style="font-size:24px;font-weight:500">{s.t}</h2>
+            <p class="muted">{s.d}</p>
+          </div>
+          <dl class="pfacts">
+            <div><dt class="lbl">Timeline</dt><dd>{s.time}</dd></div>
+            <div><dt class="lbl">Deliverable</dt><dd>{s.out}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .pstep { padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-start; }
+  .pfacts { margin: 0; display: flex; flex-direction: column; gap: 10px; flex: 0 1 260px; }
+  .pfacts dd { margin: 2px 0 0; font-weight: 600; }
+</style>

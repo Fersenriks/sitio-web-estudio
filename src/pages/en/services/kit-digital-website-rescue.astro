@@ -1,0 +1,112 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Summary from '../../../components/Summary.astro';
+import FaqList from '../../../components/FaqList.astro';
+import KitForm from '../../../components/KitForm.astro';
+import { KIT_FAQ_EN as KIT_FAQ } from '../../../data/content.en';
+import { faqSchema, serviceSchema } from '../../../lib/schema';
+import { BRAND, LINKS } from '../../../config';
+
+const site = Astro.site!;
+const path = '/en/services/kit-digital-website-rescue/';
+const pains = [
+  { big: '0', t: 'Visits', d: 'The website exists, but hardly anyone finds it.' },
+  { big: '0', t: 'Calls or forms', d: 'The few who land on it leave without getting in touch.' },
+  { big: 'p. 5+', t: 'On Google', d: 'You do not show up when people search for your service in your area.' },
+  { big: '6 s', t: 'Mobile load time', d: 'Slow and hard to use on a phone.' },
+  { big: '1:1', t: 'Generic template', d: 'The same as hundreds of other businesses.' },
+  { big: '?', t: 'No data', d: 'You do not know what works and what does not.' },
+];
+const steps = [
+  { n: '01', t: 'Free audit', d: 'Within 48 hours we review traffic, speed, SEO and conversion.' },
+  { n: '02', t: 'Plan and demo', d: 'We show you how the new website will look before we touch anything.' },
+  { n: '03', t: 'Redesign at no cost', d: 'A new, fast and optimised website, ready in 1–2 weeks.' },
+  { n: '04', t: 'Pay if you are convinced', d: 'You pay when you are happy with how the new website performs.' },
+];
+const summary = 'if your website was made with the Kit Digital grant and you are not happy with the result, we run a free audit within 48 hours and redesign it with no upfront cost. You only pay when the new website convinces you. Independent service, not affiliated with Red.es.';
+---
+<Base
+  title="Kit Digital website rescue, no upfront cost"
+  description="Is your Kit Digital website not bringing in clients? Free audit in 48 h and a redesign with no upfront cost: you only pay when the new website convinces you."
+  breadcrumbs={[{ name: 'Services', href: '/en/services/' }, { name: 'Kit Digital website rescue', href: path }]}
+  schema={[serviceSchema({ name: 'Kit Digital website rescue', description: summary, url: new URL(path, site).href, site, lang: 'en' }), faqSchema(KIT_FAQ)]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px" aria-hidden="true"></div>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px" aria-hidden="true"></div>
+
+  <section class="container intro" style="padding-top:32px;padding-bottom:96px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
+    <Breadcrumbs items={[{ name: 'Services', href: '/en/services/' }, { name: 'Kit Digital website rescue' }]} />
+    <span class="pill-tag" style="align-self:center">Website rescue · Kit Digital</span>
+    <h1 class="d" style="font-size:clamp(36px,6vw,64px);line-height:1.06;letter-spacing:-0.03em;max-width:1000px">Your Kit Digital website, <span class="gt">redesigned for free</span></h1>
+    <p class="lead" style="max-width:700px">Did you get your website through the Kit Digital grant and it brings you no visits, calls or clients? We audit it and redesign it with no upfront cost. You only pay when the new website convinces you.</p>
+    <div class="row" style="justify-content:center">
+      <a href="#audit" class="btn btn-primary btn-lg">Audit my website for free</a>
+      <a href={LINKS.whatsapp('Hi, my website was made with Kit Digital and I would like the free audit')} class="btn btn-outline btn-lg" target="_blank" rel="noopener">WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="row small muted" style="list-style:none;padding:0;gap:28px;justify-content:center"><li>✓ €0 upfront</li><li>✓ Audit in 48 h</li><li>✓ Pay only if convinced</li></ul>
+    <div style="text-align:left"><Summary>{summary}</Summary></div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="d display-m" style="text-align:center;margin-bottom:48px">Sound <span class="gt">familiar</span>?</h2>
+      <div class="grid-4" style="gap:16px">
+        {pains.map((p) => (
+          <div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+            <span class="d gt" style="font-size:28px">{p.big}</span>
+            <span style="font-size:17px;font-weight:600">{p.t}</span>
+            <span class="muted" style="font-size:15px;line-height:1.55">{p.d}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="glow glow-a" style="width:500px;height:400px;right:-200px;top:-120px;opacity:.3" aria-hidden="true"></div>
+    <div class="container" style="padding-top:96px;padding-bottom:96px">
+      <h2 class="d display-m" style="text-align:center;margin-bottom:56px">How it <span class="gt">works</span></h2>
+      <ol class="grid-4" style="list-style:none;padding:0">
+        {steps.map((st) => <li class="step"><span class="step-num">{st.n}</span><h3>{st.t}</h3><p>{st.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+      <div class="card" style="flex:1 1 440px;padding:36px;display:flex;flex-direction:column;gap:16px">
+        <span class="lbl subtle">Before</span>
+        <h3 class="d" style="font-size:26px;font-weight:500">A template website</h3>
+        <ul class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5"><li>Generic copy that does not explain what you do</li><li>No visible call or WhatsApp button</li><li>Slow on mobile, invisible on Google</li><li>Nobody tracks visits or enquiries</li></ul>
+      </div>
+      <div class="card" style="flex:1 1 440px;padding:36px;display:flex;flex-direction:column;gap:16px;border-color:rgba(245,154,47,.45);position:relative;overflow:hidden">
+        <div class="glow glow-a" style="width:300px;height:240px;right:-100px;bottom:-120px;opacity:.5" aria-hidden="true"></div>
+        <span class="lbl gt z">After</span>
+        <h3 class="d z" style="font-size:26px;font-weight:500">A website that works for you</h3>
+        <ul class="checks z" style="font-size:15px;line-height:1.5"><li>A clear message and offer on the first screen</li><li>Call, WhatsApp and form one tap away</li><li>Fast, with local SEO and a Google Business Profile</li><li>Analytics: you know how many clients come in</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <h2 class="d display-m">Questions about the <span class="gt">rescue</span></h2>
+      <FaqList items={KIT_FAQ} />
+    </div>
+  </section>
+
+  <section id="audit" class="section-tight">
+    <div class="container">
+      <div class="panel" style="padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+        <div class="glow glow-v" style="width:420px;height:320px;left:-140px;top:-140px;opacity:.6" aria-hidden="true"></div>
+        <div class="z" style="flex:1 1 400px;display:flex;flex-direction:column;gap:16px">
+          <h2 class="d" style="font-size:clamp(30px,4vw,40px);line-height:1.1">Get your <span class="gt">free audit</span></h2>
+          <p class="lead">Leave us your website address. Within 48 hours we send you what is wrong and how we will fix it.</p>
+          <p class="tiny subtle">An independent service by {BRAND.name}, not affiliated with Red.es or the Kit Digital programme. Specific terms are set out in each project proposal.</p>
+        </div>
+        <KitForm />
+      </div>
+    </div>
+  </section>
+</Base>

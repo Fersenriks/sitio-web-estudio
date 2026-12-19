@@ -1,0 +1,42 @@
+---
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { BRAND } from '../config';
+import { langOf, UI } from '../i18n';
+const lang = langOf(Astro.url);
+const t = UI[lang];
+const blog = lang === 'en' ? '/en/blog/' : '/blog/';
+
+const { frontmatter, url } = Astro.props as { frontmatter: { title: string; description: string; date: string; updated?: string; summary: string; seoTitle?: string }; url?: string };
+const path = Astro.url.pathname;
+const site = Astro.site!;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  datePublished: frontmatter.date,
+  dateModified: frontmatter.updated ?? frontmatter.date,
+  inLanguage: t.inLanguage,
+  mainEntityOfPage: new URL(path, site).href,
+  author: { '@type': 'Organization', name: BRAND.name, url: site.href },
+  publisher: { '@id': new URL('/#organization', site).href },
+};
+const fmt = new Date(frontmatter.date).toLocaleDateString(t.dateLocale, { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={frontmatter.seoTitle ?? frontmatter.title} description={frontmatter.description} ogType="article" breadcrumbs={[{ name: 'Blog', href: blog }, { name: frontmatter.title, href: path }]} schema={[article]}>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.35" aria-hidden="true"></div>
+  <article>
+    <header class="container page-hero" style="padding-bottom:40px">
+      <div class="stack intro">
+        <Breadcrumbs items={[{ name: 'Blog', href: blog }, { name: frontmatter.title }]} />
+        <p class="lbl"><time datetime={frontmatter.date}>{fmt}</time></p>
+        <h1 class="d" style="font-size:clamp(32px,4.6vw,52px);line-height:1.1;letter-spacing:-0.03em">{frontmatter.title}</h1>
+        <p class="summary"><strong>{t.summary}</strong> {frontmatter.summary}</p>
+      </div>
+    </header>
+    <div class="container section-tight"><div class="prose"><slot /></div></div>
+  </article>
+  <CtaBand />
+</Base>

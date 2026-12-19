@@ -1,0 +1,48 @@
+import type { APIRoute } from 'astro';
+import { BRAND, CONTACT, LINKS } from '../config';
+import { SERVICES, KIT_DIGITAL_CARD } from '../data/services';
+import { HOME_FAQ } from '../data/content';
+
+// llms.txt: resumen del sitio para asistentes de IA (https://llmstxt.org)
+export const GET: APIRoute = ({ site }) => {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const u = (p: string) => new URL(`${base}${p}`, site).href;
+  const lines = [
+    `# ${BRAND.name}`,
+    '',
+    `> ${BRAND.description}`,
+    '',
+    'Datos clave:',
+    '- Servicios: landing pages, webs corporativas, tiendas online, aplicaciones web, rediseño, SEO y mantenimiento, rescate de webs del Kit Digital.',
+    '- Plazos: landing 3–5 días laborables; web corporativa 1–2 semanas; tienda online 2–3 semanas; aplicación web desde 3 semanas.',
+    '- Precio: sin tarifas públicas. Demo gratuita en 48 h y presupuesto a medida, cerrado antes de empezar.',
+    '- Rescate web Kit Digital: auditoría gratuita y rediseño sin coste inicial; el cliente paga cuando la nueva web le convence. Servicio independiente, no vinculado a Red.es.',
+    '- Zona: España y resto de Europa, en remoto. Idiomas: español, inglés, ucraniano, ruso.',
+    `- Contacto: WhatsApp, Telegram (${LINKS.telegram}), email ${CONTACT.email}. Respuesta en ${CONTACT.responseTime}.`,
+    '- El código, el dominio y las cuentas quedan a nombre del cliente.',
+    '',
+    '## Servicios',
+    ...SERVICES.map((s) => `- [${s.title}](${u(`/servicios/${s.slug}/`)}): ${s.summary}`),
+    `- [${KIT_DIGITAL_CARD.title}](${u(`/servicios/${KIT_DIGITAL_CARD.slug}/`)}): ${KIT_DIGITAL_CARD.short}`,
+    '',
+    '## Páginas',
+    `- [Portfolio](${u('/portfolio/')}): proyectos con diseños en PDF visibles en la página.`,
+    `- [Proceso](${u('/proceso/')}): seis pasos del briefing al lanzamiento.`,
+    `- [Preguntas frecuentes](${u('/preguntas-frecuentes/')})`,
+    `- [Solicitar demo y presupuesto](${u('/presupuesto/')})`,
+    `- [Contacto](${u('/contacto/')})`,
+    `- [Blog](${u('/blog/')})`,
+    '',
+    '## Preguntas frecuentes',
+    ...HOME_FAQ.flatMap((f) => [`### ${f.q}`, f.a, '']),
+    '## English',
+    `- [English version](${u('/en/')}): the same site in English (services, portfolio, process, FAQ, contact).`,
+    '',
+    '## Optional',
+    `- [Sobre nosotros](${u('/sobre-nosotros/')})`,
+    `- [Aviso legal](${u('/aviso-legal/')})`,
+    `- [Política de privacidad](${u('/politica-de-privacidad/')})`,
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

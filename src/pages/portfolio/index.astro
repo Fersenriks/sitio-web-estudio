@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Summary from '../../components/Summary.astro';
+import PdfViewer from '../../components/PdfViewer.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PROJECTS } from '../../data/content';
+import { withBase } from '../../lib/url';
+
+const filters = ['Todos', 'Landing page', 'Web corporativa', 'Tienda online', 'Aplicación web'];
+const site = Astro.site!;
+const gallery = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Portfolio de diseño y desarrollo web',
+  url: new URL('/portfolio/', site).href,
+  hasPart: PROJECTS.filter((p) => p.ready).map((p) => ({ '@type': 'CreativeWork', name: p.title, description: p.summary, genre: p.type })),
+};
+---
+<Base
+  title="Portfolio: proyectos y diseños en PDF"
+  description="Proyectos de landing pages, webs corporativas, tiendas online y aplicaciones web. Abre cada diseño en PDF directamente en la página."
+  breadcrumbs={[{ name: 'Portfolio', href: '/portfolio/' }]}
+  schema={[gallery]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
+
+  <section class="container intro" style="padding-top:40px;padding-bottom:96px;display:flex;flex-direction:column;gap:32px">
+    <Breadcrumbs items={[{ name: 'Portfolio' }]} />
+    <p class="lbl lbl-accent">Portfolio</p>
+    <h1 class="d display-l" style="max-width:820px;letter-spacing:-0.03em">Proyectos y <span class="gt">diseños</span></h1>
+    <p class="lead" style="max-width:640px">Cada proyecto se abre aquí mismo: pasa las páginas del PDF, amplía los detalles o descarga el archivo.</p>
+    <Summary>mostramos los diseños completos en PDF, con una breve descripción de cada proyecto: tipo de web, objetivo y resultado. Si quieres ver algo parecido para tu negocio, preparamos una demo gratuita en 48 h.</Summary>
+
+    <div role="group" aria-label="Filtrar por tipo" class="chips" data-filters>
+      {filters.map((f, i) => (
+        <button type="button" class="filter" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f}>{f}</button>
+      ))}
+    </div>
+
+    <ul class="grid" style="gap:24px;list-style:none;padding:0" data-works>
+      {PROJECTS.map((w) => (
+        <li data-type={w.type}>
+          <button type="button" class="work" data-pdf-open data-pdf={w.pdf ? withBase(w.pdf) : ''} data-title={w.title} data-tags={w.type} data-summary={w.summary}>
+            <span class="cover" style={`background:${w.cover}`}>
+              {w.image ? <img class="shot" src={withBase(w.image)} alt={`Diseño de ${w.title}`} width="800" height="600" loading="lazy" decoding="async" /> : <span class="screen"><span style="height:12px;width:55%;background:#F2F0ED;border-radius:3px"></span><span style="height:7px;width:80%;background:rgba(255,255,255,.12);border-radius:3px"></span><span style="flex:1;background:#141414;border-radius:6px;margin-top:6px"></span></span>}
+              <span class="lbl badge">{w.pdf ? `PDF${w.pages ? ` · ${w.pages} pág.` : ''}` : 'Próximamente'}</span>
+            </span>
+            <span class="lbl">{w.type}</span>
+            <span class="title">{w.title}</span>
+            <span class="desc small muted">{w.summary}</span>
+            <span class="more">Ver diseño <span class="arr" aria-hidden="true">→</span></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand title="¿Quieres una web así?" accent="te damos precio" />
+  <PdfViewer />
+</Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-works] > li');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.filter;
+    items.forEach((li) => { li.hidden = f !== 'Todos' && li.dataset.type !== f; });
+  }));
+</script>
+
+<style>
+  .filter { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: var(--glass); cursor: pointer; font-size: 15px; }
+  .filter[aria-pressed='true'] { background: var(--text); color: var(--on-accent); border-color: var(--text); }
+  .work { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .work:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 16px; }
+  .cover { aspect-ratio: 4/3; border-radius: 16px; padding: 28px 28px 0; display: flex; align-items: flex-end; position: relative; transition: transform .2s ease; }
+  .work:hover .cover { transform: translateY(-3px); }
+  .screen { background: #1e1e1e; border-radius: 8px 8px 0 0; width: 100%; height: 82%; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .shot { display: block; width: 100%; height: 82%; object-fit: cover; object-position: top; border-radius: 8px 8px 0 0; }
+  .badge { position: absolute; top: 16px; right: 16px; background: #1e1e1e; color: var(--text); padding: 6px 10px; border-radius: 6px; font-size: 11px; }
+  .title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .more { font-size: 15px; color: var(--amber); font-weight: 600; }
+</style>

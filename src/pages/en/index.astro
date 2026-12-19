@@ -1,0 +1,177 @@
+---
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import Marquee from '../../components/Marquee.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { HOME_FAQ_EN as HOME_FAQ, STEPS_EN as STEPS, PROJECTS_EN as PROJECTS, TYPE_EN } from '../../data/content.en';
+import { UI } from '../../i18n';
+import { withBase } from '../../lib/url';
+import { faqSchema } from '../../lib/schema';
+import { BRAND } from '../../config';
+
+const works = PROJECTS.slice(0, 3);
+---
+<Base
+  title="Web design, landing pages and online stores"
+  description={UI.en.description}
+  schema={[faqSchema(HOME_FAQ)]}
+>
+  <div style="position:relative">
+    <div class="glow glow-v" style="width:520px;height:520px;left:-220px;top:180px" aria-hidden="true"></div>
+    <div class="glow glow-a" style="width:480px;height:600px;right:-200px;top:-80px" aria-hidden="true"></div>
+
+    <section class="container intro" style="padding-top:48px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;gap:56px">
+      <h1 class="d display-xl" style="text-align:center">Websites that<br /><span class="gt gt-anim">bring you clients.</span></h1>
+
+      <div class="hero-grid">
+        <div class="hero-stats">
+          <div class="card" style="padding:24px 28px;display:flex;flex-direction:column;gap:6px"><span class="d" style="font-size:34px">48 h</span><span class="lbl">Free demo</span></div>
+          <div class="card shift" style="padding:24px 28px;display:flex;flex-direction:column;gap:6px"><span class="d" style="font-size:34px">3–5</span><span class="lbl">Days per landing page</span></div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="browser">
+            <div style="display:flex;gap:6px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="screen">
+              <div style="height:16px;width:62%;border-radius:4px;background:#F2F0ED"></div>
+              <div style="height:8px;width:85%;border-radius:4px;background:rgba(255,255,255,.18)"></div>
+              <div style="height:8px;width:70%;border-radius:4px;background:rgba(255,255,255,.18)"></div>
+              <div style="height:30px;width:38%;border-radius:999px;background:var(--gradient);margin-top:6px"></div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+            </div>
+          </div>
+          <div class="card float" style="left:0;top:0;width:96px;height:96px;display:flex;align-items:center;justify-content:center"><Logo size={40} id="lg-hero" /></div>
+          <div class="card float" style="right:0;top:110px;padding:14px 18px;display:flex;flex-direction:column;gap:4px"><span class="lbl" style="font-size:11px">PageSpeed</span><span class="d gt" style="font-size:28px">98</span></div>
+          <div class="card float" style="left:10px;bottom:0;padding:12px 18px;font-size:14px">✓ New enquiry · 2 min ago</div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="lead">Landing pages, business websites, online stores and web apps, done for you. You see a free demo before you decide.</p>
+          <div class="row">
+            <a href="/en/free-demo/" class="btn btn-primary">Get a free demo</a>
+            <a href="/en/portfolio/" class="btn btn-outline">Projects <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <Marquee />
+
+  <section class="section">
+    <div class="glow glow-v" style="width:420px;height:420px;right:-160px;top:200px;opacity:.35" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head">
+        <h2 class="d display-l">What we <span class="gt">do</span></h2>
+        <p class="lead">Each service has its own page with timelines, what is included and FAQs. Tailored quote.</p>
+      </div>
+      <ServiceCards exclude="kit-digital-website-rescue" />
+    </div>
+  </section>
+
+  <section id="kit-digital" class="section-tight">
+    <div class="container">
+      <div class="panel pad-lg" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+        <div class="glow glow-a" style="width:460px;height:360px;right:-140px;top:-140px;opacity:.55" aria-hidden="true"></div>
+        <div class="glow glow-v" style="width:380px;height:300px;left:-160px;bottom:-160px;opacity:.5" aria-hidden="true"></div>
+        <div class="z" style="flex:1 1 480px;display:flex;flex-direction:column;gap:22px">
+          <span class="pill-tag">Website rescue · Kit Digital</span>
+          <h2 class="d" style="font-size:clamp(30px,4vw,44px);line-height:1.1">Is your Kit Digital website not bringing in clients? <span class="gt">We redesign it for free.</span></h2>
+          <p class="lead" style="max-width:560px">If your website was made with the Kit Digital grant and you are not happy with what it does for you, we redesign it with no upfront cost. You only pay when the new website convinces you.</p>
+          <div class="row">
+            <a href="/en/services/kit-digital-website-rescue/#audit" class="btn btn-primary">Audit my website for free</a>
+            <a href="/en/services/kit-digital-website-rescue/" class="btn btn-outline">How it works <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="tiny subtle">Independent service, not affiliated with Red.es or the Kit Digital programme.</p>
+        </div>
+        <ol class="z" style="flex:1 1 360px;display:flex;flex-direction:column;gap:12px;list-style:none;padding:0">
+          {[
+            ['01', 'Free audit', 'We review traffic, speed, SEO and why enquiries are not coming in.'],
+            ['02', 'Redesign at no cost', 'A new, fast website, optimised for Google and built to convert.'],
+            ['03', 'Pay for results', 'You pay when you are happy with how the new website performs.'],
+          ].map(([n, t, d]) => (
+            <li class="card" style="padding:22px 24px;display:flex;gap:18px;align-items:flex-start;background:rgba(20,20,20,.6)">
+              <span class="d gt" style="font-size:22px">{n}</span>
+              <span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:17px">{t}</span><span class="small muted">{d}</span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px">
+        <h2 class="d display-l" style="max-width:720px">Designs you <span class="gt">can open</span></h2>
+        <a href="/en/portfolio/" class="btn btn-outline">All projects <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="grid">
+        {works.map((w) => (
+          <a href="/en/portfolio/" class="card work-card">
+            <div class="work-cover" style={`background:${w.cover}`}>
+              {w.image ? <img class="work-shot" src={withBase(w.image)} alt={`Design for ${w.title}`} width="800" height="600" loading="lazy" decoding="async" /> : <div class="work-screen"><div style="height:12px;width:55%;background:#F2F0ED;border-radius:3px"></div><div style="height:7px;width:80%;background:rgba(255,255,255,.18);border-radius:3px"></div><div style="flex:1;background:rgba(255,255,255,.06);border-radius:8px;margin-top:6px"></div></div>}
+              <span class="work-badge">PDF{w.pages ? ` · ${w.pages} p.` : ''}</span>
+            </div>
+            <span class="lbl" style="padding:0 10px">{TYPE_EN[w.type]}</span>
+            <h3 class="d" style="font-size:20px;font-weight:500;padding:0 10px">{w.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="glow glow-a" style="width:500px;height:400px;left:-200px;top:-100px;opacity:.3" aria-hidden="true"></div>
+    <div class="container" style="padding-top:96px;padding-bottom:96px">
+      <h2 class="d display-l" style="text-align:center;margin-bottom:56px">Four steps <span class="gt">to launch</span></h2>
+      <ol class="grid-4" style="list-style:none;padding:0">
+        {STEPS.map((s) => (
+          <li class="step"><span class="step-num">{s.num}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+      <p style="text-align:center;margin-top:48px"><a href="/en/process/" class="btn btn-outline">See the full process <span class="arr" aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack" style="gap:18px">
+        <h2 class="d display-m">Frequently asked <span class="gt">questions</span></h2>
+        <p class="muted">Short, straight answers. Got another question? <a href="/en/faq/">See them all</a> or message us.</p>
+      </div>
+      <FaqList items={HOME_FAQ} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero-grid { width: 100%; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
+  .hero-stats { flex: 0 1 240px; display: flex; flex-direction: column; gap: 16px; }
+  .hero-stats .shift { margin-left: -24px; }
+  .hero-art { flex: 1 1 420px; max-width: 500px; position: relative; height: 400px; }
+  .browser { position: absolute; left: 40px; right: 40px; top: 40px; bottom: 30px; border-radius: 24px; background: linear-gradient(135deg, #ec4f8a, #f59a2f); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .dot { width: 10px; height: 10px; border-radius: 5px; background: rgba(20, 20, 20, 0.35); }
+  .screen { flex: 1; border-radius: 16px; background: #141414; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .tile { height: 56px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+  .float { position: absolute; background: rgba(30, 30, 30, 0.85); backdrop-filter: blur(8px); }
+  .hero-copy { flex: 0 1 280px; display: flex; flex-direction: column; gap: 28px; }
+  .work-card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; padding: 14px 14px 24px; color: var(--text); }
+  .work-card:hover { color: var(--text); border-color: var(--line-strong); }
+  .work-cover { aspect-ratio: 4/3; border-radius: 12px; padding: 26px 26px 0; display: flex; align-items: flex-end; position: relative; }
+  .work-shot { display: block; width: 100%; height: 80%; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; }
+  .work-screen { background: #141414; border-radius: 10px 10px 0 0; width: 100%; height: 80%; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .work-badge { position: absolute; top: 14px; right: 14px; background: #141414; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  @media (max-width: 900px) {
+    .hero-stats { flex-direction: row; flex: 1 1 100%; order: 2; }
+    .hero-stats > * { flex: 1; }
+    .hero-stats .shift { margin-left: 0; }
+    .hero-copy { flex: 1 1 100%; order: 1; align-items: center; text-align: center; }
+    .hero-copy .row { justify-content: center; }
+    .hero-art { order: 3; height: 320px; margin: 0 auto; }
+  }
+</style>

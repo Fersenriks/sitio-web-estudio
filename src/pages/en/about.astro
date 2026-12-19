@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Summary from '../../components/Summary.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { BRAND } from '../../config';
+const values = [
+  { t: 'Deadlines we keep', d: 'A landing page in 3–5 days is not a slogan: it is how we plan every project.' },
+  { t: 'Fixed price', d: 'You know what it costs before we start, and it does not change along the way.' },
+  { t: 'You own everything', d: 'Code, domain and accounts in your name. No strings attached.' },
+  { t: 'We measure results', d: 'A website is judged by the enquiries it brings, not just by how it looks.' },
+];
+---
+<Base
+  title="About us: web development studio"
+  description={`${BRAND.name} is a web development studio that builds landing pages, business websites, online stores and web apps for small businesses and freelancers.`}
+  breadcrumbs={[{ name: 'About us', href: '/en/about/' }]}
+  schema={[{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About us', url: new URL('/en/about/', Astro.site!).href }]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
+  <section class="container page-hero">
+    <div class="stack intro">
+      <Breadcrumbs items={[{ name: 'About us' }]} />
+      <p class="lbl lbl-accent">About us</p>
+      <h1 class="d display-l">Websites built <span class="gt">piece by piece</span></h1>
+      <p class="lead">{BRAND.name} means “tessera”, a single tile in a mosaic. That is how we see a website: design, copy, code, speed and SEO fitted together precisely so the whole thing brings in clients.</p>
+      <Summary>{BRAND.name} is a web development studio working remotely with small businesses and freelancers in Spain and Europe. We build landing pages, business websites, online stores and web apps, with a free demo in 48 hours and a fixed quote.</Summary>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="d display-m" style="margin-bottom:40px">How we <span class="gt">work</span></h2>
+      <div class="grid-4">
+        {values.map((v) => (
+          <div class="card pad" style="display:flex;flex-direction:column;gap:10px">
+            <h3 class="d" style="font-size:20px;font-weight:500">{v.t}</h3>
+            <p class="muted" style="font-size:15px">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container split">
+      <h2 class="d display-m">Who is <span class="gt">behind it</span></h2>
+      <div class="prose">
+        <p>[Text about the founder or the team: experience, technologies and why the studio was started. Two or three short paragraphs.]</p>
+        <p>We work in Spanish, English, Ukrainian and Russian.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
