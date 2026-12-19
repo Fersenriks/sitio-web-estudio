@@ -1,6 +1,6 @@
 # Sitio web del estudio (Tesela, nombre de trabajo)
 
-Web estática en [Astro](https://astro.build): versión en español primero; EN/UK/RU se añadirán en `/en/`, `/uk/`, `/ru/` con `hreflang`.
+Web estática en [Astro](https://astro.build): español en la raíz e inglés en `/en/` (rutas y textos en `src/i18n.ts`, datos en `src/data/*.en.ts`), con `hreflang`. UK/RU se añadirían igual.
 
 ## Desarrollo
 
