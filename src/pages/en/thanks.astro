@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LINKS } from '../../config';
+import { UI } from '../../i18n';
+---
+<Base title="Thank you, we have received your request" description="We have received your request. We will reply in under 2 hours during business hours." noindex>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px" aria-hidden="true"></div>
+  <section class="container intro" style="padding:96px 24px 140px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
+    <h1 class="d display-l">Thank you. <span class="gt">We have it.</span></h1>
+    <p class="lead" style="max-width:560px">We will reply in under 2 hours during business hours. If it is urgent, message us directly.</p>
+    <div class="row" style="justify-content:center">
+      <a href={LINKS.whatsapp(UI.en.waText)} class="btn btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/en/portfolio/" class="btn btn-outline">See projects <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>

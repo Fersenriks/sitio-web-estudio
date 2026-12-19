@@ -1,6 +1,9 @@
 ---
 import { MARQUEE } from '../data/content';
-const items = [...MARQUEE, ...MARQUEE];
+import { MARQUEE_EN } from '../data/content.en';
+import { langOf } from '../i18n';
+const list = langOf(Astro.url) === 'en' ? MARQUEE_EN : MARQUEE;
+const items = [...list, ...list];
 ---
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">

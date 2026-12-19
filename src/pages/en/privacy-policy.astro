@@ -1,0 +1,28 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { BRAND, CONTACT } from '../../config';
+---
+<Legal title="Privacy policy" description={`How ${BRAND.name} handles the personal data you send through its forms and contact channels.`} updated="19 December 2026">
+  <p>This policy explains how we process your personal data under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p>
+  <h2>Data controller</h2>
+  <p>{BRAND.legalName} ({BRAND.name}), Tax ID {BRAND.nif}, {BRAND.address}. Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+  <h2>What data we process</h2>
+  <ul>
+    <li>What you send us through the forms: name, contact method (phone, Telegram username or email), your website address and a description of your project.</li>
+    <li>What you share with us when you message us on WhatsApp, Telegram or by email.</li>
+  </ul>
+  <h2>Purposes and legal basis</h2>
+  <table>
+    <thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead>
+    <tbody>
+      <tr><td>Answering your request and preparing the demo and quote</td><td>Your consent and steps taken before entering into a contract (Art. 6.1.a and 6.1.b GDPR)</td></tr>
+      <tr><td>Providing and invoicing the service you hire</td><td>Performance of the contract and legal obligations (Art. 6.1.b and 6.1.c GDPR)</td></tr>
+    </tbody>
+  </table>
+  <h2>How long we keep it</h2>
+  <p>If we do not end up working together, we delete your data within 12 months at most. If you become a client, we keep it for the duration of the relationship and the legally required retention periods (for example, for tax purposes).</p>
+  <h2>Who we share it with</h2>
+  <p>We do not sell or transfer your data. We use providers who act as data processors: Netlify, Inc. (web hosting and form handling) and the messaging services you choose (WhatsApp, Telegram, email). Some are located outside the European Economic Area; in those cases transfers are covered by the EU-US Data Privacy Framework or standard contractual clauses.</p>
+  <h2>Your rights</h2>
+  <p>You can exercise your rights of access, rectification, erasure, objection, restriction and portability, and withdraw your consent, by writing to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. If you believe we have not handled your data properly, you can complain to the Spanish Data Protection Agency (aepd.es). In case of discrepancy, the <a href="/politica-de-privacidad/">Spanish version</a> prevails.</p>
+</Legal>

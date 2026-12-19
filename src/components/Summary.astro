@@ -1,4 +1,6 @@
 ---
 // Bloque «En resumen»: hechos clave en una frase, fácil de citar por buscadores e IA.
+import { ui } from '../i18n';
+const t = ui(Astro.url);
 ---
-<p class="summary"><strong>En resumen:</strong> <slot /></p>
+<p class="summary"><strong>{t.summary}</strong> <slot /></p>

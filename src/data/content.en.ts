@@ -1,0 +1,68 @@
+// English version of content.ts. Keep both files in sync.
+import type { Faq } from './services';
+import { PROJECTS, type Project } from './content';
+
+export const MARQUEE_EN = [
+  'Landing pages',
+  'Business websites',
+  'Online stores',
+  'Web apps',
+  'Kit Digital rescue',
+  'SEO',
+  'Demo in 48 h',
+];
+
+export const STEPS_EN = [
+  { num: '01', title: 'Message and goals', text: 'You message us on WhatsApp, Telegram or email with your goals and references. Result: a clear brief.' },
+  { num: '02', title: 'Free demo in 48 h', text: 'You see the structure and style of your website before paying anything.' },
+  { num: '03', title: 'Design and build', text: 'Fixed quote, design for your approval, then the build and the forms.' },
+  { num: '04', title: 'Launch and SEO', text: 'Go-live, domain, analytics, technical SEO and handover of all logins.' },
+];
+
+export const HOME_FAQ_EN: Faq[] = [
+  { q: 'How much does a website cost?', a: 'Every project is different, so we prepare a tailored quote after a short conversation or a demo. The price is fixed before we start.' },
+  { q: 'How long does it take?', a: 'A landing page takes 3–5 working days. A business website, 1–2 weeks; an online store, 2–3 weeks; a web app, from 3 weeks.' },
+  { q: 'What do you need from me to start?', a: 'A short conversation, plus your logo and copy if you have them. If not, we help you prepare them.' },
+  { q: 'Will the website be mine?', a: 'Yes. Code, domain, hosting and all logins are yours once paid.' },
+  { q: 'My website was made with Kit Digital and I am not happy with it. Can you help?', a: 'Yes. We audit it for free and redesign it with no upfront cost; you only pay when you are happy with the result.' },
+  { q: 'Do you do SEO?', a: 'We do technical SEO at launch and offer monthly maintenance: speed, analytics and content.' },
+];
+
+export const EXTRA_FAQ_EN: Faq[] = [
+  { q: 'What is the free demo?', a: 'A first visual version of your website (structure and style) that we prepare in 48 hours, so you can decide with something concrete in front of you. No cost, no commitment.' },
+  { q: 'How do I pay?', a: 'Usually a deposit when you approve the quote and the rest at launch. There is no deposit in the Kit Digital rescue programme.' },
+  { q: 'Do you work with clients outside Spain?', a: 'Yes. We work remotely with clients in Spain and the rest of Europe, in Spanish, English, Ukrainian or Russian.' },
+  { q: 'Do you issue invoices?', a: 'Yes, we issue invoices with VAT.' },
+  { q: 'What happens after launch?', a: 'We hand over all logins. If you like, we continue with a monthly maintenance plan with no minimum term.' },
+  { q: 'Will my website show up in ChatGPT or Perplexity?', a: 'We prepare every website so AI assistants can understand it: structured data, clear copy, FAQs and an llms.txt file.' },
+];
+
+export const KIT_FAQ_EN: Faq[] = [
+  { q: 'Is it really free?', a: 'The audit and the redesign have no upfront cost. You only pay when you are happy with how the new website performs.' },
+  { q: 'Who is it for?', a: 'Businesses that got their website through Kit Digital and are not happy with the result: few visits, few enquiries or a website that does not represent them.' },
+  { q: 'Do I lose anything from my Kit Digital grant?', a: 'No. It is an independent service; your website and your domain remain yours.' },
+  { q: 'What if I do not like it?', a: 'If the new website does not convince you, you do not pay for the redesign.' },
+  { q: 'How long does it take?', a: 'The audit takes 48 hours; the new website is usually ready in 1–2 weeks.' },
+];
+
+export const TYPE_EN: Record<Project['type'], string> = {
+  'Landing page': 'Landing page',
+  'Web corporativa': 'Business website',
+  'Tienda online': 'Online store',
+  'Aplicación web': 'Web app',
+};
+
+const EN: Record<string, { title: string; summary: string }> = {
+  'handyman-valencia': { title: 'Toni Ferrer — handyman in Valencia', summary: 'Design concept: a 3-page website for a home handyman. Emergencies in under 60 minutes, “handyman for a day” with fixed plans and direct contact by phone and WhatsApp. ES / EN, mobile-first.' },
+  'clima-valencia': { title: 'Oreig — home air conditioning', summary: 'Design concept: a 3-page website for installing, cleaning and repairing air conditioners in and around Valencia. Guide prices, a yearly maintenance plan, before-and-after cleaning measurements and booking by WhatsApp. Mobile-first.' },
+  'ortho-case-tracker': { title: 'Clinical case tracking — web app', summary: 'Internal web app (React, MUI, TypeScript) for an international orthopaedics company headquartered in Australia. Case registry with post-market follow-up, advanced search, case detail view and an iPad and iPhone version. NDA project: individual components and fictional data only.' },
+  'pintores-valencia': { title: 'Dos Manos — painters in Valencia', summary: 'Design concept: a 3-page website for a team of painters. Price calculator per m², before and after, a colour chart named after Valencia neighbourhoods, a day-by-day page on removing gotelé and a contract with a delivery date. ES / EN, mobile-first.' },
+  'tea-with-tetiana': { title: 'Tea with Tetiana — online English lessons', summary: 'A 5-page website for a one-to-one online English teacher. Free 20-minute trial lesson, CEFR level picker, prices with no small print, reviews by goal and two-step booking: day and time, then details. Mobile-first.' },
+  'barberia-valencia': { title: 'Navalla — barbershop in Benimaclet', summary: 'Design concept: a 3-page website for a neighbourhood barbershop. Live walk-in wait time, four-step booking with WhatsApp confirmation, prices on a letter board, a step-by-step straight-razor shave page and a loyalty stamp card. ES / EN, mobile-first.' },
+  'solar-valencia': { title: 'Migdia — solar panels in Valencia', summary: 'Design concept: a landing page for a home solar installer. Savings calculator based on your bill, a chart of production versus consumption over a real year, three packs with final prices and an honest section on when a battery pays off. Mobile version and EN.' },
+  'padel-valencia': { title: 'Bandeja — padel school in Benicalap', summary: 'Design concept: a landing page for a padel school. Upcoming groups with free spots, a 1-to-5 level ladder, a weekly timetable by level, prices with no sign-up fee and trial lesson booking via WhatsApp. Mobile version and EN.' },
+  'peluqueria-canina-valencia': { title: 'Remull — dog grooming in Russafa', summary: 'Design concept: a landing page for a dog groomer. Prices by size and coat, how they handle nervous dogs, a WhatsApp report with photo and notes after every bath, reviews and booking with home pickup. Mobile version and EN.' },
+  'fisio-valencia': { title: 'Esquena — physiotherapy in Campanar', summary: 'Design concept: a landing page for a physiotherapy clinic. Free slots for the first visit, a “where does it hurt” map with typical session counts, the 50-minute first visit broken down, team, session bundles and booking. Mobile version and EN.' },
+};
+
+export const PROJECTS_EN: Project[] = PROJECTS.map((p) => ({ ...p, ...(EN[p.slug] ?? {}) }));
