@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Logo from '../../components/Logo.astro';
+import Hero from '../../components/Hero.astro';
 import Marquee from '../../components/Marquee.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
 import FaqList from '../../components/FaqList.astro';
@@ -18,45 +18,7 @@ const works = PROJECTS.slice(0, 3);
   description={UI.en.description}
   schema={[faqSchema(HOME_FAQ)]}
 >
-  <div style="position:relative">
-    <div class="glow glow-v" style="width:520px;height:520px;left:-220px;top:180px" aria-hidden="true"></div>
-    <div class="glow glow-a" style="width:480px;height:600px;right:-200px;top:-80px" aria-hidden="true"></div>
-
-    <section class="container intro" style="padding-top:48px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;gap:56px">
-      <h1 class="d display-xl" style="text-align:center">Websites that<br /><span class="gt gt-anim">bring you clients.</span></h1>
-
-      <div class="hero-grid">
-        <div class="hero-stats">
-          <div class="card" style="padding:24px 28px;display:flex;flex-direction:column;gap:6px"><span class="d" style="font-size:34px">48 h</span><span class="lbl">Free demo</span></div>
-          <div class="card shift" style="padding:24px 28px;display:flex;flex-direction:column;gap:6px"><span class="d" style="font-size:34px">3–5</span><span class="lbl">Days per landing page</span></div>
-        </div>
-
-        <div class="hero-art" aria-hidden="true">
-          <div class="browser">
-            <div style="display:flex;gap:6px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-            <div class="screen">
-              <div style="height:16px;width:62%;border-radius:4px;background:#F2F0ED"></div>
-              <div style="height:8px;width:85%;border-radius:4px;background:rgba(255,255,255,.18)"></div>
-              <div style="height:8px;width:70%;border-radius:4px;background:rgba(255,255,255,.18)"></div>
-              <div style="height:30px;width:38%;border-radius:999px;background:var(--gradient);margin-top:6px"></div>
-              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
-            </div>
-          </div>
-          <div class="card float" style="left:0;top:0;width:96px;height:96px;display:flex;align-items:center;justify-content:center"><Logo size={40} id="lg-hero" /></div>
-          <div class="card float" style="right:0;top:110px;padding:14px 18px;display:flex;flex-direction:column;gap:4px"><span class="lbl" style="font-size:11px">PageSpeed</span><span class="d gt" style="font-size:28px">98</span></div>
-          <div class="card float" style="left:10px;bottom:0;padding:12px 18px;font-size:14px">✓ New enquiry · 2 min ago</div>
-        </div>
-
-        <div class="hero-copy">
-          <p class="lead">Landing pages, business websites, online stores and web apps, done for you. You see a free demo before you decide.</p>
-          <div class="row">
-            <a href="/en/free-demo/" class="btn btn-primary">Get a free demo</a>
-            <a href="/en/portfolio/" class="btn btn-outline">Projects <span class="arr" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+  <Hero lang="en" />
 
   <Marquee />
 
@@ -150,28 +112,10 @@ const works = PROJECTS.slice(0, 3);
 </Base>
 
 <style>
-  .hero-grid { width: 100%; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
-  .hero-stats { flex: 0 1 240px; display: flex; flex-direction: column; gap: 16px; }
-  .hero-stats .shift { margin-left: -24px; }
-  .hero-art { flex: 1 1 420px; max-width: 500px; position: relative; height: 400px; }
-  .browser { position: absolute; left: 40px; right: 40px; top: 40px; bottom: 30px; border-radius: 24px; background: linear-gradient(135deg, #ec4f8a, #f59a2f); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  .dot { width: 10px; height: 10px; border-radius: 5px; background: rgba(20, 20, 20, 0.35); }
-  .screen { flex: 1; border-radius: 16px; background: #141414; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-  .tile { height: 56px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
-  .float { position: absolute; background: rgba(30, 30, 30, 0.85); backdrop-filter: blur(8px); }
-  .hero-copy { flex: 0 1 280px; display: flex; flex-direction: column; gap: 28px; }
   .work-card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; padding: 14px 14px 24px; color: var(--text); }
   .work-card:hover { color: var(--text); border-color: var(--line-strong); }
   .work-cover { aspect-ratio: 4/3; border-radius: 12px; padding: 26px 26px 0; display: flex; align-items: flex-end; position: relative; }
   .work-shot { display: block; width: 100%; height: 80%; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; }
   .work-screen { background: #141414; border-radius: 10px 10px 0 0; width: 100%; height: 80%; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
   .work-badge { position: absolute; top: 14px; right: 14px; background: #141414; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; }
-  @media (max-width: 900px) {
-    .hero-stats { flex-direction: row; flex: 1 1 100%; order: 2; }
-    .hero-stats > * { flex: 1; }
-    .hero-stats .shift { margin-left: 0; }
-    .hero-copy { flex: 1 1 100%; order: 1; align-items: center; text-align: center; }
-    .hero-copy .row { justify-content: center; }
-    .hero-art { order: 3; height: 320px; margin: 0 auto; }
-  }
 </style>
