@@ -1,5 +1,5 @@
 // Efectos de interfaz: foco que sigue al cursor, aparición al hacer scroll,
-// cabecera al desplazarse, barra de progreso y ligera inclinación del hero.
+// cabecera al desplazarse, barra de progreso y paralaje del hero.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -64,22 +64,38 @@ const onScroll = () => {
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
-// 4. Hero: la maqueta se inclina hacia el cursor
-const art = document.querySelector<HTMLElement>('.hero-art');
-if (art && finePointer && !reduce) {
-  const zone = art.closest('section') ?? art;
-  zone.addEventListener('pointermove', (e) => {
-    const r = art.getBoundingClientRect();
-    const x = ((e as PointerEvent).clientX - (r.left + r.width / 2)) / r.width;
-    const y = ((e as PointerEvent).clientY - (r.top + r.height / 2)) / r.height;
-    art.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-  });
-  zone.addEventListener('pointerleave', () => { art.style.transform = ''; });
+// 4. Hero: capas en paralaje que siguen al cursor y al scroll (cada .ly tiene su --k)
+const hero = document.querySelector<HTMLElement>('[data-hero]');
+if (hero && !reduce) {
+  const v = { mx: 0, my: 0, sy: 0 };
+  let raf = 0;
+  const apply = () => {
+    raf = 0;
+    hero.style.setProperty('--mx', v.mx.toFixed(3));
+    hero.style.setProperty('--my', v.my.toFixed(3));
+    hero.style.setProperty('--sy', String(Math.round(v.sy)));
+  };
+  const paint = () => { if (!raf) raf = requestAnimationFrame(apply); };
+  if (finePointer) {
+    window.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      if (r.bottom < 0) return;
+      v.mx = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
+      v.my = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
+      paint();
+    }, { passive: true });
+  }
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > hero.offsetHeight + 200) return;
+    v.sy = y;
+    paint();
+  }, { passive: true });
 }
 
 // 5. Botones principales: efecto «magnético» sutil
 if (finePointer && !reduce) {
-  document.querySelectorAll<HTMLElement>('.btn-primary.btn-lg, .hero-copy .btn-primary').forEach((b) => {
+  document.querySelectorAll<HTMLElement>('.btn-primary.btn-lg, [data-hero] .btn-primary').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
       const r = b.getBoundingClientRect();
       const x = (e.clientX - (r.left + r.width / 2)) * 0.15;
