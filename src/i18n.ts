@@ -31,12 +31,19 @@ export const PATHS: [string, string][] = [
   ['/contacto/', '/en/contact/'],
   ['/gracias/', '/en/thanks/'],
   ['/blog/', '/en/blog/'],
-  ['/blog/cuanto-cuesta-una-web/', '/en/blog/how-much-does-a-website-cost-in-spain/'],
-  ['/blog/web-kit-digital-no-funciona/', '/en/blog/kit-digital-website-not-working/'],
   ['/aviso-legal/', '/en/legal-notice/'],
   ['/politica-de-privacidad/', '/en/privacy-policy/'],
   ['/politica-de-cookies/', '/en/cookie-policy/'],
 ];
+
+// Artículos del blog: el par sale del campo `es:` de cada artículo inglés (lo rellena el panel /admin/).
+// Se leen como texto para no importar las páginas (evita una importación circular con Post.astro).
+const enPosts = import.meta.glob<string>('/src/pages/en/blog/*.md', { eager: true, query: '?raw', import: 'default' });
+for (const [file, raw] of Object.entries(enPosts)) {
+  const es = raw.match(/^es:\s*['"]?([a-z0-9-]+)['"]?\s*$/m)?.[1];
+  const en = file.split('/').pop()!.replace(/\.md$/, '');
+  if (es) PATHS.push([`/blog/${es}/`, `/en/blog/${en}/`]);
+}
 
 /** Ruta equivalente en el otro idioma (sin base), o null si no existe. */
 export const alternates = (url: URL): { es: string; en: string } | null => {
