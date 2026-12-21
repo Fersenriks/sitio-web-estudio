@@ -3,7 +3,8 @@
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 // Diseño v3 (en prueba en la home ES): sin foco que sigue al cursor, sin apariciones ni botones magnéticos.
-const v3 = document.documentElement.classList.contains('v3');
+// Lo mismo para el diseño v5.
+const v3 = ['v3', 'v5'].some((c) => document.documentElement.classList.contains(c));
 
 // 1. Tarjetas con foco y borde que siguen al cursor
 const fxTargets = document.querySelectorAll<HTMLElement>(
