@@ -1,20 +1,20 @@
 ---
 import Logo from './Logo.astro';
 import { BRAND } from '../config';
-import { langOf, alternates, UI } from '../i18n';
+import { LANGS, LANG_NAMES, langOf, alternates, route, UI } from '../i18n';
 const lang = langOf(Astro.url);
 const t = UI[lang];
-const NAV = t.nav;
+const NAV = t.nav.map((n) => ({ label: n.label, href: route(lang, n.href) }));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.slice(base.length) || '/';
 // El enlace más específico que coincide con la ruta actual
 const current = NAV.filter((n) => path.startsWith(n.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
 const isCurrent = (href: string) => href === current;
 const alt = alternates(Astro.url);
-const other = t.langSwitch;
-const otherHref = alt ? alt[other.lang] : other.lang === 'en' ? '/en/' : '/';
-const home = lang === 'en' ? '/en/' : '/';
-const demo = lang === 'en' ? '/en/free-demo/' : '/presupuesto/';
+// Si la página no existe en un idioma (p. ej. un artículo sin traducir), el selector lleva a su portada.
+const langs = LANGS.map((l) => ({ l, ...LANG_NAMES[l], href: alt?.[l] ?? route(l, '/') }));
+const home = route(lang, '/');
+const demo = route(lang, '/presupuesto/');
 ---
 <header class="site-header">
   <div class="container">
@@ -34,7 +34,17 @@ const demo = lang === 'en' ? '/en/free-demo/' : '/presupuesto/';
         {NAV.map((n) => (
           <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
         ))}
-        <li class="nav-lang"><a href={otherHref} hreflang={other.lang} lang={other.lang} aria-label={other.aria}>{other.label}</a></li>
+        <li class="nav-lang">
+          <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label={`${t.langAria}: ${LANG_NAMES[lang].name} (${LANG_NAMES[lang].code})`}>
+            {LANG_NAMES[lang].code}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <ul id="lang-list" class="lang-list" aria-label={t.langAria}>
+            {langs.map((x) => (
+              <li><a href={x.href} hreflang={x.l} lang={x.l} aria-current={x.l === lang ? 'true' : undefined}>{x.name}</a></li>
+            ))}
+          </ul>
+        </li>
         <li class="nav-cta"><a href={demo} class="btn btn-primary btn-block">{t.demoCta}</a></li>
       </ul>
     </nav>
@@ -73,7 +83,22 @@ const demo = lang === 'en' ? '/en/free-demo/' : '/presupuesto/';
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', (open ? btn.dataset.close : btn.dataset.open) ?? '');
   });
+  // Selector de idioma: menú desplegable en escritorio; en móvil la lista está siempre visible (CSS).
+  const langBox = document.querySelector<HTMLElement>('.nav-lang');
+  const langBtn = langBox?.querySelector<HTMLButtonElement>('.lang-btn');
+  const setLang = (open: boolean) => {
+    langBox?.classList.toggle('open', open);
+    langBtn?.setAttribute('aria-expanded', String(open));
+  };
+  langBtn?.addEventListener('click', () => setLang(!langBox?.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!langBox?.contains(e.target as Node)) setLang(false); });
+  langBox?.addEventListener('focusout', (e) => { if (e.relatedTarget && !langBox.contains(e.relatedTarget as Node)) setLang(false); });
+
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && langBox?.classList.contains('open')) {
+      setLang(false);
+      langBtn?.focus();
+    }
     if (e.key === 'Escape' && nav?.classList.contains('open')) {
       nav.classList.remove('open');
       btn?.setAttribute('aria-expanded', 'false');

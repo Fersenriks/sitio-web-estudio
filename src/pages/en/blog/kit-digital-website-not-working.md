@@ -36,6 +36,6 @@ Without data there is no way to improve. Track visits, taps on your phone number
 
 ## What if it needs rebuilding?
 
-Your domain and your website are yours: you can have it redesigned by another provider. Our [Kit Digital website rescue programme](/en/services/kit-digital-website-rescue/) starts with a free audit, and the redesign has no upfront cost: you only pay when the new website convinces you.
+Your domain and your website are yours: you can have it redesigned by another provider. Our [Kit Digital website rescue programme](/en/services/kit-digital-website-rescue/) starts with a free audit, and the redesign has no upfront cost: you only pay when you are happy with the new website.
 
 *Independent service, not affiliated with Red.es or the Kit Digital programme.*

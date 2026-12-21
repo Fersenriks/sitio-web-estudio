@@ -1,22 +1,22 @@
 // English version of content.ts. Keep both files in sync.
 import type { Faq } from './services';
-import { PROJECTS, type Project } from './content';
+import type { Project } from './content';
 
-export const MARQUEE_EN = [
-  'Landing pages',
-  'Business websites',
-  'Online stores',
-  'Web apps',
-  'Kit Digital rescue',
-  'SEO',
-  'Demo in 48 h',
-];
+export const TRADES_EN = ['renovation companies', 'builders', 'bricklayers', 'plumbers', 'electricians', 'painters', 'carpenters', 'locksmiths', 'air conditioning installers'];
 
-export const STEPS_EN = [
-  { num: '01', title: 'Message and goals', text: 'You message us on WhatsApp, Telegram or email with your goals and references. Result: a clear brief.' },
-  { num: '02', title: 'Free demo in 48 h', text: 'You see the structure and style of your website before paying anything.' },
-  { num: '03', title: 'Design and build', text: 'Fixed quote, design for your approval, then the build and the forms.' },
-  { num: '04', title: 'Launch and SEO', text: 'Go-live, domain, analytics, technical SEO and handover of all logins.' },
+export const ZONES_EN = ['Valencia', 'Paterna', 'Torrent', 'Burjassot', 'Mislata', 'Alboraya', 'Manises', 'Sagunto', 'Gandia'];
+
+export const INICIO_FAQ_EN: Faq[] = [
+  { q: 'How much does it cost?', a: 'It depends on what you need. We give you a fixed price after you see the demo, before we start.' },
+  { q: 'How long does it take?', a: 'A landing page takes 3–5 working days. A website with several pages, 1–2 weeks.' },
+  { q: 'Do you build websites for plumbers, electricians and bricklayers?', a: 'Yes. We work mostly with renovation companies and trades: bricklayers, plumbers, electricians, painters, carpenters, locksmiths and air conditioning installers. Every website shows your services, photos of your work, the areas you cover and a button to call you.' },
+  { q: 'Do I need to know about websites?', a: 'No. You call us, we ask you simple questions and we take care of the rest.' },
+  { q: 'What if I have no photos or text?', a: 'We write the text. For photos, we tell you how to take them with your phone on your next jobs.' },
+  { q: 'Will I show up on Google Maps?', a: 'We help you create or improve your Google Business Profile and link it to your website. That makes it easier to appear on the map when someone looks for your trade in your area.' },
+  { q: 'Do you only work in Valencia?', a: 'We work mostly in Valencia and the surrounding area: Paterna, Torrent, Burjassot, Mislata, Alboraya, Manises, Sagunto and Gandia. We also build websites remotely for businesses all over Spain.' },
+  { q: 'Can I change the text and photos myself?', a: 'Yes. For small changes, such as a text or photos of new jobs, message us on WhatsApp and we do them. If you would rather do it yourself, we can set up a simple admin panel.' },
+  { q: 'Will the website be mine?', a: 'Yes: the domain, hosting and logins are in your name.' },
+  { q: 'My website was made with Kit Digital and I am not happy with it. Can you help?', a: 'Yes. We review it for free and redesign it with no upfront cost; you pay once you are happy with the new website.' },
 ];
 
 export const HOME_FAQ_EN: Faq[] = [
@@ -41,7 +41,7 @@ export const KIT_FAQ_EN: Faq[] = [
   { q: 'Is it really free?', a: 'The audit and the redesign have no upfront cost. You only pay when you are happy with how the new website performs.' },
   { q: 'Who is it for?', a: 'Businesses that got their website through Kit Digital and are not happy with the result: few visits, few enquiries or a website that does not represent them.' },
   { q: 'Do I lose anything from my Kit Digital grant?', a: 'No. It is an independent service; your website and your domain remain yours.' },
-  { q: 'What if I do not like it?', a: 'If the new website does not convince you, you do not pay for the redesign.' },
+  { q: 'What if I do not like it?', a: 'If you are not happy with the new website, you do not pay for the redesign.' },
   { q: 'How long does it take?', a: 'The audit takes 48 hours; the new website is usually ready in 1–2 weeks.' },
 ];
 
@@ -52,7 +52,7 @@ export const TYPE_EN: Record<Project['type'], string> = {
   'Aplicación web': 'Web app',
 };
 
-const EN: Record<string, { title: string; summary: string }> = {
+export const PROJECT_TEXTS_EN: Record<string, { title: string; summary: string }> = {
   'handyman-valencia': { title: 'Toni Ferrer — handyman in Valencia', summary: 'Design concept: a 3-page website for a home handyman. Emergencies in under 60 minutes, “handyman for a day” with fixed plans and direct contact by phone and WhatsApp. ES / EN, mobile-first.' },
   'clima-valencia': { title: 'Oreig — home air conditioning', summary: 'Design concept: a 3-page website for installing, cleaning and repairing air conditioners in and around Valencia. Guide prices, a yearly maintenance plan, before-and-after cleaning measurements and booking by WhatsApp. Mobile-first.' },
   'ortho-case-tracker': { title: 'Clinical case tracking — web app', summary: 'Internal web app (React, MUI, TypeScript) for an international orthopaedics company headquartered in Australia. Case registry with post-market follow-up, advanced search, case detail view and an iPad and iPhone version. NDA project: individual components and fictional data only.' },
@@ -64,5 +64,3 @@ const EN: Record<string, { title: string; summary: string }> = {
   'peluqueria-canina-valencia': { title: 'Remull — dog grooming in Russafa', summary: 'Design concept: a landing page for a dog groomer. Prices by size and coat, how they handle nervous dogs, a WhatsApp report with photo and notes after every bath, reviews and booking with home pickup. Mobile version and EN.' },
   'fisio-valencia': { title: 'Esquena — physiotherapy in Campanar', summary: 'Design concept: a landing page for a physiotherapy clinic. Free slots for the first visit, a “where does it hurt” map with typical session counts, the 50-minute first visit broken down, team, session bundles and booking. Mobile version and EN.' },
 };
-
-export const PROJECTS_EN: Project[] = PROJECTS.map((p) => ({ ...p, ...(EN[p.slug] ?? {}) }));

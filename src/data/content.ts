@@ -1,15 +1,5 @@
 import type { Faq } from './services';
 
-export const MARQUEE = [
-  'Landing pages',
-  'Webs corporativas',
-  'Tiendas online',
-  'Aplicaciones web',
-  'Rescate Kit Digital',
-  'SEO',
-  'Demo en 48 h',
-];
-
 export const STEPS = [
   { num: '01', title: 'Mensaje y objetivos', text: 'Nos escribes por WhatsApp, Telegram o email: objetivos y referencias. Resultado: un briefing claro.' },
   { num: '02', title: 'Demo gratuita en 48 h', text: 'Ves la estructura y el estilo de tu web antes de pagar nada.' },

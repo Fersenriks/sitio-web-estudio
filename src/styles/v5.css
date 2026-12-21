@@ -47,8 +47,8 @@
   --card-deep: var(--white);
   --logo-tile: var(--ink);
 
-  --font-display: 'Public Sans Variable', 'Public Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
-  --font-sans: 'Public Sans Variable', 'Public Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Public Sans Variable', 'Libre Franklin Variable', 'Public Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Public Sans Variable', 'Libre Franklin Variable', 'Public Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
@@ -424,3 +424,39 @@
 .v5 .cta-panel .lead { color: #eef8fb; }
 .v5 label a { color: var(--cobalt-dark); }
 :root.v5 .badge { background: var(--ink); color: #fff; }
+
+/* Selector de idioma: desplegable en escritorio, lista a la vista en el menú móvil */
+.v5 .main-nav .nav-lang { position: relative; }
+.v5 .lang-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.v5 .lang-btn:hover { color: var(--ink); }
+.v5 .lang-btn svg { transition: transform 0.2s; }
+.v5 .main-nav .nav-lang.open .lang-btn svg { transform: rotate(180deg); }
+.v5 .main-nav .nav-lang .lang-list { display: none; position: absolute; right: 0; top: 100%; min-width: 168px; flex-direction: column; align-items: stretch; gap: 0; padding: 6px; background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.v5 .main-nav .nav-lang.open .lang-list { display: flex; }
+.v5 .main-nav .nav-lang .lang-list a { display: block; padding: 10px 12px; border-radius: var(--r-sm); font-size: 15px; color: var(--ink-2); }
+.v5 .main-nav .nav-lang .lang-list a:hover { background: var(--stone); color: var(--ink); }
+.v5 .main-nav .nav-lang .lang-list a[aria-current] { color: var(--ink); font-weight: 600; }
+@media (max-width: 980px) {
+  .v5 .lang-btn { display: none; }
+  .v5 .main-nav .nav-lang .lang-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; position: static; padding: 10px 0; border: 0; }
+  .v5 .main-nav .nav-lang .lang-list li { border: 0; }
+  .v5 .main-nav .nav-lang .lang-list a { padding: 11px 12px; font-size: 16px; }
+  .v5 .main-nav .nav-lang .lang-list a[aria-current] { background: var(--stone); }
+}
+@media (prefers-reduced-motion: reduce) { .v5 .lang-btn svg { transition: none; } }
+
+/* Palabras más largas en ruso y ucraniano: en móvil el titular baja un poco y los botones pueden ocupar dos líneas */
+@media (max-width: 760px) {
+  .v5:is(:lang(ru), :lang(uk)) .btn { white-space: normal; text-align: center; line-height: 1.25; }
+  .v5:is(:lang(ru), :lang(uk)) .h-title { font-size: clamp(30px, 9.4vw, 42px); }
+}
+/* El menú no se parte en dos líneas en pantallas justas */
+.v5 .main-nav a { white-space: nowrap; }
+@media (min-width: 981px) and (max-width: 1180px) {
+  .v5 .site-header .container { gap: 20px; }
+  .v5 .main-nav > ul { gap: 18px; }
+  .v5 .main-nav .nav-lang { padding-left: 16px; }
+}
+@media (max-width: 760px) { .v5 .prose table { display: block; overflow-x: auto; } }
+/* En ucraniano los titulares van menos apretados: con el interletraje negativo se tocan los puntos de «ії» */
+.v5:lang(uk) .d { letter-spacing: -0.005em !important; }

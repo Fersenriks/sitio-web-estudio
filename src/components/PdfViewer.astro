@@ -1,6 +1,6 @@
 ---
 // Visor de PDF en un <dialog>. Se abre desde cualquier botón con data-pdf-open.
-import { langOf, UI } from '../i18n';
+import { langOf, route, UI } from '../i18n';
 const lang = langOf(Astro.url);
 const t = UI[lang].pdf;
 ---
@@ -30,7 +30,7 @@ const t = UI[lang].pdf;
     </div>
     <div class="pdfv-foot">
       <span class="small muted pdfv-summary"></span>
-      <a href={lang === 'en' ? '/en/free-demo/' : '/presupuesto/'} class="btn btn-primary" style="min-height:44px">{t.cta}</a>
+      <a href={route(lang, '/presupuesto/')} class="btn btn-primary" style="min-height:44px">{t.cta}</a>
     </div>
   </div>
 </dialog>

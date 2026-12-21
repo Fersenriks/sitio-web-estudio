@@ -221,8 +221,3 @@ export const KIT_DIGITAL_CARD = {
   time: '1–2 semanas',
   cta: 'Auditar mi web gratis',
 };
-
-export const ALL_SERVICE_CARDS = [
-  ...SERVICES.map((s) => ({ slug: s.slug, num: s.num, title: s.title, short: s.short, time: s.time, cta: s.cta })),
-  KIT_DIGITAL_CARD,
-];

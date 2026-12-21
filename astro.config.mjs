@@ -21,15 +21,22 @@ const gitDate = (files) => {
 };
 const sourcesOf = (path) => {
   const p = path.replace(/^\/|\/$/g, '');
-  const direct = [`src/pages/${p}.astro`, `src/pages/${p}.md`, `src/pages/${p ? p + '/' : ''}index.astro`].filter(existsSync);
-  if (direct.length) return direct;
-  if (/^servicios\//.test(p)) return ['src/pages/servicios/[slug].astro', 'src/data/services.ts'];
-  if (/^en\/services\//.test(p)) return ['src/pages/en/services/[slug].astro', 'src/data/services.en.ts'];
-  return [];
+  let page = [`src/pages/${p}.astro`, `src/pages/${p}.md`, `src/pages/${p ? p + '/' : ''}index.astro`].find(existsSync);
+  const data = [];
+  if (!page && p.includes('/')) {
+    page = `src/pages/${p.replace(/[^/]+$/, '[slug]')}.astro`;
+    const lang = p.match(/^(en|ru|uk)\//)?.[1];
+    data.push(`src/data/services${lang ? '.' + lang : ''}.ts`);
+  }
+  if (!page || !existsSync(page)) return [];
+  // Las páginas solo eligen la plantilla: el contenido está en src/views/ y src/data/pages/.
+  const view = readFileSync(page, 'utf8').match(/views\/(\w+)\.astro/)?.[1];
+  if (view) data.push(`src/views/${view}.astro`, `src/data/pages/${view}.ts`);
+  return [page, ...data];
 };
 
 // Borradores del blog (draft: true en el artículo): fuera del sitemap.
-const drafts = ['src/pages/blog', 'src/pages/en/blog'].flatMap((dir) =>
+const drafts = ['src/pages/blog', 'src/pages/en/blog', 'src/pages/ru/blog', 'src/pages/uk/blog'].flatMap((dir) =>
   readdirSync(dir)
     .filter((f) => f.endsWith('.md') && /^draft:\s*true\s*$/m.test(readFileSync(`${dir}/${f}`, 'utf8')))
     .map((f) => `${dir.replace('src/pages', '')}/${f.replace(/\.md$/, '')}/`),
@@ -46,13 +53,12 @@ export default defineConfig({
   vite: { build: { target: BROWSERS, cssTarget: BROWSERS } },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(gracias|thanks|404|admin)\/?$/.test(page) && !drafts.some((d) => page.endsWith(d)),
+      filter: (page) => !/\/(gracias|thanks|spasibo|diakuiemo|404|admin)\/?$/.test(page) && !drafts.some((d) => page.endsWith(d)),
       serialize(item) {
         const files = sourcesOf(new URL(item.url).pathname.slice(BASE.replace(/\/$/, '').length));
         const date = files.length ? gitDate(files) : undefined;
         return date ? { ...item, lastmod: date.toISOString() } : item;
       },
-      // Cuando existan /en/, /uk/, /ru/ se añade aquí la config i18n para hreflang.
     }),
   ],
 });
