@@ -2,13 +2,15 @@
 // cabecera al desplazarse, barra de progreso y paralaje del hero.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+// Diseño v3 (en prueba en la home ES): sin foco que sigue al cursor, sin apariciones ni botones magnéticos.
+const v3 = document.documentElement.classList.contains('v3');
 
 // 1. Tarjetas con foco y borde que siguen al cursor
 const fxTargets = document.querySelectorAll<HTMLElement>(
   '.svc-card, .work-card, .work .cover, .card:not(form), .card-solid:not(form), .panel, .post',
 );
-fxTargets.forEach((el) => el.classList.add('fx'));
-if (finePointer) {
+if (!v3) fxTargets.forEach((el) => el.classList.add('fx'));
+if (finePointer && !v3) {
   document.addEventListener('pointermove', (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>('.fx');
     if (!el) return;
@@ -24,7 +26,7 @@ const revealSel = [
   'main .grid > *', 'main .grid-4 > *', 'main .panel', 'main .band ol > li',
   'main .pstep', 'main .faq > *', 'main .prose', 'main .work-card', 'main [data-works] > li',
 ].join(',');
-const all = new Set(document.querySelectorAll<HTMLElement>(revealSel));
+const all = new Set(v3 ? [] : document.querySelectorAll<HTMLElement>(revealSel));
 // Evita animar un elemento dentro de otro que ya se anima
 const items = Array.from(all).filter((el) => {
   if (el.closest('.intro')) return false;
@@ -94,7 +96,7 @@ if (hero && !reduce) {
 }
 
 // 5. Botones principales: efecto «magnético» sutil
-if (finePointer && !reduce) {
+if (finePointer && !reduce && !v3) {
   document.querySelectorAll<HTMLElement>('.btn-primary.btn-lg, [data-hero] .btn-primary').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
       const r = b.getBoundingClientRect();
