@@ -54,7 +54,7 @@ h1{font-weight:700;letter-spacing:-.025em;line-height:1.08;margin-top:18px;max-w
 h1:lang(uk){letter-spacing:0}
 .foot{margin-top:36px;font-size:25px;color:#afc0cf}
 </style></head><body>
-<div class="brand"><svg width="48" height="48" viewBox="0 0 30 30" fill="#fff"><path d="M0 0h9v9H0zM10.5 0h9v9h-9zM10.5 10.5h9v9h-9zM10.5 21h9v9h-9z"/><path fill="#2fd3f0" d="M21 0h9v9h-9z"/></svg>tesela</div>
+<div class="brand"><svg width="48" height="48" viewBox="0 0 30 30" fill="#fff"><path d="M0 0h9v9H0zM10.5 0h9v9h-9zM10.5 10.5h9v9h-9zM10.5 21h9v9h-9z"/><path fill="#2fd3f0" d="M21 0h9v9h-9z"/></svg>faenaweb</div>
 <p class="lbl">${esc(lbl)}</p><h1>${esc(title)}</h1>
 <p class="foot">${esc(foot)}</p>
 </body></html>`;
@@ -69,7 +69,7 @@ for await (const file of walk('dist')) {
   const html = await readFile(file, 'utf8');
   if (/name="robots" content="noindex/.test(html)) continue;
   const h1 = decode((html.match(/property="og:title" content="([^"]*)"/) || [])[1] || '')
-    .replace(/^Tesela — /, '').replace(/ \| Tesela$/, '');
+    .replace(/^Faenaweb — /, '').replace(/ \| Faenaweb$/, '');
   await tab.setContent(page(h1, label(path), TEXTS[langOf(path)].foot, langOf(path)), { waitUntil: 'load' });
   await tab.evaluate(async () => {
     await document.fonts.ready;

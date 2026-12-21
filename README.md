@@ -1,4 +1,4 @@
-# Sitio web del estudio (Tesela, nombre de trabajo)
+# Sitio web del estudio (Faenaweb)
 
 Web estática en [Astro](https://astro.build): español en la raíz, inglés en `/en/`, ruso en `/ru/` y ucraniano en `/uk/`, con `hreflang` entre las cuatro versiones.
 
