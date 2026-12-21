@@ -1,4 +1,5 @@
 /* Movimiento del diseño v5. Se carga después de v5.css; el disparo al hacer scroll está en src/scripts/motion.ts.
+   Con «reducir movimiento» las mismas entradas pasan a ser fundidos, sin desplazamientos (bloque del final).
    Entradas cortas, una sola vez, sin rebotes ni bucles. Las tarjetas no se desplazan al pasar el ratón. */
 
 /* Restos naranjas del diseño v2 que motion.css dejaba al enfocar campos y en los enlaces del blog */
@@ -7,92 +8,90 @@
 :root.v5 .filter:hover { border-color: var(--cobalt); transform: none; }
 .v5 .prose a { text-decoration-color: rgba(0, 124, 153, 0.4); }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* ---------- Entre páginas: fundido corto, la cabecera se queda quieta ---------- */
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
-  .v5 .site-header { view-transition-name: site-header; }
+/* ---------- Entre páginas: fundido corto, la cabecera se queda quieta ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+.v5 .site-header { view-transition-name: site-header; }
 
-  /* ---------- Primera pantalla ---------- */
-  /* El titular sube línea a línea; sin opacidad, para no retrasar el LCP */
-  .v5.js .h-line, .v5.js .intro h1 { animation: line-up 0.9s var(--ease) both; }
-  .v5.js .h-line + .h-line { animation-delay: 0.12s; }
-  .v5.js .h-eyebrow { animation: rv-fade 0.6s ease-out both; }
-  .v5.js .h-hero-text > * { animation: rv-up 0.6s 0.12s var(--ease) backwards; }
-  .v5.js .h-hero-text > :nth-child(2) { animation-delay: 0.2s; }
-  .v5.js .h-hero-text > :nth-child(3) { animation-delay: 0.28s; }
-  /* La ruta se recorre en orden: llamada, demo, web publicada */
-  .v5.js .h-route li { animation: rv-up 0.7s 0.45s var(--ease) backwards; }
-  .v5.js .h-route li:nth-child(2) { animation-delay: 0.75s; }
-  .v5.js .h-route li:nth-child(3) { animation-delay: 1.05s; }
-  .v5.js .h-route picture { display: block; animation: wipe-up 0.8s 0.55s var(--ease) backwards; }
-  .v5.js .h-route li:nth-child(2) picture { animation-delay: 0.85s; }
-  .v5.js .h-route li:nth-child(3) picture { animation-delay: 1.15s; }
+/* ---------- Primera pantalla ---------- */
+/* El titular sube línea a línea; sin opacidad, para no retrasar el LCP */
+.v5.js .h-line, .v5.js .intro h1 { animation: line-up 0.9s var(--ease) both; }
+.v5.js .h-line + .h-line { animation-delay: 0.12s; }
+.v5.js .h-eyebrow { animation: rv-fade 0.6s ease-out both; }
+.v5.js .h-hero-text > * { animation: rv-up 0.6s 0.12s var(--ease) backwards; }
+.v5.js .h-hero-text > :nth-child(2) { animation-delay: 0.2s; }
+.v5.js .h-hero-text > :nth-child(3) { animation-delay: 0.28s; }
+/* La ruta se recorre en orden: llamada, demo, web publicada */
+.v5.js .h-route li { animation: rv-up 0.7s 0.45s var(--ease) backwards; }
+.v5.js .h-route li:nth-child(2) { animation-delay: 0.75s; }
+.v5.js .h-route li:nth-child(3) { animation-delay: 1.05s; }
+.v5.js .h-route picture { display: block; animation: wipe-up 0.8s 0.55s var(--ease) backwards; }
+.v5.js .h-route li:nth-child(2) picture { animation-delay: 0.85s; }
+.v5.js .h-route li:nth-child(3) picture { animation-delay: 1.15s; }
 
-  /* Páginas interiores: en las cabeceras de dos columnas se escalona el texto, no la columna entera */
-  .v5.js .intro > * { animation-name: rv-up; animation-duration: 0.7s; }
-  .v5.js .intro > .stack { animation: none; }
-  .v5.js .intro > .stack > :not(h1) { animation: rv-up 0.7s 0.2s var(--ease) backwards; }
-  .v5.js .intro > .stack > :nth-child(-n + 2):not(h1) { animation: rv-fade 0.6s ease-out backwards; }
-  .v5.js .intro > .stack > :nth-child(5) { animation-delay: 0.28s; }
-  .v5.js .intro > .stack > :nth-child(n + 6) { animation-delay: 0.36s; }
-  .v5.js .page-hero + section > .container { animation: rv-up 0.8s 0.36s var(--ease) backwards; }
+/* Páginas interiores: en las cabeceras de dos columnas se escalona el texto, no la columna entera */
+.v5.js .intro > * { animation-name: rv-up; animation-duration: 0.7s; }
+.v5.js .intro > .stack { animation: none; }
+.v5.js .intro > .stack > :not(h1) { animation: rv-up 0.7s 0.2s var(--ease) backwards; }
+.v5.js .intro > .stack > :nth-child(-n + 2):not(h1) { animation: rv-fade 0.6s ease-out backwards; }
+.v5.js .intro > .stack > :nth-child(5) { animation-delay: 0.28s; }
+.v5.js .intro > .stack > :nth-child(n + 6) { animation-delay: 0.36s; }
+.v5.js .page-hero + section > .container { animation: rv-up 0.8s 0.36s var(--ease) backwards; }
 
-  /* ---------- Al hacer scroll ---------- */
-  .v5 [data-rv='up'], .v5 [data-rv='line'], .v5 [data-rv='check'], .v5 [data-rv='bar'] { opacity: 0; }
-  .v5 [data-rv='left'], .v5 [data-rv='rise'] { opacity: 0; }
+/* ---------- Al hacer scroll ---------- */
+.v5 [data-rv='up'], .v5 [data-rv='line'], .v5 [data-rv='check'], .v5 [data-rv='bar'] { opacity: 0; }
+.v5 [data-rv='left'], .v5 [data-rv='rise'] { opacity: 0; }
 
-  .v5 .rv-in[data-rv='up'], .v5 .rv-in[data-rv='bar'] { animation: rv-up 0.7s var(--rv-d, 0s) var(--ease) both; }
-  .v5 .rv-in[data-rv='line'] { animation: rv-fade 0.6s var(--rv-d, 0s) ease-out both; }
-  .v5 .rv-in[data-rv='left'] { animation: rv-left 0.9s var(--rv-d, 0s) var(--ease) both; }
-  .v5 .rv-in[data-rv='rise'] { animation: rv-rise 1s 0.2s var(--ease) both; }
+.v5 .rv-in[data-rv='up'], .v5 .rv-in[data-rv='bar'] { animation: rv-up 0.7s var(--rv-d, 0s) var(--ease) both; }
+.v5 .rv-in[data-rv='line'] { animation: rv-fade 0.6s var(--rv-d, 0s) ease-out both; }
+.v5 .rv-in[data-rv='left'] { animation: rv-left 0.9s var(--rv-d, 0s) var(--ease) both; }
+.v5 .rv-in[data-rv='rise'] { animation: rv-rise 1s 0.2s var(--ease) both; }
 
-  /* Listas: el texto aparece y la marca se dibuja */
-  .v5 .rv-in[data-rv='check'] { animation: rv-fade 0.4s var(--rv-d, 0s) ease-out both; }
-  .v5 [data-rv='check'] svg path { stroke-dasharray: 22; stroke-dashoffset: 22; }
-  .v5 .rv-in[data-rv='check'] svg path { animation: draw 0.5s calc(var(--rv-d, 0s) + 0.15s) var(--ease) forwards; }
-  .v5 .checks [data-rv='check']::before { clip-path: inset(0 100% 0 0); }
-  .v5 .checks .rv-in[data-rv='check']::before { animation: wipe-right 0.5s calc(var(--rv-d, 0s) + 0.15s) var(--ease) forwards; }
+/* Listas: el texto aparece y la marca se dibuja */
+.v5 .rv-in[data-rv='check'] { animation: rv-fade 0.4s var(--rv-d, 0s) ease-out both; }
+.v5 [data-rv='check'] svg path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+.v5 .rv-in[data-rv='check'] svg path { animation: draw 0.5s calc(var(--rv-d, 0s) + 0.15s) var(--ease) forwards; }
+.v5 .checks [data-rv='check']::before { clip-path: inset(0 100% 0 0); }
+.v5 .checks .rv-in[data-rv='check']::before { animation: wipe-right 0.5s calc(var(--rv-d, 0s) + 0.15s) var(--ease) forwards; }
 
-  /* Proceso: la barra de cada paso se dibuja después de la anterior */
-  .v5 [data-rv='bar']::before { transform: scaleX(0); transform-origin: left; }
-  .v5 .rv-in[data-rv='bar']::before { animation: grow-x 0.6s calc(var(--rv-d, 0s) * 2 + 0.3s) var(--ease) forwards; }
+/* Proceso: la barra de cada paso se dibuja después de la anterior */
+.v5 [data-rv='bar']::before { transform: scaleX(0); transform-origin: left; }
+.v5 .rv-in[data-rv='bar']::before { animation: grow-x 0.6s calc(var(--rv-d, 0s) * 2 + 0.3s) var(--ease) forwards; }
 
-  /* Antes → después: la web nueva barre a la antigua dentro del mismo marco */
-  .v5 [data-rv='swap'] { position: relative; }
-  .v5 [data-rv='swap'] > .rv-old { position: absolute; inset: 0; aspect-ratio: auto; border: 0; border-radius: 0; }
-  .v5 [data-rv='swap'] > picture { display: block; position: relative; clip-path: inset(0 100% 0 0); }
-  .v5 [data-rv='swap']::after { content: ''; position: absolute; inset: 0; border-left: 3px solid var(--cobalt); opacity: 0; }
-  .v5 .rv-in[data-rv='swap'] > picture { animation: wipe-right 1.4s 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
-  .v5 .rv-in[data-rv='swap']::after { animation: sweep 1.4s 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
+/* Antes → después: la web nueva barre a la antigua dentro del mismo marco */
+.v5 [data-rv='swap'] { position: relative; }
+.v5 [data-rv='swap'] > .rv-old { position: absolute; inset: 0; aspect-ratio: auto; border: 0; border-radius: 0; }
+.v5 [data-rv='swap'] > picture { display: block; position: relative; clip-path: inset(0 100% 0 0); }
+.v5 [data-rv='swap']::after { content: ''; position: absolute; inset: 0; border-left: 3px solid var(--cobalt); opacity: 0; }
+.v5 .rv-in[data-rv='swap'] > picture { animation: wipe-right 1.4s 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.v5 .rv-in[data-rv='swap']::after { animation: sweep 1.4s 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
 
-  /* ---------- Controles ---------- */
-  .v5 .btn:active, .v5 .header-cta:active, .v5 .filter:active { transform: scale(0.97); }
-  .v5 .btn, .v5 .header-cta, .v5 .filter { transition: transform 0.15s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s; }
-  .v5 .chip span { transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+/* ---------- Controles ---------- */
+.v5 .btn:active, .v5 .header-cta:active, .v5 .filter:active { transform: scale(0.97); }
+.v5 .btn, .v5 .header-cta, .v5 .filter { transition: transform 0.15s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s; }
+.v5 .chip span { transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
 
-  /* Portfolio: la captura se acerca dentro de su marco, el marco no se mueve */
-  .v5 .work:hover .cover { transform: none; filter: none; }
-  .v5 .work .shot { transform-origin: bottom; transition: transform 0.6s var(--ease); }
-  .v5 .work:hover .shot { transform: scale(1.04); }
+/* Portfolio: la captura se acerca dentro de su marco, el marco no se mueve */
+.v5 .work:hover .cover { transform: none; filter: none; }
+.v5 .work .shot { transform-origin: bottom; transition: transform 0.6s var(--ease); }
+.v5 .work:hover .shot { transform: scale(1.04); }
 
-  /* Preguntas */
-  .v5 .faq details.closing p { opacity: 0; transition: opacity 0.2s; }
+/* Preguntas */
+.v5 .faq details.closing p { opacity: 0; transition: opacity 0.2s; }
 
-  /* Menús y avisos */
-  .v5 .main-nav .nav-lang.open .lang-list { animation: drop 0.2s var(--ease); }
-  .v5 .cookie-bar.show { animation: rv-up 0.6s 1.2s var(--ease) backwards; }
-  .v5 .fab-wa { animation: pop 0.5s 0.9s var(--ease) backwards; transition: transform 0.2s ease-out, background-color 0.2s; }
-  .v5 .pdfv[open] { animation: rv-up 0.35s var(--ease); }
-  .v5 .pdfv[open]::backdrop { animation: rv-fade 0.25s ease-out; }
-  @media (max-width: 980px) {
-    .v5 .main-nav.open { animation: drop 0.25s var(--ease); }
-    .v5 .main-nav.open .lang-list { animation: none; }
-  }
-  .v5 .menu-toggle path { transform-box: fill-box; transform-origin: center; transition: transform 0.25s var(--ease), opacity 0.15s; }
+/* Menús y avisos */
+.v5 .main-nav .nav-lang.open .lang-list { animation: drop 0.2s var(--ease); }
+.v5 .cookie-bar.show { animation: rv-up 0.6s 1.2s var(--ease) backwards; }
+.v5 .fab-wa { animation: pop 0.5s 0.9s var(--ease) backwards; transition: transform 0.2s ease-out, background-color 0.2s; }
+.v5 .pdfv[open] { animation: rv-up 0.35s var(--ease); }
+.v5 .pdfv[open]::backdrop { animation: rv-fade 0.25s ease-out; }
+@media (max-width: 980px) {
+  .v5 .main-nav.open { animation: drop 0.25s var(--ease); }
+  .v5 .main-nav.open .lang-list { animation: none; }
 }
+.v5 .menu-toggle path { transform-box: fill-box; transform-origin: center; transition: transform 0.25s var(--ease), opacity 0.15s; }
 
-/* El icono del menú pasa a ser una cruz (también sin movimiento, solo que al instante) */
+/* El icono del menú pasa a ser una cruz */
 .v5 .menu-toggle path { transform-box: fill-box; transform-origin: center; }
 .v5 .menu-toggle[aria-expanded='true'] path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .v5 .menu-toggle[aria-expanded='true'] path:nth-child(2) { opacity: 0; }
@@ -129,3 +128,27 @@
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* ---------- Reducir movimiento: todo aparece con fundido, nada se desplaza, crece ni se barre ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .v5 *, .v5 *::before, .v5 *::after { transition-property: opacity, color, background-color, border-color !important; }
+  .v5 .btn:active, .v5 .header-cta:active, .v5 .filter:active, .v5 .fab-wa:hover, .v5 .work:hover .shot, .v5 .footer-col a:hover { transform: none; }
+
+  /* Estados iniciales que dependían de recortes o escalas */
+  .v5 [data-rv='check'] svg path { stroke-dasharray: none; }
+  .v5 .checks [data-rv='check']::before { clip-path: none; }
+  .v5 [data-rv='bar']::before { transform: none; opacity: 0; }
+  .v5 [data-rv='swap'] > picture { clip-path: none; opacity: 0; }
+  .v5 .rv-in[data-rv='swap']::after { animation: none; }
+
+  @keyframes rv-up { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rv-left { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rv-rise { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes line-up { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes wipe-up { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes wipe-right { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes grow-x { to { opacity: 1; } }
+  @keyframes drop { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes faq-in { from { opacity: 0; } to { opacity: 1; } }
+}
