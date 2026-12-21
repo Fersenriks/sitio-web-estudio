@@ -161,8 +161,9 @@ a.fx:hover, button.fx:hover, .fx-lift:hover { transform: translateY(-6px); box-s
 
 /* ---------- Sin movimiento ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .js [data-reveal], .js .intro > * { opacity: 1 !important; transform: none !important; }
+  /* El diseño v5 tiene su propia versión suave (motion-v5.css) */
+  :root:not(.v5) *, :root:not(.v5) *::before, :root:not(.v5) *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  :root:not(.v5) [data-reveal], .js:not(.v5) .intro > * { opacity: 1 !important; transform: none !important; }
   .fx:hover, .btn:hover, .step:hover { transform: none !important; }
   .progress { display: none; }
 }

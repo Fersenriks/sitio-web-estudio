@@ -79,8 +79,8 @@ const gallery = {
     let i = 0;
     items.forEach((li) => {
       li.hidden = f !== 'all' && li.dataset.type !== f;
-      if (li.hidden || still) return;
-      li.animate({ opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, { duration: 450, delay: Math.min(i++, 5) * 60, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+      if (li.hidden) return;
+      li.animate({ opacity: [0, 1], transform: [still ? 'none' : 'translateY(16px)', 'none'] }, { duration: 450, delay: Math.min(i++, 5) * 60, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
     });
   }));
 </script>

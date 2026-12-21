@@ -1,6 +1,6 @@
 // Movimiento del sitio (diseño v5). Los estilos están en src/styles/motion-v5.css.
 // Reglas: cada elemento se anima una sola vez, el contenido nunca depende del script
-// (sin JS o con «reducir movimiento» todo se ve desde el principio) y nada se mueve al pasar el ratón por las tarjetas.
+// (sin JS todo se ve desde el principio; con «reducir movimiento» solo hay fundidos) y nada se mueve al pasar el ratón por las tarjetas.
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -77,9 +77,9 @@ function setupReveal() {
       (kind === 'swap' ? half : near).observe(el);
     });
 }
-if (!reduce && 'IntersectionObserver' in window && 'getAnimations' in Element.prototype) setupReveal();
+if ('IntersectionObserver' in window && 'getAnimations' in Element.prototype) setupReveal();
 
-// 2. Preguntas: se abren y se cierran con altura animada
+// 2. Preguntas: se abren y se cierran con altura animada (con «reducir movimiento», solo el fundido del texto en CSS)
 if (!reduce) {
   document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach((box) => {
     const summary = box.querySelector('summary');
