@@ -372,7 +372,7 @@
 .v5 .logo svg rect { transition: none; }
 .v5 .logo:hover svg rect { transform: none; }
 .v5 .logo .logo-mark { display: none; }
-.v5 .logo .logo-mark-v5 { display: block; width: 26px; height: 26px; color: var(--ink); }
+.v5 .logo .logo-mark-v5 { display: block; width: 21px; height: 28px; color: var(--ink); }
 .v5 .logo .logo-cyan { fill: var(--cobalt); }
 .v5 .site-footer .logo .logo-mark-v5 { color: #fff; }
 .v5 .site-footer .logo .logo-cyan { fill: var(--cyan); }

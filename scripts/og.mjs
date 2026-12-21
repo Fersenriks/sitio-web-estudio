@@ -54,7 +54,7 @@ h1{font-weight:700;letter-spacing:-.025em;line-height:1.08;margin-top:18px;max-w
 h1:lang(uk){letter-spacing:0}
 .foot{margin-top:36px;font-size:25px;color:#afc0cf}
 </style></head><body>
-<div class="brand"><svg width="48" height="48" viewBox="0 0 30 30" fill="#fff"><path d="M0 0h9v9H0zM10.5 0h9v9h-9zM10.5 10.5h9v9h-9zM10.5 21h9v9h-9z"/><path fill="#2fd3f0" d="M21 0h9v9h-9z"/></svg>faenaweb</div>
+<div class="brand"><svg width="38" height="51" viewBox="0 0 30 40.5" fill="#fff"><path d="M0 0h9v9H0zM10.5 0h9v9h-9zM0 10.5h9v9H0zM0 21h9v9H0zM10.5 21h9v9h-9zM0 31.5h9v9H0z"/><path fill="#2fd3f0" d="M21 0h9v9h-9z"/></svg>faenaweb</div>
 <p class="lbl">${esc(lbl)}</p><h1>${esc(title)}</h1>
 <p class="foot">${esc(foot)}</p>
 </body></html>`;
