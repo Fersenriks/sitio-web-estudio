@@ -9,8 +9,8 @@ const { size = 30, id = 'lg' } = Astro.props;
   <rect x="4" y="34" width="26" height="26" rx="6" fill="#F2F0ED" style="fill:var(--logo-tile, #F2F0ED)"></rect>
   <rect x="34" y="34" width="26" height="26" rx="6" fill="#F2F0ED" style="fill:var(--logo-tile, #F2F0ED)"></rect>
 </svg>
-<!-- Monograma v5: «F» alta de bloques (cuadrícula 3×4); el bloque superior derecho, en cian. Solo visible con .v5 -->
-<svg class="logo-mark-v5" width={Math.round(size * 0.74)} height={size} viewBox="0 0 30 40.5" aria-hidden="true">
-  <path d="M0 0h9v9H0zM10.5 0h9v9h-9zM0 10.5h9v9H0zM0 21h9v9H0zM10.5 21h9v9h-9zM0 31.5h9v9H0z" fill="currentColor"></path>
+<!-- Monograma v5: «F» de bloques (cuadrícula 3×3); el bloque superior derecho, en cian. Solo visible con .v5 -->
+<svg class="logo-mark-v5" width={size} height={size} viewBox="0 0 30 30" aria-hidden="true">
+  <path d="M0 0h9v9H0zM10.5 0h9v9h-9zM0 10.5h9v9H0zM10.5 10.5h9v9h-9zM0 21h9v9H0z" fill="currentColor"></path>
   <path d="M21 0h9v9h-9z" class="logo-cyan"></path>
 </svg>
