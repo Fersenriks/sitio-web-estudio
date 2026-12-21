@@ -82,7 +82,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .split { display: flex; flex-wrap: wrap; gap: 56px; }
 .split > :first-child { flex: 1 1 320px; }
 .split > :last-child { flex: 2 1 560px; }
-.page-clip { position: relative; overflow-x: clip; }
+.page-clip { position: relative; overflow-x: hidden; }
+/* clip no rompe la cabecera sticky; hidden queda solo para iOS < 16, donde clip no existe. */
+@supports (overflow-x: clip) { .page-clip { overflow-x: clip; } }
 
 /* Luces */
 .glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.45; pointer-events: none; z-index: 0; }
