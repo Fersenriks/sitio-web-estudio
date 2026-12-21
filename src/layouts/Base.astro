@@ -8,16 +8,10 @@ import '@fontsource-variable/source-serif-4/opsz.css';
 import '@fontsource-variable/ibm-plex-sans/wght.css';
 import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
 import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
-// Diseño v4 (en prueba solo en la home ES): Anybody (titulares) + Instrument Sans (texto), estilos bajo .v4
-import '@fontsource-variable/anybody/standard.css';
-import '@fontsource-variable/instrument-sans/wght.css';
-import anybodyLatin from '@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2?url';
-import instrumentLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/motion.css';
 import '../styles/theme-light.css';
 import '../styles/v3.css';
-import '../styles/v4.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { BRAND, CONTACT, LINKS } from '../config';
@@ -32,11 +26,10 @@ interface Props {
   breadcrumbs?: { name: string; href?: string }[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
-  v3?: boolean; // diseño v3 en prueba
-  v4?: boolean; // diseño v4 en prueba
+  v3?: boolean; // nuevo diseño en prueba
 }
 
-const { title, description, schema = [], breadcrumbs, noindex = false, ogType = 'website', v3 = false, v4 = false } = Astro.props;
+const { title, description, schema = [], breadcrumbs, noindex = false, ogType = 'website', v3 = false } = Astro.props;
 const site = Astro.site!;
 const lang = langOf(Astro.url);
 const t = UI[lang];
@@ -98,17 +91,12 @@ const crumbSchema = breadcrumbs
 const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 ---
 <!doctype html>
-<html lang={t.htmlLang} class={v4 ? 'v4' : v3 ? 'v3' : undefined}>
+<html lang={t.htmlLang} class={v3 ? 'v3' : undefined}>
 <head>
   <meta charset="utf-8" />
-  <script is:inline>(function(d){d.classList.add('js');if(d.classList.contains('v3')||d.classList.contains('v4'))return;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light'}catch(e){}})(document.documentElement)</script>
+  <script is:inline>(function(d){d.classList.add('js');if(d.classList.contains('v3'))return;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light'}catch(e){}})(document.documentElement)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {v4 ? (
-    <>
-      <link rel="preload" href={anybodyLatin} as="font" type="font/woff2" crossorigin />
-      <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
-    </>
-  ) : v3 ? (
+  {v3 ? (
     <>
       <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
       <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
@@ -132,7 +120,7 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
   ) : (
     <link rel="alternate" hreflang={t.htmlLang} href={canonical} />
   )}
-  <meta name="theme-color" content={v4 ? '#F4F1EA' : v3 ? '#FFFFFF' : '#141414'} />
+  <meta name="theme-color" content={v3 ? '#FFFFFF' : '#141414'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />

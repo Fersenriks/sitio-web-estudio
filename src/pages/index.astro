@@ -1,421 +1,234 @@
 ---
-// Home ES con el diseño v4 (en prueba). El resto del sitio sigue como estaba hasta que se apruebe.
-// Composición «salón»: los trabajos mandan; la interfaz es papel, tinta y un solo color de acción.
-import { Picture } from 'astro:assets';
+// Home ES con el diseño v3 (en prueba). El resto del sitio sigue en v2 hasta que se apruebe.
 import Base from '../layouts/Base.astro';
 import FaqList from '../components/FaqList.astro';
 import { HOME_FAQ, STEPS, PROJECTS } from '../data/content';
 import { SERVICES } from '../data/services';
+import { withBase } from '../lib/url';
 import { faqSchema } from '../lib/schema';
-import { BRAND, CONTACT, LINKS } from '../config';
+import { BRAND, LINKS } from '../config';
 import { UI } from '../i18n';
 
-import navallaDesk from '../assets/home/navalla-escritorio.jpg';
-import esquenaMob from '../assets/home/esquena-movil.jpg';
-import oreigDesk from '../assets/home/oreig-escritorio.jpg';
-import oreigMob from '../assets/home/oreig-movil.jpg';
-import bandejaDesk from '../assets/home/bandeja-escritorio.jpg';
-import orthoApp from '../assets/home/ortho-app.jpg';
-
 const t = UI.es;
-const ready = PROJECTS.filter((p) => p.ready);
-const fmt = ['avif', 'webp'] as const;
-// Momento de cada paso del proceso (en vez de numerarlos)
-const when = ['El primer día', 'En 48 horas', 'Con el presupuesto aprobado', 'Al terminar'];
-const included = ['Diseño para móvil y ordenador', 'Formularios a tu email, WhatsApp o Telegram', 'SEO técnico y analítica', 'Hosting, dominio y SSL configurados', 'Código, dominio y cuentas a tu nombre'];
+// Tres trabajos para el primer bloque: los que mejor se ven en miniatura
+const works = ['barberia-valencia', 'fisio-valencia', 'clima-valencia']
+  .map((slug) => PROJECTS.find((p) => p.slug === slug))
+  .filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
+const readyCount = PROJECTS.filter((p) => p.ready).length;
+const pagesLabel = (n: number | null) => (n && n > 1 ? `, ${n} páginas` : '');
 ---
 <Base
   title="Diseño web, landing pages y tiendas online"
   description={BRAND.description}
   schema={[faqSchema(HOME_FAQ)]}
-  v4
+  v3
 >
-  <!-- Apertura: el trabajo pequeño arriba a la derecha, el grande abajo a la izquierda -->
-  <section class="o-open">
-    <figure class="o-small">
-      <Picture src={esquenaMob} formats={fmt} widths={[260, 390, 520]} sizes="(max-width: 760px) 40vw, 260px" alt="Versión móvil de la landing de Esquena, una clínica de fisioterapia en Campanar" loading="eager" />
-      <figcaption>Esquena, fisioterapia. Móvil</figcaption>
-    </figure>
-    <h1 class="d o-title">Webs que te traen clientes</h1>
-    <p class="o-context">Diseñamos y programamos landings, webs corporativas y tiendas online. Primero ves tu demo gratis en 48&nbsp;horas; después, un presupuesto cerrado.</p>
-    <div class="o-actions o-open-actions">
-      <a href="/presupuesto/" class="btn btn-primary">Solicitar demo gratis</a>
-      <a href="/portfolio/" class="btn btn-outline">Ver proyectos</a>
-    </div>
-    <figure class="o-large">
-      <Picture src={navallaDesk} formats={fmt} widths={[640, 960, 1440]} sizes="(max-width: 760px) 100vw, 52vw" alt="Primera pantalla de la web de Navalla, una barbería en Benimaclet" loading="eager" fetchpriority="high" />
-      <figcaption>Navalla, barbería en Benimaclet. Ordenador</figcaption>
-    </figure>
-  </section>
-
-  <!-- Una web, dos pantallas, en el mismo eje -->
-  <section class="o-pair" aria-labelledby="pair-title">
-    <h2 id="pair-title" class="d o-h2">La misma web en el ordenador y en el móvil</h2>
-    <figure class="o-pair-desk">
-      <Picture src={oreigDesk} formats={fmt} widths={[640, 960, 1440]} sizes="(max-width: 760px) 100vw, 62vw" alt="Web de Oreig, aire acondicionado a domicilio, en pantalla de ordenador" />
-    </figure>
-    <figure class="o-pair-mob">
-      <Picture src={oreigMob} formats={fmt} widths={[240, 360, 480]} sizes="(max-width: 760px) 44vw, 16vw" alt="La misma web de Oreig en un móvil" />
-    </figure>
-    <p class="o-pair-note"><strong>Oreig, aire acondicionado a domicilio en Valencia.</strong> Tres páginas con precios orientativos, plan anual de mantenimiento y cita por WhatsApp. Cada bloque se compone dos veces: una para la pantalla ancha y otra para el pulgar.</p>
-  </section>
-
-  <!-- Un trabajo entero y, debajo, el índice de proyectos -->
-  <section class="o-index" aria-labelledby="index-title">
-    <figure class="o-spread">
-      <Picture src={bandejaDesk} formats={fmt} widths={[640, 960, 1440]} sizes="(max-width: 760px) 100vw, 76vw" alt="Primera pantalla de la landing de Bandeja, una escuela de pádel en Benicalap" />
-      <figcaption>Bandeja, escuela de pádel en Benicalap. Landing con grupos y plazas libres en la primera pantalla.</figcaption>
-    </figure>
-    <div class="o-index-body">
-      <h2 id="index-title" class="d o-h2">Proyectos</h2>
-      <p class="o-index-note">Casi todos son conceptos de diseño para negocios de Valencia; la aplicación de ortopedia es un encargo real. Cada uno se abre entero, en PDF.</p>
-      <ul class="o-index-list">
-        {ready.map((p) => {
-          const [name, what] = p.title.split(' — ');
-          return (
-            <li>
-              <a href="/portfolio/">
-                <span class="o-name">{name}</span>
-                <span class="o-what">{what ?? ''}</span>
-                <span class="o-type">{p.type}</span>
-              </a>
-            </li>
-          );
-        })}
+  <section class="h-hero">
+    <div class="container">
+      <div class="h-hero-grid">
+        <h1 class="d h-title">Webs que te traen clientes</h1>
+        <div class="h-hero-side">
+          <p class="h-lead">Diseñamos y programamos landings, webs corporativas y tiendas online rápidas y preparadas para Google. Primero ves tu demo gratis; después, un presupuesto cerrado.</p>
+          <div class="row h-ctas">
+            <a href="/presupuesto/" class="btn btn-primary">Solicitar demo gratis</a>
+            <a href="/portfolio/" class="btn btn-outline">Ver proyectos</a>
+          </div>
+        </div>
+      </div>
+      <ul class="h-facts">
+        <li><strong class="d">48 h</strong><span>para ver tu demo, sin pagar nada</span></li>
+        <li><strong class="d">3–5 días</strong><span>para publicar una landing</span></li>
+        <li><strong class="d">2 h</strong><span>para responder a tu mensaje</span></li>
       </ul>
-      <a href="/portfolio/" class="link">Abrir el portfolio</a>
     </div>
   </section>
 
-  <!-- Servicios: qué hacemos, qué incluye y qué necesitamos de ti -->
-  <section class="o-services" aria-labelledby="svc-title">
-    <h2 id="svc-title" class="d o-h2">Qué hacemos</h2>
-    <ul class="o-svc">
-      {SERVICES.map((s) => (
-        <li>
-          <a href={`/servicios/${s.slug}/`}>
-            <h3 class="d">{s.title}</h3>
-            <p>{s.short}</p>
-            <span class="o-time">{s.time}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <div class="o-scope">
-      <div>
-        <h3>En todos los proyectos</h3>
-        <ul>{included.map((i) => <li>{i}</li>)}</ul>
+  <section class="h-works" aria-labelledby="h-works-title">
+    <div class="container">
+      <div class="h-works-head">
+        <h2 id="h-works-title" class="h-works-note">Diseños recientes. Cada uno se abre entero, en PDF.</h2>
+        <a href="/portfolio/" class="link">Ver los {readyCount} proyectos</a>
       </div>
-      <div>
-        <h3>Lo que necesitamos de ti</h3>
-        <p>Una conversación corta, tu logo y tus textos si ya los tienes. Si no, te ayudamos a prepararlos.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Aplicaciones web: el encargo real, detalle y pie comparten borde -->
-  <section class="o-app" aria-labelledby="app-title">
-    <div class="o-app-text">
-      <h2 id="app-title" class="d o-h3">También aplicaciones web</h2>
-      <p>Seguimiento de casos clínicos para una empresa internacional de ortopedia con sede en Australia: registro de casos, búsqueda avanzada y versión para iPad e iPhone. React, MUI y TypeScript.</p>
-      <p class="o-fine">Proyecto bajo NDA: solo componentes sueltos y datos ficticios.</p>
-    </div>
-    <figure class="o-app-shot">
-      <Picture src={orthoApp} formats={fmt} widths={[700, 1100, 1800]} sizes="(max-width: 760px) 100vw, 64vw" alt="Pantallas de la aplicación de seguimiento de casos: lista de casos en el móvil y búsqueda avanzada" />
-    </figure>
-  </section>
-
-  <!-- Kit Digital: el caso que necesita otro enfoque -->
-  <section id="kit-digital" class="o-kit" aria-labelledby="kit-title">
-    <h2 id="kit-title" class="d o-h2 o-kit-title">¿Tu web del Kit Digital no trae clientes? La rediseñamos gratis.</h2>
-    <div class="o-kit-body">
-      <p>Si tu web se hizo con el bono Kit Digital y no te aporta lo que esperabas, la auditamos gratis y la rediseñamos sin coste inicial. Solo pagas cuando la nueva web te convenza.</p>
-      <div class="o-actions">
-        <a href="/servicios/rescate-web-kit-digital/#auditoria" class="btn btn-outline">Auditar mi web gratis</a>
-        <a href="/servicios/rescate-web-kit-digital/" class="link">Cómo funciona</a>
-      </div>
-      <p class="o-fine">Servicio independiente, no vinculado a Red.es ni al programa Kit Digital.</p>
-    </div>
-  </section>
-
-  <!-- Proceso: la decisión importante es tuya, después de ver la demo -->
-  <section class="o-proc" aria-labelledby="proc-title">
-    <div class="o-proc-in">
-      <div class="o-proc-head">
-        <h2 id="proc-title" class="d o-h2">Decides después de ver tu web</h2>
-        <p>En 48 horas te enseñamos la estructura y el estilo. Si te gusta, te enviamos un presupuesto cerrado. Si no, no pagas nada.</p>
-      </div>
-      <ol class="o-steps">
-        {STEPS.map((s, i) => (
+      <ul class="h-works-grid">
+        {works.map((w) => (
           <li>
-            <span class="o-when">{when[i]}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
+            <a href="/portfolio/" class="h-work">
+              <span class="h-shot">
+                {w.image && <img src={withBase(w.image)} alt={`Diseño de ${w.title}`} width="800" height="600" loading="lazy" decoding="async" />}
+              </span>
+              <span class="h-work-title">{w.title}</span>
+              <span class="h-work-type">{w.type}{pagesLabel(w.type === 'Landing page' ? null : w.pages)}</span>
+            </a>
           </li>
         ))}
-      </ol>
-      <a href="/proceso/" class="o-proc-link">Ver el proceso completo</a>
-    </div>
-  </section>
-
-  <section class="o-faq" aria-labelledby="faq-title">
-    <div>
-      <h2 id="faq-title" class="d o-h2">Preguntas frecuentes</h2>
-      <p>¿Tienes otra duda? <a href="/preguntas-frecuentes/" class="link">Ver todas</a> o escríbenos.</p>
-    </div>
-    <FaqList items={HOME_FAQ} openFirst />
-  </section>
-
-  <!-- Contacto: condiciones junto a la acción -->
-  <section class="o-contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="d o-big">Cuéntanos tu proyecto</h2>
-    <div class="o-contact-row">
-      <ul class="o-terms">
-        <li>Demo gratis en 48 horas, sin compromiso.</li>
-        <li>Si te gusta, presupuesto cerrado. Si no, no pagas nada.</li>
-        <li>Respondemos en {CONTACT.responseTime}.</li>
       </ul>
-      <div class="o-contact-act">
-        <a href="/presupuesto/" class="btn btn-primary btn-lg">Solicitar demo gratis</a>
-        <a href={LINKS.whatsapp(t.waText)} class="btn btn-outline btn-lg" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        <p class="o-ways">También por <a href={LINKS.telegram} target="_blank" rel="noopener">Telegram</a> o <a href={LINKS.email}>email</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section-stone">
+    <div class="container">
+      <div class="sec-intro">
+        <h2 class="d display-l">Qué hacemos</h2>
+        <p>Cada servicio tiene su página con plazos, qué incluye y preguntas frecuentes. El precio lo cerramos contigo antes de empezar.</p>
+      </div>
+      <ul class="svc-list">
+        {SERVICES.map((s) => (
+          <li>
+            <a href={`/servicios/${s.slug}/`}>
+              <h3>{s.title}</h3>
+              <p>{s.short}</p>
+              <span class="time">{s.time}</span>
+              <span class="go" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="kit-digital" class="section">
+    <div class="container h-kit">
+      <div class="h-kit-text">
+        <h2 class="d display-m">¿Tu web del Kit Digital no trae clientes? La rediseñamos gratis.</h2>
+        <p>Si tu web se hizo con el bono Kit Digital y no estás contento con lo que te aporta, la rediseñamos sin coste inicial. Solo pagas cuando la nueva web te convenza.</p>
+        <div class="row">
+          <a href="/servicios/rescate-web-kit-digital/#auditoria" class="btn btn-primary">Auditar mi web gratis</a>
+          <a href="/servicios/rescate-web-kit-digital/" class="link">Cómo funciona</a>
+        </div>
+        <p class="tiny subtle">Servicio independiente, no vinculado a Red.es ni al programa Kit Digital.</p>
+      </div>
+      <ol class="h-kit-steps">
+        {[
+          ['Auditoría gratuita', 'Revisamos tráfico, velocidad, SEO y por qué no llegan contactos.'],
+          ['Rediseño sin coste', 'Nueva web rápida, optimizada para Google y pensada para convertir.'],
+          ['Pagas con resultados', 'Pagas cuando estés contento con cómo funciona la nueva web.'],
+        ].map(([title, text], i) => (
+          <li><span class="d n">{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section h-proc">
+    <div class="container">
+      <div class="sec-intro">
+        <h2 class="d display-l">Cuatro pasos hasta el lanzamiento</h2>
+        <p>Sabes qué pasa en cada momento y qué recibes al final de cada paso.</p>
+      </div>
+      <ol class="h-steps">
+        {STEPS.map((s, i) => (
+          <li><span class="d n">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+      <p class="h-proc-link"><a href="/proceso/">Ver el proceso completo</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container h-faq">
+      <div>
+        <h2 class="d display-l">Preguntas frecuentes</h2>
+        <p>Respuestas cortas y directas. ¿Tienes otra duda? <a href="/preguntas-frecuentes/" class="link">Ver todas</a> o escríbenos.</p>
+      </div>
+      <FaqList items={HOME_FAQ} openFirst />
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-grid">
+      <h2 class="d display-l">Cuéntanos tu proyecto y en 48 h ves tu demo</h2>
+      <div>
+        <p>Sin compromiso. Si te gusta, te enviamos un presupuesto cerrado; si no, no pagas nada.</p>
+        <div class="row">
+          <a href="/presupuesto/" class="btn btn-white">Solicitar demo gratis</a>
+          <a href={LINKS.whatsapp(t.waText)} class="btn btn-ghost" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+        <p class="ways">También por <a href={LINKS.telegram} target="_blank" rel="noopener">Telegram</a> o <a href={LINKS.email}>email</a></p>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  /* Márgenes laterales y separación comunes */
-  .o-open, .o-pair, .o-index, .o-services, .o-app, .o-kit, .o-faq, .o-contact, .o-proc-in {
-    --side: clamp(20px, 4vw, 64px);
-    --gap: clamp(16px, 1.8vw, 32px);
-    box-sizing: border-box;
-    max-width: 1520px;
-    margin-inline: auto;
-    padding-inline: var(--side);
-  }
-  figure { margin: 0; }
-  figure :global(img) { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--ink-3); }
-  .o-h2 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1.02; text-wrap: balance; }
-  .o-h3 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; }
-  .o-fine { font-size: 14px; color: var(--ink-3); }
-  .o-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .h-hero { padding: 88px 0 0; }
+  .h-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+  .h-title { font-size: clamp(48px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -0.022em; }
+  .h-hero-side { padding-bottom: 10px; }
+  .h-lead { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 460px; }
+  .h-ctas { margin-top: 32px; }
+  .h-facts { list-style: none; padding: 0; margin-top: 72px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .h-facts li { padding: 22px 24px 0 0; }
+  .h-facts li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+  .h-facts strong { display: block; font-size: 30px; font-weight: 500; line-height: 1.1; }
+  .h-facts span { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-3); }
 
-  /* Las capturas llevan un filo fino para que el borde de la web no se funda con el papel */
-  .o-large :global(img), .o-small :global(img), .o-pair :global(img), .o-spread :global(img), .o-app-shot :global(img) {
-    outline: 1px solid rgba(20, 20, 19, 0.12);
-    outline-offset: -1px;
-  }
-  .o-small :global(img), .o-pair-mob :global(img) { border-radius: 14px; }
+  .h-works { padding: 72px 0 112px; }
+  .h-works-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .h-works-note { font-size: 15px; font-weight: 400; color: var(--ink-3); }
+  .h-works-head .link { font-size: 15px; }
+  .h-works-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .h-work { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+  .h-work:hover { color: var(--ink); }
+  .h-shot { display: block; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--stone); transition: border-color 0.2s; }
+  .h-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .h-work:hover .h-shot { border-color: var(--ink); }
+  .h-work-title { margin-top: 16px; font-size: 17px; font-weight: 600; }
+  .h-work:hover .h-work-title { color: var(--cobalt); }
+  .h-work-type { margin-top: 2px; font-size: 15px; color: var(--ink-3); }
 
-  /* 1. Apertura: titular arriba a lo ancho, móvil colgado alto a la derecha, web grande abajo */
-  .o-open {
-    display: grid;
-    grid-template-columns: minmax(0, 4.3fr) minmax(0, 0.2fr) minmax(0, 6.2fr) minmax(0, 1.7fr);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas:
-      'title title title other'
-      'context . work other'
-      'actions . work other';
-    column-gap: var(--gap);
-    row-gap: 28px;
-    min-height: min(calc(100svh - 81px), 860px);
-    padding-top: clamp(40px, 4.4vw, 72px);
-    padding-bottom: clamp(32px, 3vw, 48px);
-  }
-  .o-small { grid-area: other; align-self: start; }
-  .o-small :global(img) { max-height: min(52svh, 440px); width: auto; max-width: 100%; }
-  .o-title { grid-area: title; font-size: clamp(52px, 7.6vw, 128px); line-height: 0.94; text-wrap: balance; max-width: 8em; }
-  .o-context { grid-area: context; align-self: end; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: var(--ink-2); max-width: 36ch; }
-  .o-open-actions { grid-area: actions; align-self: end; }
-  .o-large { grid-area: work; align-self: end; margin-top: clamp(24px, 3vw, 48px); }
+  .h-kit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
+  .h-kit-text { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .h-kit-text > p:not(.tiny) { font-size: 18px; color: var(--ink-2); }
+  .h-kit-text .row { margin-top: 12px; gap: 24px; }
+  .h-kit-steps { list-style: none; padding: 0; align-self: center; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .h-kit-steps li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 28px 32px; }
+  .h-kit-steps li + li { border-top: 1px solid var(--line); }
+  .h-kit-steps .n { font-size: 28px; line-height: 1.1; color: var(--cobalt); }
+  .h-kit-steps h3 { font-size: 18px; font-weight: 600; }
+  .h-kit-steps p { font-size: 16px; color: var(--ink-2); margin-top: 4px; }
 
-  /* 2. Dos pantallas */
-  .o-pair {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    row-gap: clamp(24px, 3vw, 48px);
-    align-items: end;
-    margin-top: clamp(96px, 11vw, 176px);
-  }
-  .o-pair .o-h2 { grid-column: 1 / 8; }
-  .o-pair-desk { grid-column: 1 / 9; }
-  .o-pair-mob { grid-column: 9 / 11; }
-  .o-pair-note { grid-column: 1 / 7; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
-  .o-pair-note strong { color: var(--ink); font-weight: 600; }
+  .h-proc { background: var(--night); color: #fff; }
+  .h-proc .sec-intro p { color: var(--on-night); }
+  .h-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .h-steps li { padding: 28px 28px 0 0; }
+  .h-steps li + li { padding-left: 28px; border-left: 1px solid rgba(255, 255, 255, 0.16); }
+  .h-steps .n { display: block; font-size: 44px; line-height: 1; color: #8fa8e6; }
+  .h-steps h3 { font-size: 18px; font-weight: 600; margin-top: 24px; }
+  .h-steps p { font-size: 15px; color: var(--on-night); margin-top: 8px; }
+  .h-proc-link { margin-top: 48px; font-size: 15px; }
+  .h-proc-link a { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+  .h-proc-link a:hover { color: #fff; border-color: #fff; }
 
-  /* 3. Trabajo entero + índice */
-  .o-index { margin-top: clamp(96px, 11vw, 176px); }
-  .o-spread { width: min(100%, 1180px); margin-inline: auto; }
-  .o-index-body {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    grid-template-areas: 'title list' 'note list' 'link list';
-    grid-template-rows: auto auto 1fr;
-    column-gap: var(--gap);
-    row-gap: 16px;
-    margin-top: clamp(64px, 7vw, 112px);
-  }
-  .o-index-body .o-h2 { grid-area: title; }
-  .o-index-note { grid-area: note; font-size: 16px; color: var(--ink-2); max-width: 34ch; }
-  .o-index-body > .link { grid-area: link; justify-self: start; align-self: start; margin-top: 8px; }
-  .o-index-list { grid-area: list; list-style: none; padding: 0; border-top: 1px solid var(--ink); }
-  .o-index-list li { border-bottom: 1px solid var(--line); }
-  .o-index-list a {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 2.4fr);
-    gap: 16px;
-    align-items: baseline;
-    padding: 16px 0;
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .o-name { font-family: var(--font-display); font-weight: 680; font-stretch: 79%; font-size: 26px; line-height: 1.1; }
-  .o-what { font-size: 16px; color: var(--ink-2); }
-  .o-type { font-size: 15px; color: var(--ink-3); text-align: right; }
-  .o-index-list a:hover .o-name { color: var(--vermilion-dark); }
+  .h-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+  .h-faq > div > p { margin-top: 20px; font-size: 17px; color: var(--ink-2); }
 
-  /* 4. Servicios */
-  .o-services {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    margin-top: clamp(112px, 12vw, 200px);
-  }
-  .o-services .o-h2 { grid-column: 1 / 7; }
-  .o-svc { grid-column: 4 / 13; list-style: none; padding: 0; margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink); }
-  .o-svc li { border-bottom: 1px solid var(--line); }
-  .o-svc a {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr);
-    gap: var(--gap);
-    align-items: baseline;
-    padding: 28px 0;
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .o-svc h3 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; }
-  .o-svc p { font-size: 16px; color: var(--ink-2); }
-  .o-time { font-size: 15px; color: var(--ink-3); text-align: right; }
-  .o-svc a:hover h3 { color: var(--vermilion-dark); }
-  .o-scope { grid-column: 4 / 13; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap); margin-top: 48px; }
-  .o-scope h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
-  .o-scope ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .o-scope li, .o-scope p { font-size: 16px; color: var(--ink-2); }
-  .o-scope p { max-width: 38ch; }
-
-  /* 5. Aplicación web: el texto se apoya en el borde inferior de la captura */
-  .o-app {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    align-items: end;
-    margin-top: clamp(112px, 12vw, 200px);
-  }
-  .o-app-text { grid-column: 1 / 5; display: flex; flex-direction: column; gap: 16px; padding-bottom: 4px; }
-  .o-app-text p:not(.o-fine) { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
-  .o-app-shot { grid-column: 5 / 13; }
-
-  /* 6. Kit Digital: titular largo, respuesta desplazada */
-  .o-kit {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    margin-top: clamp(120px, 14vw, 224px);
-  }
-  .o-kit-title { grid-column: 1 / 11; font-size: clamp(36px, 5vw, 80px); }
-  .o-kit-body { grid-column: 7 / 12; display: flex; flex-direction: column; gap: 24px; margin-top: clamp(28px, 3vw, 48px); }
-  .o-kit-body > p:first-child { font-size: 18px; line-height: 1.55; color: var(--ink-2); }
-
-  /* 7. Proceso: el único bloque oscuro de la página (cambio de escala a mitad) */
-  .o-proc { background: var(--night); color: var(--paper); margin-top: clamp(112px, 12vw, 200px); padding: clamp(80px, 9vw, 144px) 0; }
-  .o-proc-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); align-items: end; }
-  .o-proc-head p { font-size: 18px; line-height: 1.55; color: var(--on-night); max-width: 42ch; }
-  .o-steps { list-style: none; padding: 0; margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-  .o-steps li { border-top: 1px solid rgba(244, 241, 234, 0.3); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-  .o-when { font-size: 15px; color: var(--vermilion); font-weight: 600; }
-  .o-steps h3 { font-family: var(--font-display); font-weight: 680; font-stretch: 79%; font-size: 28px; line-height: 1.05; }
-  .o-steps p { font-size: 15px; line-height: 1.55; color: var(--on-night); }
-  .o-proc-link { display: inline-block; margin-top: 48px; color: var(--paper); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(244, 241, 234, 0.5); }
-  .o-proc-link:hover { color: #fff; border-color: #fff; }
-
-  /* 8. FAQ */
-  .o-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap) 64px; margin-top: clamp(112px, 12vw, 200px); align-items: start; }
-  .o-faq > div > p { margin-top: 20px; font-size: 17px; color: var(--ink-2); }
-
-  /* 9. Contacto */
-  .o-contact { margin-top: clamp(120px, 14vw, 224px); padding-bottom: clamp(96px, 10vw, 160px); }
-  .o-big { font-size: clamp(52px, 9.5vw, 168px); line-height: 0.95; }
-  .o-contact-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--ink); }
-  .o-terms { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 18px; color: var(--ink-2); }
-  .o-contact-act { display: flex; flex-wrap: wrap; gap: 12px; align-content: start; }
-  .o-ways { flex-basis: 100%; margin-top: 8px; font-size: 15px; color: var(--ink-3); }
-  .o-ways a { color: var(--ink); }
-
-  @media (max-width: 1100px) {
-    .o-index-list a { grid-template-columns: minmax(0, 1fr) auto; }
-    .o-what { grid-column: 1 / -1; grid-row: 2; }
-    .o-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
-  }
-
-  @media (max-width: 1100px) and (min-width: 761px) {
-    .o-open { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); grid-template-areas: 'title other' 'context other' 'actions other' 'work work'; grid-template-rows: auto 1fr auto auto; min-height: 0; }
-    .o-title { font-size: clamp(52px, 7.4vw, 80px); }
-    .o-small { justify-self: end; }
-  }
   @media (max-width: 900px) {
-    .o-index-body { grid-template-columns: 1fr; grid-template-areas: 'title' 'note' 'list' 'link'; grid-template-rows: none; }
-    .o-services .o-h2, .o-svc, .o-scope { grid-column: 1 / -1; }
-    .o-app-text, .o-app-shot { grid-column: 1 / -1; }
-    .o-app-text { order: 2; margin-top: 24px; }
-    .o-kit-title { grid-column: 1 / -1; }
-    .o-kit-body { grid-column: 3 / -1; }
-    .o-proc-head, .o-faq, .o-contact-row { grid-template-columns: 1fr; }
+    .h-hero-grid, .h-kit, .h-faq { grid-template-columns: 1fr; gap: 24px; }
+    .h-kit { gap: 40px; }
+    .h-steps { grid-template-columns: 1fr 1fr; }
+    .h-steps li:nth-child(3) { padding-left: 0; border-left: 0; }
   }
-
   @media (max-width: 760px) {
-    /* Apertura en el móvil: titular y móvil uno al lado del otro, el trabajo grande entero debajo */
-    .o-open {
-      grid-template-columns: minmax(0, 2.9fr) minmax(0, 7.1fr);
-      grid-template-areas:
-        'title title'
-        'context context'
-        'actions actions'
-        'other work';
-      grid-template-rows: auto auto auto auto;
-      min-height: 0;
-      padding-top: 28px;
-      row-gap: 28px;
-    }
-    .o-small :global(img) { max-height: none; width: 100%; border-radius: 10px; }
-    .o-small { justify-self: stretch; align-self: start; margin-top: 8px; }
-    .o-title { font-size: clamp(38px, 11vw, 60px); }
-    .o-context { font-size: 17px; max-width: none; }
-    .o-large { margin-top: 0; }
-    .o-large figcaption { display: none; }
-    .o-small figcaption { display: none; }
-    .o-open-actions .btn { flex: 1 1 100%; }
-    .o-pair { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 88px; }
-    .o-pair .o-h2 { grid-column: 1 / -1; }
-    .o-pair-desk { grid-column: 1 / -1; }
-    .o-pair-mob { grid-column: 1 / 4; }
-    .o-pair-note { grid-column: 4 / -1; font-size: 15px; align-self: end; }
-  }
-  @media (max-width: 480px) {
-    .o-pair-mob { grid-column: 1 / 4; }
-    .o-pair-note { grid-column: 1 / -1; }
-    .o-index { margin-top: 88px; }
-    .o-index-body { margin-top: 48px; }
-    .o-name { font-size: 22px; }
-    .o-type { font-size: 14px; }
-    .o-svc a { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
-    .o-time { text-align: left; }
-    .o-scope { grid-template-columns: 1fr; gap: 32px; }
-    .o-kit-body { grid-column: 1 / -1; }
-    .o-steps { grid-template-columns: 1fr; row-gap: 28px; }
-    .o-contact-act .btn { flex: 1 1 100%; }
-    .o-terms { font-size: 17px; }
+    .h-hero { padding-top: 48px; }
+    .h-title { font-size: 50px; line-height: 1.04; }
+    .h-lead { font-size: 17px; }
+    .h-ctas { margin-top: 24px; }
+    .h-ctas .btn { flex: 1 1 100%; }
+    .h-facts { grid-template-columns: 1fr; margin-top: 44px; }
+    .h-facts li, .h-facts li + li { padding: 16px 0; border-left: 0; display: flex; align-items: baseline; gap: 14px; }
+    .h-facts li + li { border-top: 1px solid var(--line); }
+    .h-facts strong { font-size: 24px; min-width: 110px; }
+    .h-facts span { margin: 0; }
+    .h-works { padding: 40px 0 72px; }
+    .h-works-head { flex-direction: column; gap: 6px; }
+    .h-works-grid { grid-template-columns: 1fr; }
+    .h-kit-steps li { padding: 22px 20px; grid-template-columns: 44px 1fr; }
+    .h-steps { grid-template-columns: 1fr; }
+    .h-steps li, .h-steps li + li { padding: 24px 0; border-left: 0; display: grid; grid-template-columns: 56px 1fr; column-gap: 8px; }
+    .h-steps li + li { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .h-steps .n { font-size: 32px; grid-row: span 2; }
+    .h-steps h3 { margin-top: 0; }
   }
 </style>
