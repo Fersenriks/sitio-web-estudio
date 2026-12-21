@@ -336,6 +336,11 @@
 .v5 .fab-wa:hover { color: #fff; background: #1ebe5a; }
 /* Botón de WhatsApp siempre visible, también en escritorio (verde de WhatsApp: se reconoce al instante) */
 @media (min-width: 761px) { .v5 .fab-wa { right: 24px; bottom: 24px; width: 60px; height: 60px; } }
+/* Telegram, encima del botón de WhatsApp (azul de Telegram) */
+.v5 .fab-wa.fab-tg { bottom: 84px; background: #229ed9; }
+.v5 .fab-wa.fab-tg:hover { background: #1a8bc2; }
+.v5 .fab-wa.fab-tg svg { margin-left: -2px; }
+@media (min-width: 761px) { .v5 .fab-wa.fab-tg { bottom: 96px; } }
 @media (max-width: 760px) { .v5 .fab-wa { display: inline-flex; } 
 }
 
@@ -472,10 +477,10 @@
 .v5 .svc-card:hover { border-color: transparent; box-shadow: 0 2px 4px rgba(14, 34, 51, 0.08), 0 12px 32px rgba(14, 34, 51, 0.12); }
 .v5 .svc-card h3, .v5 .svc-card:hover h3 { transform: none; transition: none; }
 .v5 .svc-card .top { display: none; }
-.v5 .svc-card .foot { align-items: center; border-top: 0; padding-top: 8px; }
+.v5 .svc-card .foot { align-items: center; flex-wrap: wrap; border-top: 0; padding-top: 8px; }
 .v5 .svc-card .foot .time { order: 2; }
 .v5 .svc-card .foot .cta, .v5 .svc-card:hover .foot .cta {
-  order: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  order: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; white-space: nowrap;
   border-radius: var(--r-md); background: var(--cobalt); color: #fff; font-size: 15px; font-weight: 600;
   letter-spacing: 0; transition: background-color 0.2s;
 }
