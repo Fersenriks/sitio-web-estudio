@@ -202,7 +202,7 @@
 .v5 .breadcrumbs a:hover { color: var(--ink); }
 
 /* Cabecera de página interior */
-.v5 .page-hero { padding: 48px 0 72px; }
+.v5 .page-hero { padding-top: 48px; padding-bottom: 72px; }
 .v5 .page-hero .stack { max-width: 860px; }
 
 /* Bloque «En resumen» */
@@ -460,3 +460,21 @@
 @media (max-width: 760px) { .v5 .prose table { display: block; overflow-x: auto; } }
 /* En ucraniano los titulares van menos apretados: con el interletraje negativo se tocan los puntos de «ії» */
 .v5:lang(uk) .d { letter-spacing: -0.005em !important; }
+
+/* Tarjetas de servicio: sombra en vez de borde, botón propio y sin movimientos del título al pasar el ratón */
+.v5 .svc-card {
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(14, 34, 51, 0.06), 0 6px 20px rgba(14, 34, 51, 0.07);
+  transition: box-shadow 0.2s ease;
+}
+.v5 .svc-card:hover { border-color: transparent; box-shadow: 0 2px 4px rgba(14, 34, 51, 0.08), 0 12px 32px rgba(14, 34, 51, 0.12); }
+.v5 .svc-card h3, .v5 .svc-card:hover h3 { transform: none; transition: none; }
+.v5 .svc-card .top { display: none; }
+.v5 .svc-card .foot { align-items: center; border-top: 0; padding-top: 8px; }
+.v5 .svc-card .foot .time { order: 1; }
+.v5 .svc-card .foot .cta, .v5 .svc-card:hover .foot .cta {
+  order: 2; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border-radius: var(--r-md); background: var(--cobalt); color: #fff; font-size: 15px; font-weight: 600;
+  letter-spacing: 0; transition: background-color 0.2s;
+}
+.v5 .svc-card:hover .foot .cta { background: var(--cobalt-dark); }
