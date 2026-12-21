@@ -35,7 +35,7 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
     <section class="blk h-hero" aria-labelledby="h-title">
       <h1 id="h-title" class="h-h1">
         <span class="h-eyebrow">{x.eyebrow}</span>
-        <span class="d h-title">{x.h1[0]}<br />{x.h1[1]}</span>
+        <span class="d h-title"><span class="h-line">{x.h1[0]}</span>{' '}<span class="h-line">{x.h1[1]}</span></span>
       </h1>
       <div class="h-hero-text">
         <p class="h-lead">{x.lead}</p>
@@ -240,6 +240,7 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   .h-eyebrow { font-family: var(--font-sans); font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: 0; color: var(--cobalt-dark); }
   .h-trades { font-size: 15px; color: var(--ink-2); }
   .h-title { display: block; font-size: clamp(44px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.03em; }
+  .h-line { display: block; }
   .h-lead { font-size: 19px; color: var(--ink-2); max-width: 540px; }
   .h-ctas { margin-top: 36px; }
   .h-note { margin-top: 20px; font-size: 14px; color: var(--ink-3); }

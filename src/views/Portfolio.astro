@@ -75,7 +75,13 @@ const gallery = {
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const f = b.dataset.filter;
-    items.forEach((li) => { li.hidden = f !== 'all' && li.dataset.type !== f; });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0;
+    items.forEach((li) => {
+      li.hidden = f !== 'all' && li.dataset.type !== f;
+      if (li.hidden || still) return;
+      li.animate({ opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, { duration: 450, delay: Math.min(i++, 5) * 60, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+    });
   }));
 </script>
 <style>
