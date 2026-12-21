@@ -3,9 +3,15 @@ import '@fontsource-variable/unbounded/wght.css';
 import '@fontsource-variable/onest/wght.css';
 import unboundedLatin from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
 import onestLatin from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
+// Diseño v3 (en prueba solo en la home ES): fuentes y estilos bajo la clase .v3
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/ibm-plex-sans/wght.css';
+import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
+import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/motion.css';
 import '../styles/theme-light.css';
+import '../styles/v3.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { BRAND, CONTACT, LINKS } from '../config';
@@ -20,9 +26,10 @@ interface Props {
   breadcrumbs?: { name: string; href?: string }[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  v3?: boolean; // nuevo diseño en prueba
 }
 
-const { title, description, schema = [], breadcrumbs, noindex = false, ogType = 'website' } = Astro.props;
+const { title, description, schema = [], breadcrumbs, noindex = false, ogType = 'website', v3 = false } = Astro.props;
 const site = Astro.site!;
 const lang = langOf(Astro.url);
 const t = UI[lang];
@@ -84,13 +91,22 @@ const crumbSchema = breadcrumbs
 const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 ---
 <!doctype html>
-<html lang={t.htmlLang}>
+<html lang={t.htmlLang} class={v3 ? 'v3' : undefined}>
 <head>
   <meta charset="utf-8" />
-  <script is:inline>(function(d){d.classList.add('js');try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light'}catch(e){}})(document.documentElement)</script>
+  <script is:inline>(function(d){d.classList.add('js');if(d.classList.contains('v3'))return;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light'}catch(e){}})(document.documentElement)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="preload" href={unboundedLatin} as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href={onestLatin} as="font" type="font/woff2" crossorigin />
+  {v3 ? (
+    <>
+      <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+      <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
+    </>
+  ) : (
+    <>
+      <link rel="preload" href={unboundedLatin} as="font" type="font/woff2" crossorigin />
+      <link rel="preload" href={onestLatin} as="font" type="font/woff2" crossorigin />
+    </>
+  )}
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -104,7 +120,7 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
   ) : (
     <link rel="alternate" hreflang={t.htmlLang} href={canonical} />
   )}
-  <meta name="theme-color" content="#141414" />
+  <meta name="theme-color" content={v3 ? '#FFFFFF' : '#141414'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />

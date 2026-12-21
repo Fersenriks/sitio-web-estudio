@@ -54,7 +54,8 @@ const demo = lang === 'en' ? '/en/free-demo/' : '/presupuesto/';
     themeBtn?.setAttribute('title', label);
     themeMeta?.setAttribute('content', light ? '#F6F4F0' : '#141414');
   };
-  syncTheme();
+  // En el diseño v3 no hay tema claro/oscuro: el color de la barra lo fija Base.
+  if (!root.classList.contains('v3')) syncTheme();
   themeBtn?.addEventListener('click', () => {
     const light = root.dataset.theme !== 'light';
     root.classList.add('theme-anim');
