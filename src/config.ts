@@ -1,7 +1,7 @@
 // Datos generales del estudio. TODO: sustituir los valores marcados con [ ] antes del lanzamiento.
 
 export const BRAND = {
-  name: 'Tesela', // nombre de trabajo; si cambia, basta con cambiarlo aquí y en el logo
+  name: 'Faenaweb', // si cambia: aquí, en el logo y en scripts/og.mjs
   legalName: '[Nombre y apellidos del titular]', // autónomo, cuando esté dado de alta
   nif: '[NIF]',
   address: '[Dirección fiscal]',

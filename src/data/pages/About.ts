@@ -6,7 +6,7 @@ const es = {
   description: `${BRAND.name} es un estudio de desarrollo web que hace landing pages, webs corporativas, tiendas online y aplicaciones web para pymes y autónomos.`,
   name: 'Sobre nosotros',
   h1: 'Webs hechas *pieza a pieza*',
-  lead: `${BRAND.name} significa «tesela», la pieza de un mosaico. Así entendemos una web: diseño, textos, código, velocidad y SEO encajados con precisión para que el conjunto traiga clientes.`,
+  lead: `En ${BRAND.name}, «faena» es trabajo bien hecho. Así entendemos una web: diseño, textos, código, velocidad y SEO al servicio de una cosa, que te lleguen clientes.`,
   summary: `${BRAND.name} es un estudio de desarrollo web que trabaja en remoto con pymes y autónomos de España y Europa. Hacemos landing pages, webs corporativas, tiendas online y aplicaciones web, con demo gratuita en 48 h y presupuesto cerrado.`,
   how: 'Cómo *trabajamos*',
   values: [
@@ -27,7 +27,7 @@ const en: typeof es = {
   description: `${BRAND.name} is a web development studio that builds landing pages, business websites, online stores and web apps for small businesses and freelancers.`,
   name: 'About us',
   h1: 'Websites built *piece by piece*',
-  lead: `${BRAND.name} means “tessera”, a single tile in a mosaic. That is how we see a website: design, copy, code, speed and SEO fitted together precisely so the whole thing brings in clients.`,
+  lead: `“Faena” is Spanish for work, a job to be done. That is how ${BRAND.name} sees a website: design, copy, code, speed and SEO all doing one job, bringing you clients.`,
   summary: `${BRAND.name} is a web development studio working remotely with small businesses and freelancers in Spain and Europe. We build landing pages, business websites, online stores and web apps, with a free demo in 48 hours and a fixed quote.`,
   how: 'How we *work*',
   values: [
@@ -45,10 +45,10 @@ const en: typeof es = {
 
 const ru: typeof es = {
   title: 'О студии: сайты в Испании на русском',
-  description: 'Tesela — веб-студия в Валенсии. Делаем сайты для мастеров и малого бизнеса, говорим по-русски, по-украински, по-испански и по-английски.',
+  description: `${BRAND.name} — веб-студия в Валенсии. Делаем сайты для мастеров и малого бизнеса, говорим по-русски, по-украински, по-испански и по-английски.`,
   name: 'О нас',
   h1: 'Сайты, собранные *по кусочкам*',
-  lead: `${BRAND.name} по-испански — кусочек мозаики. Так мы понимаем и сайт: дизайн, тексты, код, скорость и SEO точно подогнаны друг к другу, чтобы всё вместе приводило клиентов.`,
+  lead: `«Faena» по-испански — работа, дело. Так в ${BRAND.name} понимают и сайт: дизайн, тексты, код, скорость и SEO работают на одно — чтобы к вам приходили клиенты.`,
   summary: `${BRAND.name} — студия веб-разработки, которая удалённо работает с малым бизнесом и самозанятыми в Испании и Европе. Делаем лендинги, корпоративные сайты, интернет-магазины и веб-приложения: бесплатное демо за 48 часов и точная цена до начала работы.`,
   how: 'Как мы *работаем*',
   values: [
@@ -66,10 +66,10 @@ const ru: typeof es = {
 
 const uk: typeof es = {
   title: 'Про студію: сайти в Іспанії українською',
-  description: 'Tesela — вебстудія у Валенсії. Робимо сайти для майстрів і малого бізнесу, говоримо українською, російською, іспанською та англійською.',
+  description: `${BRAND.name} — вебстудія у Валенсії. Робимо сайти для майстрів і малого бізнесу, говоримо українською, російською, іспанською та англійською.`,
   name: 'Про нас',
   h1: 'Сайти, складені *по шматочках*',
-  lead: `${BRAND.name} іспанською — шматочок мозаїки. Так ми розуміємо й сайт: дизайн, тексти, код, швидкість і SEO точно припасовані одне до одного, щоб усе разом приводило клієнтів.`,
+  lead: `«Faena» іспанською — робота, справа. Так у ${BRAND.name} розуміють і сайт: дизайн, тексти, код, швидкість і SEO працюють на одне — щоб до вас приходили клієнти.`,
   summary: `${BRAND.name} — студія веброзробки, яка дистанційно працює з малим бізнесом і самозайнятими в Іспанії та Європі. Робимо лендинги, корпоративні сайти, інтернет-магазини та вебзастосунки: безкоштовне демо за 48 годин і точна ціна до початку роботи.`,
   how: 'Як ми *працюємо*',
   values: [
