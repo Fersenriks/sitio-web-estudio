@@ -1,9 +1,9 @@
 ---
-import { langOf, UI } from '../i18n';
+import { langOf, route, UI } from '../i18n';
 const lang = langOf(Astro.url);
 const f = UI[lang].form;
-const thanks = lang === 'en' ? '/en/thanks/' : '/gracias/';
-const privacy = lang === 'en' ? '/en/privacy-policy/' : '/politica-de-privacidad/';
+const thanks = route(lang, '/gracias/');
+const privacy = route(lang, '/politica-de-privacidad/');
 ---
 <form name="auditoria-kit-digital" method="POST" action={thanks} data-netlify="true" netlify-honeypot="empresa-web" class="form z" style="flex:1 1 400px" aria-label={f.kitAria}>
   <input type="hidden" name="form-name" value="auditoria-kit-digital" />

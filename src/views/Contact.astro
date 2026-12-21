@@ -1,0 +1,58 @@
+---
+// Textos: src/data/pages/Contact.ts
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { CONTACT, LINKS } from '../config';
+import { hl } from '../lib/hl';
+import { TEXTS } from '../data/pages/Contact';
+import { langOf, route, UI } from '../i18n';
+
+const lang = langOf(Astro.url);
+const x = TEXTS[lang];
+const r = (p: string) => route(lang, p);
+const t = UI[lang];
+---
+<Base
+  title={x.title}
+  description={x.description}
+  breadcrumbs={[{ name: x.name, href: r('/contacto/') }]}
+  schema={[{ '@context': 'https://schema.org', '@type': 'ContactPage', name: x.name, url: new URL(r('/contacto/'), Astro.site!).href }]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
+  <section class="container intro" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <div class="stack" style="flex:1 1 420px">
+      <Breadcrumbs items={[{ name: x.name }]} />
+      <p class="lbl lbl-accent">{x.name}</p>
+      <h1 class="d" style="font-size:clamp(34px,5vw,50px);line-height:1.1;letter-spacing:-0.03em" set:html={hl(x.h1)} />
+      <p class="lead">{x.lead} {t.responseTime}.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href={LINKS.whatsapp(t.waText)} target="_blank" rel="noopener" class="wa">
+          <span style="display:flex;flex-direction:column;gap:4px"><span class="lbl" style="color:inherit">WhatsApp</span><span style="font-size:22px;font-weight:600">{x.waTitle}</span></span>
+          <span style="font-size:15px;font-weight:500">{x.waNote}</span>
+        </a>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+          <a href={LINKS.telegram} target="_blank" rel="noopener" class="btn btn-outline btn-lg" style="justify-content:flex-start">Telegram <span class="arr" aria-hidden="true">↗</span></a>
+          <a href={LINKS.email} class="btn btn-outline btn-lg" style="justify-content:flex-start">Email</a>
+        </div>
+        <dl class="cdl">
+          <div><dt>Email</dt><dd><a href={LINKS.email}>{CONTACT.email}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd>{CONTACT.whatsappDisplay}</dd></div>
+          <div><dt>Telegram</dt><dd>@{CONTACT.telegramUser}</dd></div>
+          <div><dt>{x.hours}</dt><dd>{t.hours}</dd></div>
+        </dl>
+      </div>
+      <p class="small muted">{x.remote}</p>
+    </div>
+    <div style="flex:1 1 480px"><ContactForm name="contacto" title={x.formTitle} /></div>
+  </section>
+</Base>
+<style>
+  .wa { background: var(--gradient); color: var(--on-accent); text-decoration: none; border-radius: 24px; padding: 20px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .wa:hover { color: var(--on-accent); filter: brightness(1.05); }
+  .cdl { margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .cdl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .cdl dt { color: var(--text-muted); }
+  .cdl dd { margin: 0; text-align: right; }
+</style>

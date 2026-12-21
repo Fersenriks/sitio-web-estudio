@@ -1,0 +1,105 @@
+---
+// Textos: src/data/pages/KitRescue.ts
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Summary from '../components/Summary.astro';
+import FaqList from '../components/FaqList.astro';
+import KitForm from '../components/KitForm.astro';
+import { faqSchema, serviceSchema } from '../lib/schema';
+import { LINKS } from '../config';
+import { hl } from '../lib/hl';
+import { DATA } from '../data';
+import { TEXTS } from '../data/pages/KitRescue';
+import { langOf, route } from '../i18n';
+
+const lang = langOf(Astro.url);
+const x = TEXTS[lang];
+const r = (p: string) => route(lang, p);
+const site = Astro.site!;
+const path = r('/servicios/rescate-web-kit-digital/');
+const faq = DATA[lang].kitFaq;
+---
+<Base
+  title={x.title}
+  description={x.description}
+  breadcrumbs={[{ name: x.services, href: r('/servicios/') }, { name: x.name, href: path }]}
+  schema={[serviceSchema({ name: x.name, description: x.summary, url: new URL(path, site).href, site, lang }), faqSchema(faq)]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px" aria-hidden="true"></div>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px" aria-hidden="true"></div>
+
+  <section class="container intro" style="padding-top:32px;padding-bottom:96px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
+    <Breadcrumbs items={[{ name: x.services, href: r('/servicios/') }, { name: x.name }]} />
+    <span class="pill-tag" style="align-self:center">{x.tag}</span>
+    <h1 class="d" style="font-size:clamp(36px,6vw,64px);line-height:1.06;letter-spacing:-0.03em;max-width:1000px" set:html={hl(x.h1)} />
+    <p class="lead" style="max-width:700px">{x.lead}</p>
+    <div class="row" style="justify-content:center">
+      <a href="#auditoria" class="btn btn-primary btn-lg">{x.auditCta}</a>
+      <a href={LINKS.whatsapp(x.waText)} class="btn btn-outline btn-lg" target="_blank" rel="noopener">WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="row small muted" style="list-style:none;padding:0;gap:28px;justify-content:center">{x.promises.map((p) => <li>✓ {p}</li>)}</ul>
+    <div style="text-align:left"><Summary>{x.summary}</Summary></div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="d display-m" style="text-align:center;margin-bottom:48px" set:html={hl(x.painsTitle)} />
+      <div class="grid-4" style="gap:16px">
+        {x.pains.map((p) => (
+          <div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px">
+            <span class="d gt" style="font-size:28px">{p.big}</span>
+            <span style="font-size:17px;font-weight:600">{p.t}</span>
+            <span class="muted" style="font-size:15px;line-height:1.55">{p.d}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="glow glow-a" style="width:500px;height:400px;right:-200px;top:-120px;opacity:.3" aria-hidden="true"></div>
+    <div class="container" style="padding-top:96px;padding-bottom:96px">
+      <h2 class="d display-m" style="text-align:center;margin-bottom:56px" set:html={hl(x.stepsTitle)} />
+      <ol class="grid-4" style="list-style:none;padding:0">
+        {x.steps.map((st) => <li class="step"><span class="step-num">{st.n}</span><h3>{st.t}</h3><p>{st.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+      <div class="card" style="flex:1 1 440px;padding:36px;display:flex;flex-direction:column;gap:16px">
+        <span class="lbl subtle">{x.before}</span>
+        <h3 class="d" style="font-size:26px;font-weight:500">{x.beforeTitle}</h3>
+        <ul class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5">{x.beforeList.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div class="card" style="flex:1 1 440px;padding:36px;display:flex;flex-direction:column;gap:16px;border-color:rgba(245,154,47,.45);position:relative;overflow:hidden" data-after>
+        <div class="glow glow-a" style="width:300px;height:240px;right:-100px;bottom:-120px;opacity:.5" aria-hidden="true"></div>
+        <span class="lbl gt z">{x.after}</span>
+        <h3 class="d z" style="font-size:26px;font-weight:500">{x.afterTitle}</h3>
+        <ul class="checks z" style="font-size:15px;line-height:1.5">{x.afterList.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <h2 class="d display-m" set:html={hl(x.faqTitle)} />
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <section id="auditoria" class="section-tight">
+    <div class="container">
+      <div class="panel" style="padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+        <div class="glow glow-v" style="width:420px;height:320px;left:-140px;top:-140px;opacity:.6" aria-hidden="true"></div>
+        <div class="z" style="flex:1 1 400px;display:flex;flex-direction:column;gap:16px">
+          <h2 class="d" style="font-size:clamp(30px,4vw,40px);line-height:1.1" set:html={hl(x.formTitle)} />
+          <p class="lead">{x.formLead}</p>
+          <p class="tiny subtle">{x.disclaimer}</p>
+        </div>
+        <KitForm />
+      </div>
+    </div>
+  </section>
+</Base>

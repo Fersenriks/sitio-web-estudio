@@ -1,15 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { LINKS } from '../config';
+import Thanks from '../views/Thanks.astro';
 ---
-<Base title="Gracias, hemos recibido tu solicitud" description="Hemos recibido tu solicitud. Te responderemos en menos de 2 horas en horario laboral." noindex>
-  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px" aria-hidden="true"></div>
-  <section class="container intro" style="padding:96px 24px 140px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
-    <h1 class="d display-l">Gracias. <span class="gt">Ya lo tenemos.</span></h1>
-    <p class="lead" style="max-width:560px">Te responderemos en menos de 2 horas en horario laboral. Si es urgente, escríbenos directamente.</p>
-    <div class="row" style="justify-content:center">
-      <a href={LINKS.whatsapp()} class="btn btn-primary" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="/portfolio/" class="btn btn-outline">Ver proyectos <span class="arr" aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-</Base>
+<Thanks />

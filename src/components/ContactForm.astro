@@ -1,15 +1,15 @@
 ---
 // Formulario de Netlify Forms. Las solicitudes llegan al panel de Netlify y por email
 // (Site settings → Forms → Form notifications). Para Telegram: webhook de notificación.
-import { langOf, UI } from '../i18n';
+import { langOf, route, UI } from '../i18n';
 const lang = langOf(Astro.url);
 const f = UI[lang].form;
 interface Props { name?: string; title?: string; preset?: string }
 const { name = 'demo', title = f.title, preset = f.types[0] } = Astro.props;
 const types = f.types;
 const id = (s: string) => `${name}-${s}`;
-const thanks = lang === 'en' ? '/en/thanks/' : '/gracias/';
-const privacy = lang === 'en' ? '/en/privacy-policy/' : '/politica-de-privacidad/';
+const thanks = route(lang, '/gracias/');
+const privacy = route(lang, '/politica-de-privacidad/');
 ---
 <form name={name} method="POST" action={thanks} data-netlify="true" netlify-honeypot="empresa-web" class="form card-solid pad" style="border-radius:var(--r-lg)" aria-labelledby={id('title')}>
   <input type="hidden" name="form-name" value={name} />

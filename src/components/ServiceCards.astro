@@ -1,13 +1,11 @@
 ---
-import { ALL_SERVICE_CARDS } from '../data/services';
-import { ALL_SERVICE_CARDS_EN } from '../data/services.en';
-import { langOf } from '../i18n';
+import { DATA } from '../data';
+import { langOf, route } from '../i18n';
 interface Props { exclude?: string; headingLevel?: 'h2' | 'h3' }
 const { exclude } = Astro.props;
-const en = langOf(Astro.url) === 'en';
-const all = en ? ALL_SERVICE_CARDS_EN : ALL_SERVICE_CARDS;
-const prefix = en ? '/en/services/' : '/servicios/';
-const cards = all.filter((c) => c.slug !== exclude);
+const lang = langOf(Astro.url);
+const prefix = route(lang, '/servicios/');
+const cards = DATA[lang].cards.filter((c) => c.slug !== exclude);
 ---
 <div class="grid">
   {cards.map((s) => (

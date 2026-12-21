@@ -8,6 +8,8 @@ export const GET: APIRoute = ({ site }) => {
       'Allow: /',
       'Disallow: /gracias/',
       'Disallow: /en/thanks/',
+      'Disallow: /ru/spasibo/',
+      'Disallow: /uk/diakuiemo/',
       'Disallow: /admin/',
       '',
       '# Buscadores e IA son bienvenidos',

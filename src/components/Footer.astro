@@ -1,13 +1,12 @@
 ---
 import { BRAND, CONTACT, LINKS } from '../config';
-import { SERVICES } from '../data/services';
-import { SERVICES_EN } from '../data/services.en';
-import { langOf, UI } from '../i18n';
+import { DATA } from '../data';
+import { langOf, route, UI } from '../i18n';
 const lang = langOf(Astro.url);
 const t = UI[lang];
-const services = lang === 'en' ? SERVICES_EN : SERVICES;
-const svcBase = lang === 'en' ? '/en/services/' : '/servicios/';
-const kitHref = lang === 'en' ? '/en/services/kit-digital-website-rescue/' : '/servicios/rescate-web-kit-digital/';
+const services = DATA[lang].services;
+const svcBase = route(lang, '/servicios/');
+const kitHref = route(lang, '/servicios/rescate-web-kit-digital/');
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -25,7 +24,7 @@ const year = new Date().getFullYear();
       </nav>
       <nav class="footer-col" aria-labelledby="f-est">
         <h2 id="f-est">{t.footerStudio}</h2>
-        {t.footerLinks.map(([href, label]) => <a href={href}>{label}</a>)}
+        {t.footerLinks.map(([href, label]) => <a href={route(lang, href)}>{label}</a>)}
       </nav>
       <div class="footer-col">
         <h2>{t.footerContact}</h2>
@@ -39,7 +38,7 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer-bottom">
       <span>© {year} {BRAND.name}</span>
-      {t.legalLinks.map(([href, label]) => <a href={href}>{label}</a>)}
+      {t.legalLinks.map(([href, label]) => <a href={route(lang, href)}>{label}</a>)}
       <a href="/sitemap-index.xml">{t.sitemap}</a>
     </div>
   </div>

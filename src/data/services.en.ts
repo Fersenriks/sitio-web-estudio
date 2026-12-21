@@ -204,8 +204,3 @@ export const KIT_DIGITAL_CARD_EN = {
   time: '1–2 weeks',
   cta: 'Audit my website for free',
 };
-
-export const ALL_SERVICE_CARDS_EN = [
-  ...SERVICES_EN.map((s) => ({ slug: s.slug, num: s.num, title: s.title, short: s.short, time: s.time, cta: s.cta })),
-  KIT_DIGITAL_CARD_EN,
-];

@@ -1,16 +1,15 @@
 ---
 import '@fontsource-variable/unbounded/wght.css';
 import '@fontsource-variable/onest/wght.css';
-import unboundedLatin from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
-import onestLatin from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
-// Diseño v3 (en prueba solo en la home ES): fuentes y estilos bajo la clase .v3
+// Diseño v3 (ya no se usa en ninguna página): fuentes y estilos bajo la clase .v3
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '@fontsource-variable/ibm-plex-sans/wght.css';
-import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
-import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
-// Diseño v5 (en prueba solo en la home ES): Public Sans, paleta acero y cian, estilos bajo .v5
+// Diseño v5, el de todo el sitio: Public Sans, paleta acero y cian, estilos bajo .v5.
+// Public Sans no tiene cirílico: en RU y UK lo pone Libre Franklin, la fuente de la que deriva.
 import '@fontsource-variable/public-sans/wght.css';
 import publicSansLatin from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
+import '@fontsource-variable/libre-franklin/wght.css';
+import franklinCyrillic from '@fontsource-variable/libre-franklin/files/libre-franklin-cyrillic-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/motion.css';
 import '../styles/theme-light.css';
@@ -19,7 +18,7 @@ import '../styles/v5.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { BRAND, CONTACT, LINKS } from '../config';
-import { langOf, alternates, UI } from '../i18n';
+import { LANGS, langOf, alternates, route, UI } from '../i18n';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -30,18 +29,16 @@ interface Props {
   breadcrumbs?: { name: string; href?: string }[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
-  v3?: boolean; // diseño v3 en prueba
-  v5?: boolean; // la página monta sus propios bloques v5 (home); el resto de páginas ES va en una hoja blanca
+  v5?: boolean; // la página monta sus propios bloques v5 (home); el resto va en una hoja blanca
 }
 
-const { title, description, schema = [], breadcrumbs, noindex = false, ogType = 'website', v3 = false, v5 = false } = Astro.props;
+const { title, description, schema = [], breadcrumbs, noindex = false, ogType = 'website', v5 = false } = Astro.props;
 const site = Astro.site!;
 const lang = langOf(Astro.url);
-// v5 es el diseño de todas las páginas ES; la versión EN sigue en v2.
-const v5on = v5 || lang === 'es';
 const t = UI[lang];
 const alt = alternates(Astro.url);
-const home = lang === 'en' ? '/en/' : '/';
+const alts = alt ? LANGS.filter((l) => alt[l]).map((l) => ({ l, href: new URL(alt[l]!, Astro.site!).href })) : [];
+const home = route(lang, '/');
 const canonical = new URL(Astro.url.pathname, site).href;
 const rel = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length) || '/';
 const fullTitle = rel === home ? `${BRAND.name} — ${title}` : `${title} | ${BRAND.name}`;
@@ -60,9 +57,9 @@ const organization = {
   image: new URL('/og.png', site).href,
   description: t.description,
   email: CONTACT.email,
-  areaServed: [{ '@type': 'City', name: 'Valencia' }, ...t.areaServed.map((name) => ({ '@type': 'Country', name }))],
+  areaServed: [{ '@type': 'City', name: t.city }, ...t.areaServed.map((name) => ({ '@type': 'Country', name }))],
   availableLanguage: ['es', 'en', 'uk', 'ru'],
-  knowsAbout: ['Diseño web', 'Diseño web para empresas de reformas', 'Páginas web para fontaneros', 'Páginas web para electricistas', 'Páginas web para albañiles y constructoras', 'Páginas web para autónomos', 'SEO local', 'Perfil de Empresa de Google', 'Landing pages', 'Tiendas online', 'Aplicaciones web', 'SEO técnico', 'Kit Digital'],
+  knowsAbout: t.knowsAbout,
   sameAs: [LINKS.telegram],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -98,45 +95,33 @@ const crumbSchema = breadcrumbs
 const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 ---
 <!doctype html>
-<html lang={t.htmlLang} class={v5on ? 'v5' : v3 ? 'v3' : undefined}>
+<html lang={t.htmlLang} class="v5">
 <head>
   <meta charset="utf-8" />
-  <script is:inline>(function(d){d.classList.add('js');if(d.classList.contains('v3')||d.classList.contains('v5'))return;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light'}catch(e){}})(document.documentElement)</script>
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {v5on ? (
-    <link rel="preload" href={publicSansLatin} as="font" type="font/woff2" crossorigin />
-  ) : v3 ? (
-    <>
-      <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
-      <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
-    </>
-  ) : (
-    <>
-      <link rel="preload" href={unboundedLatin} as="font" type="font/woff2" crossorigin />
-      <link rel="preload" href={onestLatin} as="font" type="font/woff2" crossorigin />
-    </>
-  )}
+  <link rel="preload" href={publicSansLatin} as="font" type="font/woff2" crossorigin />
+  {(lang === 'ru' || lang === 'uk') && <link rel="preload" href={franklinCyrillic} as="font" type="font/woff2" crossorigin />}
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex, follow" />}
   {alt ? (
     <>
-      <link rel="alternate" hreflang="es" href={new URL(alt.es, site).href} />
-      <link rel="alternate" hreflang="en" href={new URL(alt.en, site).href} />
+      {alts.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
       <link rel="alternate" hreflang="x-default" href={new URL(alt.es, site).href} />
     </>
   ) : (
     <link rel="alternate" hreflang={t.htmlLang} href={canonical} />
   )}
-  <meta name="theme-color" content={v5on ? '#FFFFFF' : v3 ? '#FFFFFF' : '#141414'} />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content={BRAND.name} />
   <meta property="og:locale" content={t.locale} />
-  {alt && <meta property="og:locale:alternate" content={lang === 'en' ? 'es_ES' : 'en_GB'} />}
+  {alts.filter((a) => a.l !== lang).map((a) => <meta property="og:locale:alternate" content={UI[a.l].locale} />)}
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -153,7 +138,7 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
   <div class="page-clip">
     <Header />
     <main id="main">
-      {v5on && !v5 ? (
+      {!v5 ? (
         <div class="sheet-wrap"><div class="sheet"><slot /></div></div>
       ) : (
         <slot />
@@ -167,7 +152,7 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
   </a>
 
   <div class="cookie-bar" role="dialog" aria-live="polite" aria-label={t.cookieAria}>
-    <p class="small muted">{t.cookieText} <a href={lang === 'en' ? '/en/cookie-policy/' : '/politica-de-cookies/'}>{t.cookieMore}</a>.</p>
+    <p class="small muted">{t.cookieText} <a href={route(lang, '/politica-de-cookies/')}>{t.cookieMore}</a>.</p>
     <div class="row">
       <button type="button" class="btn btn-white" data-cookie="ok">{t.cookieOk}</button>
     </div>
