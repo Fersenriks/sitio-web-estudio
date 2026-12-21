@@ -1,110 +1,126 @@
-// Efectos de interfaz: foco que sigue al cursor, aparición al hacer scroll,
-// cabecera al desplazarse, barra de progreso y paralaje del hero.
+// Movimiento del sitio (diseño v5). Los estilos están en src/styles/motion-v5.css.
+// Reglas: cada elemento se anima una sola vez, el contenido nunca depende del script
+// (sin JS o con «reducir movimiento» todo se ve desde el principio) y nada se mueve al pasar el ratón por las tarjetas.
+const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-// Diseño v3 (en prueba en la home ES): sin foco que sigue al cursor, sin apariciones ni botones magnéticos.
-// Lo mismo para el diseño v5.
-const v3 = ['v3', 'v5'].some((c) => document.documentElement.classList.contains(c));
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-// 1. Tarjetas con foco y borde que siguen al cursor
-const fxTargets = document.querySelectorAll<HTMLElement>(
-  '.svc-card, .work-card, .work .cover, .card:not(form), .card-solid:not(form), .panel, .post',
-);
-if (!v3) fxTargets.forEach((el) => el.classList.add('fx'));
-if (finePointer && !v3) {
-  document.addEventListener('pointermove', (e) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('.fx');
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }, { passive: true });
-}
+// 1. Aparición al hacer scroll. data-rv = tipo de animación (ver motion-v5.css).
+const GROUPS: [kind: string, selector: string][] = [
+  ['up', [
+    // Home
+    '.h-head > *', '.h-ad-col:first-child', '.h-trade-text > :not(ul)', '.h-kit-text > *', '.h-kit-card li',
+    '.h-inc-title', '.h-inc-you', '#h-proc-title', '.h-proc-link', '.h-form-text > *', '.h-form',
+    '.h-faq > div:first-child > *', '.h-close > *',
+    // Páginas interiores
+    '.sheet section:not(.intro) > .container > h2', '.sheet .split > h2', '.sheet .split > .prose',
+    '.sheet .grid > *', '.sheet .grid-4 > :not(.step)', '.pstep', '.cta-panel > :not(.glow)',
+    '.sheet .section .card', '.panel:not(.cta-panel) > :not(.glow)',
+  ].join()],
+  ['line', '.faq details'],
+  ['check', '.h-checks li, .sheet section:not(.intro) .checks li'],
+  ['bar', '.h-proc li, .step'],
+  ['left', '.h-shot-desk'],
+  ['rise', '.h-shot-phone'],
+  ['swap', '.h-ad-col:last-child .h-shot'],
+];
 
-// 2. Aparición al hacer scroll (con retardo escalonado en rejillas)
-const revealSel = [
-  'main .section-head', 'main h2.display-l', 'main h2.display-m', 'main .split > *',
-  'main .grid > *', 'main .grid-4 > *', 'main .panel', 'main .band ol > li',
-  'main .pstep', 'main .faq > *', 'main .prose', 'main .work-card', 'main [data-works] > li',
-].join(',');
-const all = new Set(v3 ? [] : document.querySelectorAll<HTMLElement>(revealSel));
-// Evita animar un elemento dentro de otro que ya se anima
-const items = Array.from(all).filter((el) => {
-  if (el.closest('.intro')) return false;
-  for (let p = el.parentElement; p; p = p.parentElement) if (all.has(p)) return false;
-  return true;
-});
-items.forEach((el) => {
-  if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
-  const parent = el.parentElement;
-  if (parent && (parent.matches('.grid, .grid-4, .faq, ol, ul'))) {
-    const i = Array.from(parent.children).indexOf(el);
-    el.style.setProperty('--d', `${Math.min(i, 6) * 0.07}s`);
-  }
-});
-if (reduce || !('IntersectionObserver' in window)) {
-  items.forEach((el) => el.classList.add('in'));
-} else {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+function setupReveal() {
+  const show = (el: HTMLElement, i: number) => {
+    el.style.setProperty('--rv-d', `${Math.min(i, 7) * 80}ms`);
+    el.classList.add('rv-in');
+    // Al terminar se retira todo: el elemento vuelve a su estilo normal
+    Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+      el.removeAttribute('data-rv');
+      el.classList.remove('rv-in');
+      el.style.removeProperty('--rv-d');
+      el.querySelector(':scope > .rv-old')?.remove();
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  items.forEach((el) => io.observe(el));
-}
-
-// 3. Cabecera con fondo al desplazarse + barra de progreso
-const header = document.querySelector<HTMLElement>('.site-header');
-const bar = document.querySelector<HTMLElement>('.progress');
-let ticking = false;
-const onScroll = () => {
-  ticking = false;
-  const y = window.scrollY;
-  header?.classList.toggle('scrolled', y > 12);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  bar?.style.setProperty('--p', String(max > 0 ? y / max : 0));
-};
-window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
-
-// 4. Hero: capas en paralaje que siguen al cursor y al scroll (cada .ly tiene su --k)
-const hero = document.querySelector<HTMLElement>('[data-hero]');
-if (hero && !reduce) {
-  const v = { mx: 0, my: 0, sy: 0 };
-  let raf = 0;
-  const apply = () => {
-    raf = 0;
-    hero.style.setProperty('--mx', v.mx.toFixed(3));
-    hero.style.setProperty('--my', v.my.toFixed(3));
-    hero.style.setProperty('--sy', String(Math.round(v.sy)));
   };
-  const paint = () => { if (!raf) raf = requestAnimationFrame(apply); };
-  if (finePointer) {
-    window.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      if (r.bottom < 0) return;
-      v.mx = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
-      v.my = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
-      paint();
-    }, { passive: true });
-  }
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (y > hero.offsetHeight + 200) return;
-    v.sy = y;
-    paint();
-  }, { passive: true });
+  // Los que entran a la vez en pantalla salen escalonados, en orden de lectura
+  const onSee: IntersectionObserverCallback = (entries, io) => {
+    let i = 0;
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      show(en.target as HTMLElement, i++);
+    });
+  };
+  const near = new IntersectionObserver(onSee, { rootMargin: '0px 0px -8% 0px' });
+  const half = new IntersectionObserver(onSee, { threshold: 0.5 });
+
+  const found: [HTMLElement, string][] = [];
+  const seen = new Set<Element>();
+  GROUPS.forEach(([kind, sel]) => document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+    if (!seen.has(el)) { seen.add(el); found.push([el, kind]); }
+  }));
+  // Solo lo que aún queda por debajo de la pantalla: lo ya visible no parpadea. Primero medir, luego escribir.
+  const fold = window.innerHeight;
+  found
+    .filter(([el]) => {
+      if (el.getBoundingClientRect().top < fold) return false;
+      for (let p = el.parentElement; p; p = p.parentElement) if (seen.has(p)) return false;
+      return true;
+    })
+    .forEach(([el, kind]) => {
+      if (kind === 'swap') {
+        // La web antigua ocupa el marco de «Después» hasta que la nueva la barre
+        const old = document.querySelector('.h-old')?.cloneNode(true) as HTMLElement | undefined;
+        if (!old) return;
+        old.classList.add('rv-old');
+        old.removeAttribute('role');
+        old.removeAttribute('aria-label');
+        old.setAttribute('aria-hidden', 'true');
+        el.prepend(old);
+      }
+      el.dataset.rv = kind;
+      (kind === 'swap' ? half : near).observe(el);
+    });
+}
+if (!reduce && 'IntersectionObserver' in window && 'getAnimations' in Element.prototype) setupReveal();
+
+// 2. Preguntas: se abren y se cierran con altura animada
+if (!reduce) {
+  document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach((box) => {
+    const summary = box.querySelector('summary');
+    let anim: Animation | null = null;
+    let closing = false;
+    summary?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const from = box.offsetHeight;
+      anim?.cancel();
+      const opening = !box.open || closing;
+      closing = !opening;
+      box.open = true;
+      const css = getComputedStyle(box);
+      const closed = summary.offsetHeight + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom)
+        + parseFloat(css.borderTopWidth) + parseFloat(css.borderBottomWidth);
+      const to = opening ? box.offsetHeight : closed;
+      box.classList.toggle('closing', closing);
+      box.style.overflow = 'hidden';
+      const run = box.animate({ height: [`${from}px`, `${to}px`] }, { duration: 320, easing: EASE });
+      anim = run;
+      run.onfinish = () => {
+        if (closing) box.open = false;
+        closing = false;
+        box.classList.remove('closing');
+        box.style.overflow = '';
+      };
+    });
+  });
 }
 
-// 5. Botones principales: efecto «magnético» sutil
-if (finePointer && !reduce && !v3) {
-  document.querySelectorAll<HTMLElement>('.btn-primary.btn-lg, [data-hero] .btn-primary').forEach((b) => {
-    b.addEventListener('pointermove', (e) => {
-      const r = b.getBoundingClientRect();
-      const x = (e.clientX - (r.left + r.width / 2)) * 0.15;
-      const y = (e.clientY - (r.top + r.height / 2)) * 0.25;
-      b.style.transform = `translate(${x}px, ${y - 2}px)`;
-    });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
+// 3. Barra de lectura en los artículos del blog
+const bar = document.querySelector<HTMLElement>('.progress');
+if (bar && root.querySelector('article > .page-hero')) {
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const max = root.scrollHeight - window.innerHeight;
+    bar.style.setProperty('--p', String(max > 0 ? window.scrollY / max : 0));
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+  }, { passive: true });
+  paint();
 }
