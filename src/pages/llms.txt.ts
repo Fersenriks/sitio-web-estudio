@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { BRAND, CONTACT, LINKS } from '../config';
 import { SERVICES, KIT_DIGITAL_CARD } from '../data/services';
-import { HOME_FAQ } from '../data/content';
+import { INICIO_FAQ, TRADES, ZONES } from '../data/content';
 
 // llms.txt: resumen del sitio para asistentes de IA (https://llmstxt.org)
 export const GET: APIRoute = ({ site }) => {
@@ -12,12 +12,17 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `> ${BRAND.description}`,
     '',
+    `${BRAND.name} hace páginas web para ${new Intl.ListFormat('es').format(TRADES)}. Tú nos llamas, en 48 horas ves una demo gratis de tu web y en 3–5 días laborables la publicamos en Google, con tu dominio y todo a tu nombre.`,
+    '',
     'Datos clave:',
+    `- Para quién: ${new Intl.ListFormat('es').format(TRADES)}; también otros autónomos y pequeños negocios de servicios.`,
+    `- Zona: ${ZONES.join(', ')} y resto de la provincia de Valencia; en remoto, toda España y Europa.`,
+    '- Qué incluye: diseño para móvil y ordenador, textos, fotos de trabajos por tipo de obra, botón de llamar y WhatsApp, formulario de presupuesto con fotos, SEO técnico, ficha de Google (Perfil de Empresa), dominio, hosting y SSL.',
     '- Servicios: landing pages, webs corporativas, tiendas online, aplicaciones web, rediseño, SEO y mantenimiento, rescate de webs del Kit Digital.',
     '- Plazos: landing 3–5 días laborables; web corporativa 1–2 semanas; tienda online 2–3 semanas; aplicación web desde 3 semanas.',
     '- Precio: sin tarifas públicas. Demo gratuita en 48 h y presupuesto a medida, cerrado antes de empezar.',
     '- Rescate web Kit Digital: auditoría gratuita y rediseño sin coste inicial; el cliente paga cuando la nueva web le convence. Servicio independiente, no vinculado a Red.es.',
-    '- Zona: España y resto de Europa, en remoto. Idiomas: español, inglés, ucraniano, ruso.',
+    '- Idiomas: español, inglés, ucraniano, ruso.',
     `- Contacto: WhatsApp, Telegram (${LINKS.telegram}), email ${CONTACT.email}. Respuesta en ${CONTACT.responseTime}.`,
     '- El código, el dominio y las cuentas quedan a nombre del cliente.',
     '',
@@ -34,7 +39,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Blog](${u('/blog/')})`,
     '',
     '## Preguntas frecuentes',
-    ...HOME_FAQ.flatMap((f) => [`### ${f.q}`, f.a, '']),
+    ...INICIO_FAQ.flatMap((f) => [`### ${f.q}`, f.a, '']),
     '## English',
     `- [English version](${u('/en/')}): the same site in English (services, portfolio, process, FAQ, contact).`,
     '',

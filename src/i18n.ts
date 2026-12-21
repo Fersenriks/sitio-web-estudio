@@ -64,7 +64,7 @@ export const UI = {
     home: 'Inicio',
     tagline: 'Webs que traen clientes',
     description:
-      'Estudio de desarrollo web en España: landing pages, webs corporativas, tiendas online y aplicaciones web llave en mano. Demo gratuita en 48 h y presupuesto a medida.',
+      'Estudio de diseño web en Valencia para empresas de reformas y oficios: constructoras, albañiles, fontaneros, electricistas, pintores y carpinteros. Demo gratuita en 48 h, web publicada en 3–5 días y todo a nombre del cliente.',
     skip: 'Saltar al contenido',
     waAria: 'Escribir por WhatsApp',
     waText: 'Hola, quiero información sobre una web',

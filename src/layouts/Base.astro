@@ -58,9 +58,9 @@ const organization = {
   image: new URL('/og.png', site).href,
   description: t.description,
   email: CONTACT.email,
-  areaServed: t.areaServed.map((name) => ({ '@type': 'Country', name })),
+  areaServed: [{ '@type': 'City', name: 'Valencia' }, ...t.areaServed.map((name) => ({ '@type': 'Country', name }))],
   availableLanguage: ['es', 'en', 'uk', 'ru'],
-  knowsAbout: ['Diseño web', 'Desarrollo web', 'Landing pages', 'Tiendas online', 'Aplicaciones web', 'SEO técnico', 'Kit Digital'],
+  knowsAbout: ['Diseño web', 'Diseño web para empresas de reformas', 'Páginas web para fontaneros', 'Páginas web para electricistas', 'Páginas web para albañiles y constructoras', 'Páginas web para autónomos', 'SEO local', 'Perfil de Empresa de Google', 'Landing pages', 'Tiendas online', 'Aplicaciones web', 'SEO técnico', 'Kit Digital'],
   sameAs: [LINKS.telegram],
   contactPoint: {
     '@type': 'ContactPoint',
