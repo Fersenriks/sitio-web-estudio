@@ -20,7 +20,6 @@ export const EXTRA_FAQ: Faq[] = [
   { q: '¿Qué es la demo gratuita?', a: 'Una primera versión visual de tu web (estructura y estilo) que preparamos en 48 h para que decidas con algo concreto delante. No tiene coste ni compromiso.' },
   { q: '¿Cómo se paga?', a: 'Normalmente un anticipo al aprobar el presupuesto y el resto al lanzar la web. En el programa de rescate Kit Digital no hay anticipo.' },
   { q: '¿Trabajáis con clientes fuera de España?', a: 'Sí. Trabajamos en remoto con clientes de España y del resto de Europa, en español, inglés, ucraniano o ruso.' },
-  { q: '¿Emitís factura?', a: 'Sí, emitimos factura con IVA.' },
   { q: '¿Qué pasa después del lanzamiento?', a: 'Te entregamos todos los accesos. Si quieres, seguimos con un plan de mantenimiento mensual sin permanencia.' },
   { q: '¿Mi web aparecerá en ChatGPT o Perplexity?', a: 'Preparamos cada web para que los asistentes de IA la entiendan: datos estructurados, textos claros, preguntas frecuentes y archivo llms.txt.' },
 ];
