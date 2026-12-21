@@ -70,3 +70,22 @@ export const PROJECTS: Project[] = [
   { slug: 'peluqueria-canina-valencia', title: 'Remull — peluquería canina en Russafa', type: 'Landing page', summary: 'Concepto de diseño: landing para una peluquería canina. Precios por tamaño y tipo de pelo, cómo trabajan con perros nerviosos, parte por WhatsApp con foto y ficha tras cada baño, opiniones y cita con recogida a domicilio. Versión móvil y EN.', pages: 2, pdf: '/portfolio/pdf/peluqueria-canina-valencia.pdf', cover: '#E2553B', image: '/portfolio/covers/peluqueria-canina-valencia.jpg', ready: true },
   { slug: 'fisio-valencia', title: 'Esquena — fisioterapia en Campanar', type: 'Landing page', summary: 'Concepto de diseño: landing para una clínica de fisioterapia. Huecos libres de la primera visita, mapa de «dónde te duele» con sesiones habituales, los 50 minutos de la primera visita desglosados, equipo, bonos y reserva. Versión móvil y EN.', pages: 2, pdf: '/portfolio/pdf/fisio-valencia.pdf', cover: '#12403C', image: '/portfolio/covers/fisio-valencia.jpg', ready: true },
 ];
+
+// Inicio (diseño v5): oficios y zonas que se nombran en el texto, y preguntas frecuentes.
+// INICIO_FAQ también alimenta llms.txt.
+export const TRADES = ['empresas de reformas', 'constructoras', 'albañiles', 'fontaneros', 'electricistas', 'pintores', 'carpinteros', 'cerrajeros', 'instaladores de aire acondicionado'];
+
+export const ZONES = ['Valencia', 'Paterna', 'Torrent', 'Burjassot', 'Mislata', 'Alboraya', 'Manises', 'Sagunto', 'Gandia'];
+
+export const INICIO_FAQ: Faq[] = [
+  { q: '¿Cuánto cuesta?', a: 'Depende de lo que necesites. Te damos un precio cerrado después de ver la demo, antes de empezar.' },
+  { q: '¿Cuánto tarda?', a: 'Una landing, 3–5 días laborables. Una web con varias páginas, 1–2 semanas.' },
+  { q: '¿Hacéis webs para fontaneros, electricistas y albañiles?', a: 'Sí. Trabajamos sobre todo con empresas de reformas y oficios: albañiles, fontaneros, electricistas, pintores, carpinteros, cerrajeros e instaladores de aire acondicionado. Cada web muestra tus servicios, fotos de tus trabajos, las zonas donde trabajas y un botón para llamarte.' },
+  { q: '¿Necesito saber de webs?', a: 'No. Nos llamas, te hacemos preguntas sencillas y nosotros nos encargamos del resto.' },
+  { q: '¿Y si no tengo fotos ni textos?', a: 'Los textos los escribimos nosotros. Para las fotos te decimos cómo hacerlas con el móvil en tus próximas obras.' },
+  { q: '¿Mi web saldrá en Google Maps?', a: 'Te ayudamos a crear o mejorar tu ficha de Google (Perfil de Empresa) y la enlazamos con tu web. Así es más fácil que aparezcas en el mapa cuando alguien busca tu oficio en tu zona.' },
+  { q: '¿Trabajáis solo en Valencia?', a: 'Trabajamos sobre todo en Valencia y su área: Paterna, Torrent, Burjassot, Mislata, Alboraya, Manises, Sagunto o Gandia. También hacemos webs en remoto para negocios de toda España.' },
+  { q: '¿Puedo cambiar yo los textos y las fotos?', a: 'Sí. Los cambios pequeños, como un texto o fotos de obras nuevas, nos los pides por WhatsApp y los hacemos nosotros. Si prefieres hacerlos tú, podemos dejarte un panel sencillo.' },
+  { q: '¿La web será mía?', a: 'Sí: dominio, hosting y accesos quedan a tu nombre.' },
+  { q: 'Mi web es del Kit Digital y no me convence. ¿Podéis ayudar?', a: 'Sí. La revisamos gratis y la rediseñamos sin coste inicial; pagas cuando la nueva web te convenza.' },
+];

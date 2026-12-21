@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import FaqList from '../components/FaqList.astro';
 import { faqSchema } from '../lib/schema';
 import { CONTACT, LINKS } from '../config';
-import type { Faq } from '../data/services';
+import { INICIO_FAQ, TRADES, ZONES } from '../data/content';
 
 import pasoLlamada from '../assets/home/paso-llamada.jpg';
 import pasoDemo from '../assets/home/paso-demo.jpg';
@@ -40,29 +40,25 @@ const process = [
   { when: 'Entrega', title: 'Publicación', text: 'Dominio, Google y accesos, todo a tu nombre.' },
 ];
 
-const faq: Faq[] = [
-  { q: '¿Cuánto cuesta?', a: 'Depende de lo que necesites. Te damos un precio cerrado después de ver la demo, antes de empezar.' },
-  { q: '¿Cuánto tarda?', a: 'Una landing, 3–5 días laborables. Una web con varias páginas, 1–2 semanas.' },
-  { q: '¿Necesito saber de webs?', a: 'No. Nos llamas, te hacemos preguntas sencillas y nosotros nos encargamos del resto.' },
-  { q: '¿Y si no tengo fotos ni textos?', a: 'Los textos los escribimos nosotros. Para las fotos te decimos cómo hacerlas con el móvil en tus próximas obras.' },
-  { q: '¿La web será mía?', a: 'Sí: dominio, hosting y accesos quedan a tu nombre.' },
-  { q: 'Mi web es del Kit Digital y no me convence. ¿Podéis ayudar?', a: 'Sí. La revisamos gratis y la rediseñamos sin coste inicial; pagas cuando la nueva web te convenza.' },
-];
+const faq = INICIO_FAQ;
 
 const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
 ---
 <Base
-  title="Webs para reformas, obras y servicios en Valencia"
-  description="Hacemos la web de tu empresa de reformas, obras o servicios: nos llamas, en 48 h ves tu demo gratis y en 3–5 días la publicamos en Google. Todo a tu nombre."
+  title="Diseño web para reformas y oficios en Valencia"
+  description="Páginas web para empresas de reformas, albañiles, fontaneros, electricistas y otros oficios en Valencia. Nos llamas, en 48 h ves tu demo gratis y en 3–5 días tu web está en Google."
   schema={[faqSchema(faq)]}
   v5
 >
   <div class="h">
     <!-- 1 · Primer bloque: promesa + ruta en 3 pasos -->
     <section class="blk h-hero" aria-labelledby="h-title">
-      <h1 id="h-title" class="d h-title">Tú nos llamas.<br />Nosotros hacemos tu web.</h1>
+      <h1 id="h-title" class="h-h1">
+        <span class="h-eyebrow">Diseño web para reformas y oficios en Valencia</span>
+        <span class="d h-title">Tú nos llamas.<br />Nosotros hacemos tu web.</span>
+      </h1>
       <div class="h-hero-text">
-        <p class="h-lead">Webs para empresas de reformas, obras y servicios en Valencia. Diseñamos, escribimos y publicamos tu web, con fotos de tus trabajos y botón de llamar. Tú solo revisas la demo y decides.</p>
+        <p class="h-lead">Páginas web para empresas de reformas, albañiles, fontaneros, electricistas, pintores y carpinteros en Valencia y alrededores. Diseñamos, escribimos y publicamos tu web, con fotos de tus trabajos y botón de llamar. Tú solo revisas la demo y decides.</p>
         <div class="row h-ctas">
           <a href="#demo" class="btn btn-primary">Pedir demo gratis</a>
           <a href={tel} class="btn btn-outline">Llamar: {CONTACT.whatsappDisplay}</a>
@@ -75,7 +71,7 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
             <Picture src={r.img} alt="" widths={[96, 192]} sizes="96px" formats={['avif', 'webp']} class="h-route-img" loading="eager" />
             <div>
               <span class="h-when">{r.when}</span>
-              <h2 class="h-route-title">{r.title}</h2>
+              <h3 class="h-route-title">{r.title}</h3>
               <p>{r.text}</p>
             </div>
           </li>
@@ -129,11 +125,13 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
       <div class="h-trade-text">
         <h2 id="h-trade-title" class="d h-h2">Una web pensada para tu oficio</h2>
         <p>Lo que funciona en reformas y servicios: lo que hacéis, fotos de trabajos, zonas donde trabajáis, opiniones y el teléfono siempre a mano.</p>
+        <p>Y lo que pide cada oficio: el fontanero, que le llamen rápido cuando hay una avería; el electricista, mostrar sus instalaciones y certificados; el albañil y la empresa de reformas, fotos de obras terminadas.</p>
         <ul class="h-checks">
           <li><Fragment set:html={check} />Botón de llamar y WhatsApp fijo en el móvil</li>
           <li><Fragment set:html={check} />Galería de obras por tipo: baños, cocinas, pisos</li>
           <li><Fragment set:html={check} />Formulario de presupuesto con fotos</li>
         </ul>
+        <p class="h-trades">Hacemos webs para {new Intl.ListFormat('es').format(TRADES)}.</p>
         <a href="/portfolio/" class="link">Ver más ejemplos</a>
         <p class="h-disclaimer">«Dos Manos» es un concepto de diseño nuestro, no un cliente real.</p>
       </div>
@@ -170,6 +168,8 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
         <div class="h-inc-you">
           <h3>Lo que pones tú</h3>
           <p>Una llamada de 10 minutos, tu logo si lo tienes y fotos de tus trabajos. Si no tienes fotos, te decimos cómo hacerlas con el móvil.</p>
+          <h3>Dónde trabajamos</h3>
+          <p>{ZONES.join(', ')} y el resto de la provincia de Valencia. En remoto, en toda España.</p>
           <h3>Tú decides después de ver la demo</h3>
           <p>Hasta que no ves tu web, no pagas nada. Si te gusta, te damos un precio cerrado; si no, nos despedimos sin compromiso.</p>
         </div>
@@ -259,7 +259,10 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 
   /* Hero */
   .h-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 64px; row-gap: 48px; align-items: start; padding: 80px clamp(24px, 6vw, 88px); }
-  .h-title { grid-column: 1 / -1; font-size: clamp(44px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.03em; }
+  .h-h1 { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px; font-size: inherit; font-weight: inherit; }
+  .h-eyebrow { font-family: var(--font-sans); font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: 0; color: var(--cobalt-dark); }
+  .h-trades { font-size: 15px; color: var(--ink-2); }
+  .h-title { display: block; font-size: clamp(44px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.03em; }
   .h-lead { font-size: 19px; color: var(--ink-2); max-width: 540px; }
   .h-ctas { margin-top: 36px; }
   .h-note { margin-top: 20px; font-size: 14px; color: var(--ink-3); }
@@ -321,7 +324,7 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   .h-checks-2 { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; }
   .h-inc-you { background: var(--stone); border-radius: var(--r-lg); padding: 36px; display: flex; flex-direction: column; }
   .h-inc-you p { margin-top: 10px; font-size: 16px; color: var(--ink-2); }
-  .h-inc-you h3 + p + h3 { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .h-inc-you p + h3 { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
 
   /* Proceso */
   .h-proc { list-style: none; padding: 0; margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
