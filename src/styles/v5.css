@@ -386,3 +386,41 @@
   .v5 .main-nav .nav-lang a { display: block; padding: 14px 0; margin: 0; }
   .v5 .main-nav .nav-cta a { display: flex; padding: 0 26px; }
 }
+
+/* Páginas interiores: contenido en una hoja blanca redondeada sobre el gris de la home */
+.v5 .sheet-wrap { background: var(--page); padding: 16px; }
+.v5 .sheet { background: var(--white); border-radius: var(--r-xl); max-width: 1408px; margin: 0 auto; padding-bottom: 16px; position: relative; overflow: hidden; }
+@supports (overflow: clip) { .v5 .sheet { overflow: clip; } }
+.v5 .sheet > section:last-child { padding-bottom: 72px; }
+
+/* Bloque de cierre (CtaBand): cian como el cierre de la home */
+.v5 .cta-panel { background: var(--cobalt); border: 0; border-radius: var(--r-xl); color: #fff; }
+.v5 .cta-panel h2 { color: #fff; text-wrap: balance; }
+.v5 .cta-panel .lead { color: #d9f0f5; }
+.v5 .cta-panel .btn-primary { background: #fff; color: var(--ink); }
+.v5 .cta-panel .btn-primary:hover { background: var(--cobalt-soft); color: var(--ink); }
+.v5 .cta-panel .btn-white, .v5 .cta-panel .btn-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.v5 .cta-panel .btn-white:hover, .v5 .cta-panel .btn-outline:hover { color: #fff; border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 760px) {
+  .v5 .sheet-wrap { padding: 8px; }
+  .v5 .sheet { border-radius: var(--r-lg); }
+  .v5 .sheet > section:last-child { padding-bottom: 40px; }
+}
+
+/* Ajustes de páginas interiores */
+.v5 .svc-card h3 { font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
+.v5 .svc-card .top { justify-content: flex-end; }
+.v5 .svc-card .top .d { display: none; }
+:root.v5 .filter, :root.v5 .level-cta { border-radius: var(--r-md); }
+:root.v5 .filter { border-color: var(--line-strong); background: var(--white); }
+:root.v5 .cover { background: var(--stone) !important; border: 1px solid var(--line); }
+:root.v5 [data-after] { border-color: var(--cobalt) !important; }
+:root.v5 .wa { border-radius: var(--r-lg); background: var(--cobalt); color: #fff; }
+:root.v5 .wa:hover { background: var(--cobalt-dark); color: #fff; filter: none; }
+:root.v5 .level-hot { background: var(--ink); color: #fff; }
+:root.v5 .level-hot .lbl, :root.v5 .level-hot p { color: var(--on-night); }
+:root.v5 .level-hot .level-cta { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.v5 .cta-panel .lead { color: #eef8fb; }
+.v5 label a { color: var(--cobalt-dark); }
+:root.v5 .badge { background: var(--ink); color: #fff; }

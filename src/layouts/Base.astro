@@ -31,12 +31,14 @@ interface Props {
   noindex?: boolean;
   ogType?: 'website' | 'article';
   v3?: boolean; // diseño v3 en prueba
-  v5?: boolean; // diseño v5 en prueba (brandbook 21.12)
+  v5?: boolean; // la página monta sus propios bloques v5 (home); el resto de páginas ES va en una hoja blanca
 }
 
 const { title, description, schema = [], breadcrumbs, noindex = false, ogType = 'website', v3 = false, v5 = false } = Astro.props;
 const site = Astro.site!;
 const lang = langOf(Astro.url);
+// v5 es el diseño de todas las páginas ES; la versión EN sigue en v2.
+const v5on = v5 || lang === 'es';
 const t = UI[lang];
 const alt = alternates(Astro.url);
 const home = lang === 'en' ? '/en/' : '/';
@@ -96,12 +98,12 @@ const crumbSchema = breadcrumbs
 const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 ---
 <!doctype html>
-<html lang={t.htmlLang} class={v5 ? 'v5' : v3 ? 'v3' : undefined}>
+<html lang={t.htmlLang} class={v5on ? 'v5' : v3 ? 'v3' : undefined}>
 <head>
   <meta charset="utf-8" />
   <script is:inline>(function(d){d.classList.add('js');if(d.classList.contains('v3')||d.classList.contains('v5'))return;try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light'}catch(e){}})(document.documentElement)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {v5 ? (
+  {v5on ? (
     <link rel="preload" href={publicSansLatin} as="font" type="font/woff2" crossorigin />
   ) : v3 ? (
     <>
@@ -127,7 +129,7 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
   ) : (
     <link rel="alternate" hreflang={t.htmlLang} href={canonical} />
   )}
-  <meta name="theme-color" content={v5 ? '#FFFFFF' : v3 ? '#FFFFFF' : '#141414'} />
+  <meta name="theme-color" content={v5on ? '#FFFFFF' : v3 ? '#FFFFFF' : '#141414'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap-index.xml" />
@@ -151,7 +153,11 @@ const allSchema = [organization, website, ...(crumbSchema ? [crumbSchema] : []),
   <div class="page-clip">
     <Header />
     <main id="main">
-      <slot />
+      {v5on && !v5 ? (
+        <div class="sheet-wrap"><div class="sheet"><slot /></div></div>
+      ) : (
+        <slot />
+      )}
     </main>
     <Footer />
   </div>

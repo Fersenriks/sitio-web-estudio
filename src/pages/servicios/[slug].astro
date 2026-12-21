@@ -53,7 +53,7 @@ const url = new URL(`/servicios/${s.slug}/`, site).href;
       <div class="grid-4" style="gap:16px">
         {s.includes.map((i) => (
           <div class="card-solid" style="padding:24px;display:flex;flex-direction:column;gap:10px">
-            <span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59A2F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+            <span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="stroke:var(--amber, #F59A2F)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
             <h3 class="d" style="font-size:18px">{i.t}</h3>
             <p class="small muted" style="font-size:15px">{i.d}</p>
           </div>
