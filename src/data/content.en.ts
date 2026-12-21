@@ -32,7 +32,6 @@ export const EXTRA_FAQ_EN: Faq[] = [
   { q: 'What is the free demo?', a: 'A first visual version of your website (structure and style) that we prepare in 48 hours, so you can decide with something concrete in front of you. No cost, no commitment.' },
   { q: 'How do I pay?', a: 'Usually a deposit when you approve the quote and the rest at launch. There is no deposit in the Kit Digital rescue programme.' },
   { q: 'Do you work with clients outside Spain?', a: 'Yes. We work remotely with clients in Spain and the rest of Europe, in Spanish, English, Ukrainian or Russian.' },
-  { q: 'Do you issue invoices?', a: 'Yes, we issue invoices with VAT.' },
   { q: 'What happens after launch?', a: 'We hand over all logins. If you like, we continue with a monthly maintenance plan with no minimum term.' },
   { q: 'Will my website show up in ChatGPT or Perplexity?', a: 'We prepare every website so AI assistants can understand it: structured data, clear copy, FAQs and an llms.txt file.' },
 ];
