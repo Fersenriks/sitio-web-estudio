@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 const SITE = process.env.SITE_URL || 'https://tesela.netlify.app';
 // Para la vista previa en GitHub Pages el sitio vive en un subdirectorio (BASE_PATH=/sitio-web-estudio).
 const BASE = process.env.BASE_PATH || '/';
+const BROWSERS = ['safari14', 'ios14', 'chrome87', 'firefox78', 'edge88'];
 
 // lastmod del sitemap: fecha del último commit que tocó el archivo fuente de cada página.
 const gitDate = (files) => {
@@ -39,6 +40,10 @@ export default defineConfig({
   base: BASE,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Navegadores objetivo del CSS/JS final. Sin esto el minificador convierte `max-width` en la sintaxis
+  // de rangos `(width<=980px)` (Safari 16.4+) y quita `-webkit-text-size-adjust`: en iPhones con iOS
+  // más antiguo o en navegadores internos (Telegram, Instagram) se ignoraban todas las versiones móviles.
+  vite: { build: { target: BROWSERS, cssTarget: BROWSERS } },
   integrations: [
     sitemap({
       filter: (page) => !/\/(gracias|thanks|404|admin)\/?$/.test(page) && !drafts.some((d) => page.endsWith(d)),
