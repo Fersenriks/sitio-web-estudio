@@ -18,7 +18,7 @@ npm run build    # genera dist/
 | Servicios (textos, plazos, FAQ) | `src/data/services.ts` |
 | Portfolio, FAQ generales, pasos | `src/data/content.ts` |
 | Colores y estilos | `src/styles/global.css` |
-| Artículos del blog | `src/pages/blog/*.md` |
+| Artículos del blog | panel `/admin/` o `src/pages/blog/*.md` (EN: `src/pages/en/blog/*.md`) |
 | Textos legales | `src/pages/aviso-legal.astro`, `politica-de-*.astro` |
 
 ### Añadir un proyecto al portfolio
@@ -26,6 +26,17 @@ npm run build    # genera dist/
 2. En `src/data/content.ts`, rellena título, tipo, descripción, `pdf: '/portfolio/pdf/<nombre>.pdf'`, `pages` y pon `ready: true`.
 
 `public/portfolio/pdf/ejemplo.pdf` es solo un marcador para probar el visor.
+
+## Panel del blog (`/admin/`)
+
+[Sveltia CMS](https://github.com/sveltia/sveltia-cms) sin servidor ni base de datos: `public/admin/index.html` + `public/admin/config.yml`. Cada guardado es un commit en GitHub (rama en `backend.branch` del config) y el sitio se recompila solo.
+
+- **Entrar:** abre `/admin/` → *Sign In Using Access Token* y pega un token de GitHub *fine-grained* (solo este repositorio, permiso *Contents: Read and write*). En el ordenador también vale *Work with Local Repository* (Chrome/Edge) sobre la copia local, y luego `git push`.
+- **Entrar con GitHub (opcional, en Netlify):** crea una OAuth App en GitHub con callback `https://api.netlify.com/auth/done` y añádela en Netlify → *Access & security → OAuth → GitHub*.
+- **Campos:** título, dirección (slug), título y descripción para Google, fechas, resumen, portada, borrador y texto. Las imágenes van a `public/img/blog/`.
+- **Borradores** (`draft: true`): no salen en la lista ni en el sitemap y llevan `noindex`, pero la URL existe.
+- **Traducciones:** en el artículo inglés, el campo «Versión en español» (`es:`) enlaza las dos versiones (selector de idioma y `hreflang`). No hace falta tocar `src/i18n.ts`.
+- Los artículos nuevos usan `public/og.png` como imagen OG hasta que se ejecute `npm run og`.
 
 ## Despliegue
 

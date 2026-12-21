@@ -1,6 +1,8 @@
 ---
 layout: ../../../layouts/Post.astro
 title: 'My Kit Digital website is not working: what to do'
+slug: 'kit-digital-website-not-working'
+es: 'web-kit-digital-no-funciona'
 description: 'Why many websites built with the Kit Digital grant do not bring in clients, and what to check: speed, copy, local SEO, calls to action and analytics.'
 date: '2026-12-13'
 summary: 'many Kit Digital websites were built with generic templates and without tracking results. Check mobile speed, how clear the message is, contact buttons, local SEO and analytics. If you are not happy with it, it can be redesigned without losing your domain.'

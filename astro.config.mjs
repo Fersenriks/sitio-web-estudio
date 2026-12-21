@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 // URL final del sitio. Cámbiala (o define SITE_URL en Netlify) cuando haya dominio.
 const SITE = process.env.SITE_URL || 'https://tesela.netlify.app';
@@ -27,6 +27,13 @@ const sourcesOf = (path) => {
   return [];
 };
 
+// Borradores del blog (draft: true en el artículo): fuera del sitemap.
+const drafts = ['src/pages/blog', 'src/pages/en/blog'].flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.md') && /^draft:\s*true\s*$/m.test(readFileSync(`${dir}/${f}`, 'utf8')))
+    .map((f) => `${dir.replace('src/pages', '')}/${f.replace(/\.md$/, '')}/`),
+);
+
 export default defineConfig({
   site: SITE,
   base: BASE,
@@ -34,7 +41,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(gracias|thanks|404)\/?$/.test(page),
+      filter: (page) => !/\/(gracias|thanks|404|admin)\/?$/.test(page) && !drafts.some((d) => page.endsWith(d)),
       serialize(item) {
         const files = sourcesOf(new URL(item.url).pathname.slice(BASE.replace(/\/$/, '').length));
         const date = files.length ? gitDate(files) : undefined;

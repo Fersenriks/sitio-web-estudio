@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Post.astro
 title: 'Mi web del Kit Digital no funciona: qué hacer'
+slug: 'web-kit-digital-no-funciona'
 description: 'Por qué muchas webs hechas con el bono Kit Digital no traen clientes y qué revisar: velocidad, textos, SEO local, llamadas a la acción y analítica.'
 date: '2026-12-13'
 summary: 'muchas webs del Kit Digital se hicieron con plantillas genéricas y sin medir resultados. Revisa velocidad en móvil, claridad del mensaje, botones de contacto, SEO local y analítica. Si no te convence, se puede rediseñar sin perder tu dominio.'

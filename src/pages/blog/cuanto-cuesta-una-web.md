@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Post.astro
 title: '¿Cuánto cuesta una web en España? Qué influye en el precio'
+slug: 'cuanto-cuesta-una-web'
 seoTitle: '¿Cuánto cuesta una web en España? Qué influye'
 description: 'Qué determina el precio de una página web: tipo de web, diseño, textos, funcionalidades, idiomas y mantenimiento. Y cómo pedir un presupuesto cerrado.'
 date: '2026-12-13'

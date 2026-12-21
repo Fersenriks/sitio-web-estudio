@@ -1,6 +1,8 @@
 ---
 layout: ../../../layouts/Post.astro
 title: 'How much does a website cost in Spain? What drives the price'
+slug: 'how-much-does-a-website-cost-in-spain'
+es: 'cuanto-cuesta-una-web'
 seoTitle: 'How much does a website cost in Spain?'
 description: 'What determines the price of a website: type of site, design, copy, features, languages and maintenance. And how to ask for a quote that will not change.'
 date: '2026-12-13'

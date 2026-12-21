@@ -3,8 +3,12 @@ import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 
-type Fm = { title: string; description: string; date: string };
+import { isoDate } from '../../../lib/date';
+
+type Fm = { title: string; description: string; date: string | Date; draft?: boolean };
 const posts = Object.values(import.meta.glob<{ frontmatter: Fm; url: string }>('./*.md', { eager: true }))
+  .filter((p) => !p.frontmatter.draft)
+  .map((p) => ({ ...p, frontmatter: { ...p.frontmatter, date: isoDate(p.frontmatter.date)! } }))
   .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
