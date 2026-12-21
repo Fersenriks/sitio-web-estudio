@@ -249,8 +249,11 @@
 .v5 .step { display: flex; flex-direction: column; gap: 12px; }
 
 /* FAQ: lista con líneas, sin tarjetas */
-.v5 .faq { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
-.v5 .faq details { padding: 22px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+/* Preguntas como tarjetas: fondo niebla y esquinas de 12 px; la abierta, en blanco con borde */
+.v5 .faq { display: flex; flex-direction: column; gap: 8px; }
+.v5 .faq details { padding: 20px 24px; border: 1px solid transparent; border-radius: var(--r-md); background: var(--stone); transition: background-color 0.2s, border-color 0.2s; }
+.v5 .faq details:hover { background: #e9eef2; }
+.v5 .faq details[open] { background: var(--white); border-color: var(--line-strong); }
 .v5 .faq summary { font-size: 18px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; }
 .v5 .faq summary::-webkit-details-marker { display: none; }
 .v5 .faq summary::after { content: '+'; color: var(--cobalt); font-weight: 400; font-size: 24px; line-height: 1; flex: none; }

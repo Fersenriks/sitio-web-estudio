@@ -200,11 +200,21 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 
     <!-- 8 · Preguntas -->
     <section class="blk h-pad h-faq" aria-labelledby="h-faq-title">
-      <div>
+      <div class="h-faq-head">
         <h2 id="h-faq-title" class="d h-h2">{x.faq.title}</h2>
-        <p>{x.faq.more[0]}<a href={r('/preguntas-frecuentes/')} class="link">{x.faq.more[1]}</a>{x.faq.more[2]}</p>
+        <a href={r('/preguntas-frecuentes/')} class="link">{x.faq.all}</a>
       </div>
       <FaqList items={d.homeFaq} openFirst />
+      <div class="h-faq-ask">
+        <div>
+          <h3>{x.faq.ask}</h3>
+          <p>{x.faq.askText}</p>
+        </div>
+        <div class="row">
+          <a href={wa} class="btn h-btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+          <a href={LINKS.telegram} class="btn h-btn-tg" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
     </section>
 
     <!-- 9 · Cierre -->
@@ -329,8 +339,15 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   .h-consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--cobalt); flex: none; }
 
   /* FAQ */
-  .h-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
-  .h-faq > div > p { margin-top: 18px; font-size: 17px; color: var(--ink-2); }
+  .h-faq-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .h-faq-ask { margin-top: 24px; background: var(--ink); color: #fff; border-radius: var(--r-lg); padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .h-faq-ask h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .h-faq-ask p { margin-top: 6px; font-size: 16px; color: var(--on-night); max-width: 560px; }
+  .h-faq-ask .row { gap: 10px; }
+  .h-btn-wa { background: #25d366; color: #0e2233; }
+  .h-btn-wa:hover { background: #1ebe5a; color: #0e2233; }
+  .h-btn-tg { background: #229ed9; color: #0e2233; }
+  .h-btn-tg:hover { background: #3aaee3; color: #0e2233; }
 
   /* Cierre */
   .h-close { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 32px; }
@@ -340,7 +357,7 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   .h-close-note { font-size: 15px; color: #d9f0f5; }
 
   @media (max-width: 1100px) {
-    .h-hero, .h-trade, .h-kit, .h-form-blk, .h-faq { grid-template-columns: 1fr; gap: 48px; }
+    .h-hero, .h-trade, .h-kit, .h-form-blk { grid-template-columns: 1fr; gap: 48px; }
     .h-hero .h-route { max-width: 560px; }
     .h-proc { grid-template-columns: 1fr 1fr; }
     .h-inc { grid-template-columns: 1fr; }

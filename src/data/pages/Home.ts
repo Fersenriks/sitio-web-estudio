@@ -85,7 +85,7 @@ const es = {
     zonePh: 'Valencia y alrededores',
     phone: 'Teléfono o WhatsApp',
   },
-  faq: { title: 'Preguntas frecuentes', more: ['¿Tienes otra duda? ', 'Ver todas', ' o escríbenos.'] },
+  faq: { title: 'Preguntas frecuentes', more: ['¿Tienes otra duda? ', 'Ver todas', ' o escríbenos.'], ask: '¿Tu duda no está aquí?', askText: 'Escríbenos y te respondemos en menos de 2 horas en horario laboral. Sin compromiso.', all: 'Ver todas las preguntas' },
   close: { title: 'Llámanos. Del resto nos encargamos nosotros.', note: 'Demo gratis, sin compromiso' },
 };
 
@@ -174,7 +174,7 @@ const en: typeof es = {
     zonePh: 'Valencia and nearby',
     phone: 'Phone or WhatsApp',
   },
-  faq: { title: 'Frequently asked questions', more: ['Another question? ', 'See them all', ' or message us.'] },
+  faq: { title: 'Frequently asked questions', more: ['Another question? ', 'See them all', ' or message us.'], ask: 'Can’t find your question?', askText: 'Message us and we’ll reply in under 2 hours during working hours. No commitment.', all: 'See all questions' },
   close: { title: 'Call us. We take care of the rest.', note: 'Free demo, no commitment' },
 };
 
@@ -262,7 +262,7 @@ const ru: typeof es = {
     zonePh: 'Валенсия и окрестности',
     phone: 'Телефон или WhatsApp',
   },
-  faq: { title: 'Частые вопросы', more: ['Остались вопросы? ', 'Смотрите все ответы', ' или напишите нам.'] },
+  faq: { title: 'Частые вопросы', more: ['Остались вопросы? ', 'Смотрите все ответы', ' или напишите нам.'], ask: 'Не нашли свой вопрос?', askText: 'Напишите нам, ответим в течение 2 часов в рабочее время. Без обязательств.', all: 'Все вопросы' },
   close: { title: 'Позвоните нам. Остальное мы берём на себя.', note: 'Бесплатное демо, без обязательств' },
 };
 
@@ -350,7 +350,7 @@ const uk: typeof es = {
     zonePh: 'Валенсія та околиці',
     phone: 'Телефон або WhatsApp',
   },
-  faq: { title: 'Часті запитання', more: ['Залишилися запитання? ', 'Дивіться всі відповіді', ' або напишіть нам.'] },
+  faq: { title: 'Часті запитання', more: ['Залишилися запитання? ', 'Дивіться всі відповіді', ' або напишіть нам.'], ask: 'Не знайшли своє запитання?', askText: 'Напишіть нам, відповімо протягом 2 годин у робочий час. Без зобов’язань.', all: 'Усі запитання' },
   close: { title: 'Зателефонуйте нам. Решту ми беремо на себе.', note: 'Безкоштовне демо, без зобов’язань' },
 };
 
