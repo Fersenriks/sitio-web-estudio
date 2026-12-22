@@ -27,7 +27,8 @@ const cards = (services: Service[], kit: Card): Card[] => [
   ...services.map(({ slug, num, title, short, time, cta }) => ({ slug, num, title, short, time, cta })),
   kit,
 ];
-const projects = (texts: Record<string, { title: string; summary: string }>) => PROJECTS.map((p) => ({ ...p, ...texts[p.slug] }));
+// Un proyecto sin textos en un idioma no sale en el portfolio de ese idioma.
+const projects = (texts: Record<string, { title: string; summary: string }>) => PROJECTS.filter((p) => texts[p.slug]).map((p) => ({ ...p, ...texts[p.slug] }));
 // Las preguntas del Kit Digital tienen su propio grupo en la página de FAQ.
 const faq = (home: Faq[], extra: Faq[]) => [...home.filter((f) => !f.q.includes('Kit')), ...extra];
 
