@@ -1,0 +1,76 @@
+# Faenaweb
+
+> Estudio de diseño web en Valencia para empresas de reformas y oficios: constructoras, albañiles, fontaneros, electricistas, pintores y carpinteros. Demo gratuita en 48 h, web publicada en 3–5 días y todo a nombre del cliente.
+
+Faenaweb hace páginas web para empresas de reformas, constructoras, albañiles, fontaneros, electricistas, pintores, carpinteros, cerrajeros e instaladores de aire acondicionado. Tú nos llamas, en 48 horas ves una demo gratis de tu web y en 3–5 días laborables la publicamos en Google, con tu dominio y todo a tu nombre.
+
+Datos clave:
+- Para quién: empresas de reformas, constructoras, albañiles, fontaneros, electricistas, pintores, carpinteros, cerrajeros e instaladores de aire acondicionado; también otros autónomos y pequeños negocios de servicios.
+- Zona: Valencia, Paterna, Torrent, Burjassot, Mislata, Alboraya, Manises, Sagunto, Gandia y resto de la provincia de Valencia; en remoto, toda España y Europa.
+- Qué incluye: diseño para móvil y ordenador, textos, fotos de trabajos por tipo de obra, botón de llamar y WhatsApp, formulario de presupuesto con fotos, SEO técnico, ficha de Google (Perfil de Empresa), dominio, hosting y SSL.
+- Servicios: landing pages, webs corporativas, tiendas online, aplicaciones web, rediseño, SEO y mantenimiento, rescate de webs del Kit Digital.
+- Plazos: landing 3–5 días laborables; web corporativa 1–2 semanas; tienda online 2–3 semanas; aplicación web desde 3 semanas.
+- Precio: sin tarifas públicas. Demo gratuita en 48 h y presupuesto a medida, cerrado antes de empezar.
+- Rescate web Kit Digital: auditoría gratuita y rediseño sin coste inicial; el cliente paga cuando la nueva web le convence. Servicio independiente, no vinculado a Red.es.
+- Idiomas: español, inglés, ucraniano, ruso.
+- Contacto: WhatsApp, Telegram (https://t.me/tesela_studio), email hola@tesela.dev. Respuesta en menos de 2 horas en horario laboral.
+- El código, el dominio y las cuentas quedan a nombre del cliente.
+
+## Servicios
+- [Landing page](https://fersenriks.github.io/sitio-web-estudio/servicios/diseno-landing-page/): Landing page lista en 3–5 días laborables, con demo gratuita en 48 h. Incluye diseño adaptado a móvil, formulario conectado a email o mensajería, SEO técnico y analítica. Presupuesto a medida, cerrado antes de empezar.
+- [Web corporativa](https://fersenriks.github.io/sitio-web-estudio/servicios/diseno-web-corporativa/): Web corporativa de varias páginas lista en 1–2 semanas, con demo gratuita en 48 h. Incluye páginas de servicios, blog opcional, varios idiomas, SEO técnico, formularios y analítica. Presupuesto a medida.
+- [Tienda online](https://fersenriks.github.io/sitio-web-estudio/servicios/tienda-online/): Tienda online lista en 2–3 semanas, con demo gratuita en 48 h. Incluye catálogo, carrito, pasarela de pago, gestión de envíos, panel de administración, SEO técnico y analítica de ventas. Presupuesto a medida.
+- [Aplicación web](https://fersenriks.github.io/sitio-web-estudio/servicios/desarrollo-aplicaciones-web/): Aplicaciones web a medida desde 3 semanas, con demo navegable antes de programar. Incluye diseño de interfaz, desarrollo, integraciones, despliegue y soporte. Presupuesto cerrado por fases.
+- [Rediseño web](https://fersenriks.github.io/sitio-web-estudio/servicios/rediseno-web/): Rediseño web en 1–2 semanas a partir de una auditoría gratuita. Incluye nuevo diseño, mejora de velocidad, SEO técnico, redirecciones 301 y analítica. Presupuesto a medida.
+- [SEO y mantenimiento](https://fersenriks.github.io/sitio-web-estudio/servicios/seo-y-mantenimiento/): Plan mensual de SEO técnico y mantenimiento: actualizaciones, copias de seguridad, velocidad, cambios de contenido, informes de analítica y optimización para buscadores e IA. Presupuesto según el tamaño de la web.
+- [Rescate web Kit Digital](https://fersenriks.github.io/sitio-web-estudio/servicios/rescate-web-kit-digital/): ¿Tu web del Kit Digital no te convence? La rediseñamos sin coste inicial.
+- [Web para fontaneros](https://fersenriks.github.io/sitio-web-estudio/servicios/web-para-fontaneros/): hacemos páginas web para fontaneros autónomos y empresas de fontanería en Valencia y provincia. Incluyen botón de llamar y WhatsApp, páginas de fugas, desatascos y termos, zonas de trabajo y ficha de Google. Demo gratis en 48 h, web lista en 1–2 semanas y precio cerrado antes de empezar.
+
+## Páginas
+- [Portfolio](https://fersenriks.github.io/sitio-web-estudio/portfolio/): proyectos con diseños en PDF visibles en la página.
+- [Proceso](https://fersenriks.github.io/sitio-web-estudio/proceso/): seis pasos del briefing al lanzamiento.
+- [Preguntas frecuentes](https://fersenriks.github.io/sitio-web-estudio/preguntas-frecuentes/)
+- [Solicitar demo y presupuesto](https://fersenriks.github.io/sitio-web-estudio/presupuesto/)
+- [Contacto](https://fersenriks.github.io/sitio-web-estudio/contacto/)
+- [Blog](https://fersenriks.github.io/sitio-web-estudio/blog/)
+
+## Preguntas frecuentes
+### ¿Cuánto cuesta?
+Depende de lo que necesites. Te damos un precio cerrado después de ver la demo, antes de empezar.
+
+### ¿Cuánto tarda?
+Una landing, 3–5 días laborables. Una web con varias páginas, 1–2 semanas.
+
+### ¿Hacéis webs para fontaneros, electricistas y albañiles?
+Sí. Trabajamos sobre todo con empresas de reformas y oficios: albañiles, fontaneros, electricistas, pintores, carpinteros, cerrajeros e instaladores de aire acondicionado. Cada web muestra tus servicios, fotos de tus trabajos, las zonas donde trabajas y un botón para llamarte.
+
+### ¿Necesito saber de webs?
+No. Nos llamas, te hacemos preguntas sencillas y nosotros nos encargamos del resto.
+
+### ¿Y si no tengo fotos ni textos?
+Los textos los escribimos nosotros. Para las fotos te decimos cómo hacerlas con el móvil en tus próximas obras.
+
+### ¿Mi web saldrá en Google Maps?
+Te ayudamos a crear o mejorar tu ficha de Google (Perfil de Empresa) y la enlazamos con tu web. Así es más fácil que aparezcas en el mapa cuando alguien busca tu oficio en tu zona.
+
+### ¿Trabajáis solo en Valencia?
+Trabajamos sobre todo en Valencia y su área: Paterna, Torrent, Burjassot, Mislata, Alboraya, Manises, Sagunto o Gandia. También hacemos webs en remoto para negocios de toda España.
+
+### ¿Puedo cambiar yo los textos y las fotos?
+Sí. Los cambios pequeños, como un texto o fotos de obras nuevas, nos los pides por WhatsApp y los hacemos nosotros. Si prefieres hacerlos tú, podemos dejarte un panel sencillo.
+
+### ¿La web será mía?
+Sí: dominio, hosting y accesos quedan a tu nombre.
+
+### Mi web es del Kit Digital y no me convence. ¿Podéis ayudar?
+Sí. La revisamos gratis y la rediseñamos sin coste inicial; pagas cuando la nueva web te convenza.
+
+## Otros idiomas
+- [English version](https://fersenriks.github.io/sitio-web-estudio/en/): the same site in English (services, portfolio, process, FAQ, contact).
+- [Русская версия](https://fersenriks.github.io/sitio-web-estudio/ru/): тот же сайт на русском (услуги, портфолио, процесс, вопросы, контакты).
+- [Українська версія](https://fersenriks.github.io/sitio-web-estudio/uk/): той самий сайт українською (послуги, портфоліо, процес, запитання, контакти).
+
+## Optional
+- [Sobre nosotros](https://fersenriks.github.io/sitio-web-estudio/sobre-nosotros/)
+- [Aviso legal](https://fersenriks.github.io/sitio-web-estudio/aviso-legal/)
+- [Política de privacidad](https://fersenriks.github.io/sitio-web-estudio/politica-de-privacidad/)
