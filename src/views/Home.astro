@@ -8,7 +8,7 @@ import { faqSchema } from '../lib/schema';
 import { CONTACT, LINKS } from '../config';
 import { DATA } from '../data';
 import { TEXTS } from '../data/pages/Home';
-import { OFICIOS } from '../data/oficios';
+import { oficiosIn } from '../data/oficios';
 import { langOf, route, UI } from '../i18n';
 
 import pasoLlamada from '../assets/home/paso-llamada.jpg';
@@ -117,8 +117,8 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
     </section>
 
     <!-- 3b · Un bloque por oficio (src/data/oficios.ts): texto y capturas cambian de lado -->
-    {OFICIOS.map((o, i) => {
-      const t = o.texts[lang];
+    {oficiosIn(lang).map((o, i) => {
+      const { t } = o;
       return (
         <section id={o.id} class:list={['blk h-pad h-trade', i % 2 === 0 && 'h-trade-flip']} aria-labelledby={`h-${o.id}-title`}>
           <div class="h-trade-shots">

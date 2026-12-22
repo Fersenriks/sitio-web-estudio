@@ -19,7 +19,7 @@ const { o } = Astro.props as { o: Oficio };
 const lang = langOf(Astro.url);
 const x = TEXTS[lang];
 const d = DATA[lang];
-const t = o.texts[lang];
+const t = o.texts[lang]!; // la página solo se genera si hay textos
 const r = (p: string) => route(lang, p);
 const site = Astro.site!;
 const path = `${r('/servicios/')}${t.slug}/`;
