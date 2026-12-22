@@ -26,7 +26,7 @@ const sourcesOf = (path) => {
   if (!page && p.includes('/')) {
     page = `src/pages/${p.replace(/[^/]+$/, '[slug]')}.astro`;
     const lang = p.match(/^(en|ru|uk)\//)?.[1];
-    data.push(`src/data/services${lang ? '.' + lang : ''}.ts`);
+    data.push(`src/data/services${lang ? '.' + lang : ''}.ts`, 'src/data/oficios.ts');
   }
   if (!page || !existsSync(page)) return [];
   // Las páginas solo eligen la plantilla: el contenido está en src/views/ y src/data/pages/.

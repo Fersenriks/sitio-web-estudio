@@ -1,0 +1,157 @@
+---
+// Página de un oficio («Web para fontaneros»). Textos: src/data/oficios.ts; los comunes, src/data/pages/Service.ts.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Summary from '../components/Summary.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PdfViewer from '../components/PdfViewer.astro';
+import { DATA } from '../data';
+import type { Oficio } from '../data/oficios';
+import { TEXTS } from '../data/pages/Service';
+import { LINKS } from '../config';
+import { faqSchema, serviceSchema } from '../lib/schema';
+import { withBase } from '../lib/url';
+import { langOf, route } from '../i18n';
+
+const { o } = Astro.props as { o: Oficio };
+const lang = langOf(Astro.url);
+const x = TEXTS[lang];
+const d = DATA[lang];
+const t = o.texts[lang];
+const r = (p: string) => route(lang, p);
+const site = Astro.site!;
+const path = `${r('/servicios/')}${t.slug}/`;
+const p = d.projects.find((w) => w.slug === o.project)!;
+const service = {
+  ...serviceSchema({ name: t.h1, description: t.summary, url: new URL(path, site).href, site, lang }),
+  areaServed: d.zones.map((name) => ({ '@type': 'City', name })),
+};
+---
+<Base
+  title={t.metaTitle}
+  description={t.metaDescription}
+  breadcrumbs={[{ name: x.services, href: r('/servicios/') }, { name: t.name, href: path }]}
+  schema={[service, faqSchema(t.faq)]}
+>
+  <section class="container intro o-intro">
+    <div class="stack">
+      <Breadcrumbs items={[{ name: x.services, href: r('/servicios/') }, { name: t.name }]} />
+      <h1 class="d display-l">{t.h1}</h1>
+      <p class="lead">{t.lead}</p>
+      <div class="row">
+        <a href={r('/presupuesto/')} class="btn btn-primary">{t.home.cta}</a>
+        <a href={LINKS.whatsapp(x.waText(t.name))} class="btn btn-outline" target="_blank" rel="noopener">{x.wa}</a>
+      </div>
+      <Summary>{t.summary}</Summary>
+    </div>
+    <div class="o-hero">
+      <div class="o-shot"><Picture src={o.desk} alt={t.deskAlt} widths={[480, 720, 1080]} sizes="(max-width: 1000px) 80vw, 520px" formats={['avif', 'webp']} loading="eager" /></div>
+      <div class="o-shot o-phone"><Picture src={o.phone} alt={t.phoneAlt} widths={[180, 360]} sizes="160px" formats={['avif', 'webp']} loading="eager" /></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="d display-m">{t.includes.title}</h2>
+      <dl class="o-inc">
+        {t.includes.items.map((i) => <div><dt>{i.t}</dt><dd>{i.d}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="sec-intro">
+        <h2 class="d display-m">{t.example.title}</h2>
+        <p>{t.example.text}</p>
+      </div>
+      <div class="o-shots">
+        {o.shots.map((src, i) => (
+          <figure>
+            <div class="o-shot"><Picture src={src} alt={t.example.shots[i].alt} widths={[480, 720, 1200]} sizes="(max-width: 760px) 92vw, 600px" formats={['avif', 'webp']} /></div>
+            <figcaption>{t.example.shots[i].cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="row o-more">
+        <button type="button" class="btn btn-dark" data-pdf-open data-pdf={withBase(p.pdf!)} data-title={p.title} data-tags={d.typeName[p.type]} data-summary={p.summary}>{t.design}</button>
+        <a href={r('/portfolio/')} class="btn btn-outline">{x.portfolio}</a>
+      </div>
+      <p class="small muted o-disc">{t.disclaimer}</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="sec-intro">
+        <h2 class="d display-m">{t.search.title}</h2>
+        <p>{t.search.text}</p>
+      </div>
+      <table class="o-table">
+        <thead><tr>{t.search.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{t.search.rows.map(([q, a]) => <tr><th scope="row">{q}</th><td>{a}</td></tr>)}</tbody>
+      </table>
+      <p class="muted o-note">{t.search.note}</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <h2 class="d display-m">{t.zones.title}</h2>
+      <div class="prose">
+        <p class="lead">{t.zones.text}</p>
+        <ul class="o-zones">{d.zones.map((z) => <li>{z}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <h2 class="d display-m">{t.faqTitle}</h2>
+      <FaqList items={t.faq} openFirst />
+    </div>
+  </section>
+
+  <CtaBand />
+  <PdfViewer />
+</Base>
+<style>
+  .o-intro { padding-top: 40px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+  .o-hero { display: grid; grid-template-columns: 1fr 26%; gap: 14px; align-items: end; }
+  .o-shot { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--stone); }
+  .o-shot :global(img) { width: 100%; height: auto; display: block; }
+  .o-inc { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; }
+  .o-inc div { border-top: 1px solid var(--line-strong); padding-top: 20px; }
+  .o-inc dt { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .o-inc dd { margin: 8px 0 0; color: var(--text-muted); }
+  .o-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .o-shots .o-shot { aspect-ratio: 8 / 5; }
+  .o-shots .o-shot :global(img) { height: 100%; object-fit: cover; object-position: top; }
+  .o-shots figcaption { margin-top: 14px; font-size: 16px; color: var(--text-muted); }
+  .o-more { margin-top: 36px; }
+  .o-disc { margin-top: 16px; }
+  .o-table { width: 100%; border-collapse: collapse; text-align: left; }
+  .o-table th, .o-table td { padding: 18px 24px 18px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .o-table thead th { border-top: 0; font-size: 15px; font-weight: 600; color: var(--text-subtle); }
+  .o-table tbody th { width: 44%; font-weight: 700; }
+  .o-table td { color: var(--text-muted); }
+  .o-note { margin-top: 24px; max-width: 760px; }
+  .prose .o-zones { list-style: none; padding: 0; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; }
+  .prose .o-zones li { margin: 0; padding: 0; }
+  @media (max-width: 1000px) {
+    .o-intro { grid-template-columns: 1fr; }
+    .o-inc { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .o-intro { padding-bottom: 64px; gap: 40px; }
+    .o-intro .btn, .o-more .btn { flex: 1 1 100%; }
+    .o-inc, .o-shots { grid-template-columns: 1fr; }
+    .o-inc { gap: 24px; }
+    .o-table thead { position: absolute; clip-path: inset(50%); }
+    .o-table tr, .o-table tbody th, .o-table td { display: block; width: auto; padding-right: 0; }
+    .o-table tbody th { padding-bottom: 4px; }
+    .o-table td { border-top: 0; padding-top: 0; }
+  }
+</style>

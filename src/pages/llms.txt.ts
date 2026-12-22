@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { BRAND, CONTACT, LINKS } from '../config';
 import { SERVICES, KIT_DIGITAL_CARD } from '../data/services';
+import { OFICIOS } from '../data/oficios';
 import { INICIO_FAQ, TRADES, ZONES } from '../data/content';
 
 // llms.txt: resumen del sitio para asistentes de IA (https://llmstxt.org)
@@ -29,6 +30,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Servicios',
     ...SERVICES.map((s) => `- [${s.title}](${u(`/servicios/${s.slug}/`)}): ${s.summary}`),
     `- [${KIT_DIGITAL_CARD.title}](${u(`/servicios/${KIT_DIGITAL_CARD.slug}/`)}): ${KIT_DIGITAL_CARD.short}`,
+    ...OFICIOS.map(({ texts: { es } }) => `- [${es.name}](${u(`/servicios/${es.slug}/`)}): ${es.summary}`),
     '',
     '## Páginas',
     `- [Portfolio](${u('/portfolio/')}): proyectos con diseños en PDF visibles en la página.`,

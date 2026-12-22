@@ -36,6 +36,7 @@ const ROUTES: [string, string, string, string][] = [
   ['/servicios/rediseno-web/', '/en/services/website-redesign/', '/ru/uslugi/redizajn-sajta/', '/uk/posluhy/redyzain-saitu/'],
   ['/servicios/seo-y-mantenimiento/', '/en/services/seo-and-maintenance/', '/ru/uslugi/seo-i-podderzhka/', '/uk/posluhy/seo-ta-pidtrymka/'],
   ['/servicios/rescate-web-kit-digital/', '/en/services/kit-digital-website-rescue/', '/ru/uslugi/sajt-kit-digital/', '/uk/posluhy/sait-kit-digital/'],
+  ['/servicios/web-para-fontaneros/', '/en/services/websites-for-plumbers/', '/ru/uslugi/sajt-dlya-santehnika/', '/uk/posluhy/sait-dlia-santekhnika/'],
   ['/portfolio/', '/en/portfolio/', '/ru/portfolio/', '/uk/portfolio/'],
   ['/proceso/', '/en/process/', '/ru/kak-my-rabotaem/', '/uk/yak-my-pratsiuiemo/'],
   ['/sobre-nosotros/', '/en/about/', '/ru/o-nas/', '/uk/pro-nas/'],

@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { hl } from '../lib/hl';
 import { DATA } from '../data';
 import { TEXTS } from '../data/pages/Services';
+import { OFICIOS } from '../data/oficios';
 import { langOf, route } from '../i18n';
 
 const lang = langOf(Astro.url);
@@ -41,6 +42,16 @@ const list = {
   </section>
   <section class="section-tight">
     <div class="container"><ServiceCards /></div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="d" style="font-size:clamp(24px,3vw,32px);margin-bottom:24px">{x.trades}</h2>
+      <ul class="stack" style="list-style:none;padding:0">
+        {OFICIOS.map((o) => (
+          <li><a href={`${r('/servicios/')}${o.texts[lang].slug}/`}><strong>{o.texts[lang].h1}</strong></a><p class="muted">{o.texts[lang].metaDescription}</p></li>
+        ))}
+      </ul>
+    </div>
   </section>
   <CtaBand />
 </Base>
