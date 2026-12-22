@@ -8,6 +8,7 @@ import { faqSchema } from '../lib/schema';
 import { CONTACT, LINKS } from '../config';
 import { DATA } from '../data';
 import { TEXTS } from '../data/pages/Home';
+import { OFICIOS } from '../data/oficios';
 import { langOf, route, UI } from '../i18n';
 
 import pasoLlamada from '../assets/home/paso-llamada.jpg';
@@ -114,6 +115,37 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
         <p class="h-disclaimer">{x.trade.disclaimer}</p>
       </div>
     </section>
+
+    <!-- 3b · Un bloque por oficio (src/data/oficios.ts): texto y capturas cambian de lado -->
+    {OFICIOS.map((o, i) => {
+      const t = o.texts[lang];
+      return (
+        <section id={o.id} class:list={['blk h-pad h-trade', i % 2 === 0 && 'h-trade-flip']} aria-labelledby={`h-${o.id}-title`}>
+          <div class="h-trade-shots">
+            <div class="h-shot h-shot-desk">
+              <Picture src={o.desk} alt={t.deskAlt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 92vw, 640px" formats={['avif', 'webp']} />
+            </div>
+            <div class="h-shot h-shot-phone">
+              <Picture src={o.phone} alt={t.phoneAlt} widths={[220, 440]} sizes="(max-width: 600px) 34vw, 220px" formats={['avif', 'webp']} />
+            </div>
+          </div>
+          <div class="h-trade-text">
+            <h2 id={`h-${o.id}-title`} class="d h-h2">{t.home.title}</h2>
+            <p>{t.home.p1}</p>
+            <p>{t.home.p2}</p>
+            <ul class="h-checks">
+              {t.home.checks.map((c) => <li><Fragment set:html={check} />{c}</li>)}
+            </ul>
+            <a href="#demo" class="btn btn-primary" data-oficio={t.trade}>{t.home.cta}</a>
+            <p class="h-trade-links">
+              <a href={`${r('/servicios/')}${t.slug}/`} class="link">{t.home.page}</a>
+              <a href={`${r('/portfolio/')}#${o.project}`} class="link">{t.design}</a>
+            </p>
+            <p class="h-disclaimer">{t.disclaimer}</p>
+          </div>
+        </section>
+      );
+    })}
 
     <!-- 4 · Kit Digital -->
     <section id="kit-digital" class="blk h-pad h-kit" aria-labelledby="h-kit-title">
@@ -229,6 +261,14 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   </div>
 </Base>
 
+<script>
+  // El botón de cada oficio lleva al formulario con «A qué te dedicas» ya escrito
+  const field = document.querySelector<HTMLInputElement>('#demo input[name="oficio"]');
+  document.querySelectorAll<HTMLElement>('[data-oficio]').forEach((a) => a.addEventListener('click', () => {
+    if (field) field.value = a.dataset.oficio ?? '';
+  }));
+</script>
+
 <style>
   /* Fondo gris claro entre bloques blancos redondeados */
   .h { background: var(--page); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
@@ -289,6 +329,7 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   .h-shot-phone { border-radius: 22px; }
   .h-trade-text { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
   .h-trade-text > p:first-of-type { font-size: 18px; color: var(--ink-2); }
+  .h-trade-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
   .h-checks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .h-checks li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 17px; font-weight: 500; }
   .h-checks :global(svg) { color: var(--cobalt); margin-top: 3px; }
@@ -356,6 +397,11 @@ const check = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
   .h-close .btn-ghost { border-color: rgba(255, 255, 255, 0.6); }
   .h-close-note { font-size: 15px; color: #d9f0f5; }
 
+  @media (min-width: 1101px) {
+    .h-trade-flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .h-trade-flip .h-trade-text { grid-column: 1; grid-row: 1; }
+    .h-trade-flip .h-trade-shots { grid-column: 2; grid-row: 1; }
+  }
   @media (max-width: 1100px) {
     .h-hero, .h-trade, .h-kit, .h-form-blk { grid-template-columns: 1fr; gap: 48px; }
     .h-hero .h-route { max-width: 560px; }

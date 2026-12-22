@@ -22,6 +22,7 @@ const es = {
   levelsNote: 'Cada proyecto se presupuesta a medida tras la demo. El precio queda fijado antes de empezar y no cambia.',
   faq: (s: string) => `Preguntas sobre ${s.toLowerCase()}`,
   others: 'Otros servicios',
+  portfolio: 'Ver el portfolio',
 };
 
 const en: typeof es = {
@@ -45,6 +46,7 @@ const en: typeof es = {
   levelsNote: 'Every project is quoted individually after the demo. The price is fixed before we start and does not change.',
   faq: (s) => `${s}: your questions`,
   others: 'Other services',
+  portfolio: 'See the portfolio',
 };
 
 const ru: typeof es = {
@@ -68,6 +70,7 @@ const ru: typeof es = {
   levelsNote: 'Каждый проект рассчитываем отдельно после демо. Цена фиксируется до начала работы и не меняется.',
   faq: (s) => `${s}: частые вопросы`,
   others: 'Другие услуги',
+  portfolio: 'Открыть портфолио',
 };
 
 const uk: typeof es = {
@@ -91,6 +94,7 @@ const uk: typeof es = {
   levelsNote: 'Кожен проєкт розраховуємо окремо після демо. Ціна фіксується до початку роботи й не змінюється.',
   faq: (s) => `${s}: часті запитання`,
   others: 'Інші послуги',
+  portfolio: 'Відкрити портфоліо',
 };
 
 export const TEXTS: Record<Lang, typeof es> = { es, en, ru, uk };

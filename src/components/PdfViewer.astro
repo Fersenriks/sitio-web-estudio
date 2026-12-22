@@ -100,6 +100,9 @@ const t = UI[lang].pdf;
   }
 
   document.querySelectorAll<HTMLElement>('[data-pdf-open]').forEach((b) => b.addEventListener('click', () => open(b)));
+  // Enlace directo a un diseño: /portfolio/#fontaneros-valencia
+  const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1))?.querySelector<HTMLElement>('[data-pdf-open]');
+  if (linked) open(linked);
   dlg.addEventListener('click', (e) => {
     const act = (e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;
     if (e.target === dlg || act === 'close') return dlg.close();
