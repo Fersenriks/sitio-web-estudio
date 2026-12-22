@@ -1,0 +1,24 @@
+---
+import { LINKS } from '../config';
+import { langOf, route, UI } from '../i18n';
+const lang = langOf(Astro.url);
+const t = UI[lang];
+interface Props { title?: string; accent?: string; text?: string }
+const { title = t.cta.title, accent = t.cta.accent, text = t.cta.text } = Astro.props;
+---
+<section class="section-tight">
+  <div class="container">
+    <div class="panel pad-lg cta-panel" style="display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
+      <div class="glow glow-v" style="width:420px;height:320px;left:-120px;bottom:-160px;opacity:.6" aria-hidden="true"></div>
+      <div class="glow glow-a" style="width:420px;height:320px;right:-120px;top:-160px;opacity:.6" aria-hidden="true"></div>
+      <h2 class="d display-m z" style="max-width:820px">{title} <span class="gt">{accent}</span> {t.cta.tail}</h2>
+      <p class="lead z">{text}</p>
+      <div class="row z" style="justify-content:center">
+        <a href={route(lang, '/presupuesto/')} class="btn btn-primary btn-lg">{t.demoCta}</a>
+        <a href={LINKS.email} class="btn btn-white btn-lg">Email</a>
+        <a href={LINKS.whatsapp(t.waText)} class="btn btn-outline btn-lg" target="_blank" rel="noopener">WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
+        <a href={LINKS.telegram} class="btn btn-outline btn-lg" target="_blank" rel="noopener">Telegram <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>

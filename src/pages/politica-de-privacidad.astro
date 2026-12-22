@@ -1,0 +1,28 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { BRAND, CONTACT } from '../config';
+---
+<Legal title="Política de privacidad" description={`Cómo trata ${BRAND.name} los datos personales que envías a través de los formularios y canales de contacto.`} updated="13 de diciembre de 2026">
+  <p>Esta política explica cómo tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+  <h2>Responsable del tratamiento</h2>
+  <p>{BRAND.legalName} ({BRAND.name}), NIF {BRAND.nif}, {BRAND.address}. Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+  <h2>Qué datos tratamos</h2>
+  <ul>
+    <li>Los que nos envías en los formularios: nombre, forma de contacto (teléfono, usuario de Telegram o email), dirección de tu web y descripción del proyecto.</li>
+    <li>Los que nos facilitas al escribirnos por WhatsApp, Telegram o email.</li>
+  </ul>
+  <h2>Para qué y con qué base legal</h2>
+  <table>
+    <thead><tr><th>Finalidad</th><th>Base legal</th></tr></thead>
+    <tbody>
+      <tr><td>Responder a tu solicitud, preparar la demo y el presupuesto</td><td>Tu consentimiento y la aplicación de medidas precontractuales (art. 6.1.a y 6.1.b RGPD)</td></tr>
+      <tr><td>Prestar el servicio contratado y facturarlo</td><td>Ejecución del contrato y obligaciones legales (art. 6.1.b y 6.1.c RGPD)</td></tr>
+    </tbody>
+  </table>
+  <h2>Cuánto tiempo los conservamos</h2>
+  <p>Si no llegamos a trabajar juntos, eliminamos tus datos en un plazo máximo de 12 meses. Si eres cliente, durante la relación y los plazos legales de conservación (por ejemplo, fiscales).</p>
+  <h2>Con quién los compartimos</h2>
+  <p>No vendemos ni cedemos tus datos. Usamos proveedores que actúan como encargados del tratamiento: Netlify, Inc. (alojamiento web y recepción de formularios) y los servicios de mensajería que elijas (WhatsApp, Telegram, email). Algunos están fuera del Espacio Económico Europeo; en esos casos las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar tu consentimiento, escribiendo a <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+</Legal>

@@ -1,0 +1,12 @@
+---
+import Service from '../../../views/Service.astro';
+import { SERVICES_UK } from '../../../data/services.uk';
+import Oficio from '../../../views/Oficio.astro';
+import { oficioPaths } from '../../../data/oficios';
+
+export function getStaticPaths() {
+  return [...SERVICES_UK.map((s) => ({ params: { slug: s.slug }, props: { s } })), ...oficioPaths('uk')];
+}
+const props = Astro.props;
+---
+{'o' in props ? <Oficio o={props.o} /> : <Service s={props.s} />}

@@ -1,0 +1,53 @@
+---
+// Textos: src/data/pages/About.ts
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Summary from '../components/Summary.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { hl } from '../lib/hl';
+import { TEXTS } from '../data/pages/About';
+import { langOf, route } from '../i18n';
+
+const lang = langOf(Astro.url);
+const x = TEXTS[lang];
+const r = (p: string) => route(lang, p);
+---
+<Base
+  title={x.title}
+  description={x.description}
+  breadcrumbs={[{ name: x.name, href: r('/sobre-nosotros/') }]}
+  schema={[{ '@context': 'https://schema.org', '@type': 'AboutPage', name: x.name, url: new URL(r('/sobre-nosotros/'), Astro.site!).href }]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
+  <section class="container page-hero">
+    <div class="stack intro">
+      <Breadcrumbs items={[{ name: x.name }]} />
+      <p class="lbl lbl-accent">{x.name}</p>
+      <h1 class="d display-l" set:html={hl(x.h1)} />
+      <p class="lead">{x.lead}</p>
+      <Summary>{x.summary}</Summary>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="d display-m" style="margin-bottom:40px" set:html={hl(x.how)} />
+      <div class="grid-4">
+        {x.values.map((v) => (
+          <div class="card pad" style="display:flex;flex-direction:column;gap:10px">
+            <h3 class="d" style="font-size:20px;font-weight:500">{v.t}</h3>
+            <p class="muted" style="font-size:15px">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container split">
+      <h2 class="d display-m" set:html={hl(x.who)} />
+      <div class="prose">
+        {x.bio.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,19 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { BRAND } from '../../config';
+---
+<Legal title="Cookie policy" description={`Which cookies and similar technologies the ${BRAND.name} website uses.`} updated="19 December 2026">
+  <h2>What we use</h2>
+  <p>This website does not use analytics, advertising or social media cookies. Fonts are served from our own server, with no connections to third parties.</p>
+  <table>
+    <thead><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr></thead>
+    <tbody>
+      <tr><td>cookie-ok</td><td>Local storage, technical</td><td>Remembers that you closed the cookie notice</td><td>Until you clear your browser data</td></tr>
+    </tbody>
+  </table>
+  <p>Strictly necessary technical storage is exempt from consent under Article 22.2 of the Spanish LSSI-CE.</p>
+  <h2>If we add analytics</h2>
+  <p>If we add analytics tools in the future, we will update this policy and ask for your consent before turning them on.</p>
+  <h2>How to delete the data</h2>
+  <p>You can delete cookies and local storage from your browser settings.</p>
+</Legal>

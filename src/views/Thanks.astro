@@ -1,0 +1,24 @@
+---
+// Textos: src/data/pages/Thanks.ts
+import Base from '../layouts/Base.astro';
+import { LINKS } from '../config';
+import { hl } from '../lib/hl';
+import { TEXTS } from '../data/pages/Thanks';
+import { langOf, route, UI } from '../i18n';
+
+const lang = langOf(Astro.url);
+const x = TEXTS[lang];
+const r = (p: string) => route(lang, p);
+const t = UI[lang];
+---
+<Base title={x.title} description={x.description} noindex>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px" aria-hidden="true"></div>
+  <section class="container intro" style="padding:96px 24px 140px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
+    <h1 class="d display-l" set:html={hl(x.h1)} />
+    <p class="lead" style="max-width:560px">{x.lead}</p>
+    <div class="row" style="justify-content:center">
+      <a href={LINKS.whatsapp(t.waText)} class="btn btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+      <a href={r('/portfolio/')} class="btn btn-outline">{x.projects} <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>

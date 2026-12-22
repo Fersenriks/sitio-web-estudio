@@ -1,0 +1,40 @@
+---
+// Formulario de Netlify Forms. Las solicitudes llegan al panel de Netlify y por email
+// (Site settings → Forms → Form notifications). Para Telegram: webhook de notificación.
+import { langOf, route, UI } from '../i18n';
+const lang = langOf(Astro.url);
+const f = UI[lang].form;
+interface Props { name?: string; title?: string; preset?: string }
+const { name = 'demo', title = f.title, preset = f.types[0] } = Astro.props;
+const types = f.types;
+const id = (s: string) => `${name}-${s}`;
+const thanks = route(lang, '/gracias/');
+const privacy = route(lang, '/politica-de-privacidad/');
+---
+<form name={name} method="POST" action={thanks} data-netlify="true" netlify-honeypot="empresa-web" class="form card-solid pad" style="border-radius:var(--r-lg)" aria-labelledby={id('title')}>
+  <input type="hidden" name="form-name" value={name} />
+  <input type="hidden" name="idioma" value={lang} />
+  <p class="hidden-field"><label>{f.honeypot} <input name="empresa-web" tabindex="-1" autocomplete="off" /></label></p>
+  <h2 id={id('title')} class="d heading">{title}</h2>
+  <fieldset>
+    <legend>{f.need}</legend>
+    <div class="chips">
+      {types.map((t) => (
+        <label class="chip"><input type="radio" name="tipo" value={t} checked={t === preset} /><span>{t}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="two">
+    <label for={id('nombre')}>{f.name}<input id={id('nombre')} type="text" name="nombre" autocomplete="name" placeholder={f.namePh} required /></label>
+    <label for={id('contacto')}>{f.contact}<input id={id('contacto')} type="text" name="contacto" autocomplete="email" placeholder={f.contactPh} required /></label>
+  </div>
+  <label for={id('canal')}>{f.channel}
+    <select id={id('canal')} name="canal"><option>WhatsApp</option><option>Telegram</option><option>Email</option></select>
+  </label>
+  <label for={id('mensaje')}>{f.message}
+    <textarea id={id('mensaje')} name="mensaje" rows="4" placeholder={f.messagePh}></textarea>
+  </label>
+  <label class="consent"><input type="checkbox" name="privacidad" value="acepto" required /><span>{f.consent[0]}<a href={privacy}>{f.consent[1]}</a>{f.consent[2]}</span></label>
+  <button type="submit" class="btn btn-primary btn-lg btn-block">{f.submit}</button>
+  <p class="tiny muted" style="text-align:center">{f.note}</p>
+</form>

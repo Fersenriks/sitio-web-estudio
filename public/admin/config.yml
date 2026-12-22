@@ -1,0 +1,190 @@
+# Panel del blog (Sveltia CMS) en /admin/.
+# Cada cambio que guardas aquí es un commit en GitHub; Netlify (o la vista previa
+# en GitHub Pages) vuelve a compilar el sitio y el artículo aparece en 1–2 minutos.
+#
+# Acceso:
+#  - «Sign In with Token»: pega un token personal de GitHub (fine-grained, solo este
+#    repositorio, permiso Contents: Read and write). Funciona en cualquier sitio, también en la vista previa.
+#  - «Sign In with GitHub»: en Netlify, tras crear una OAuth App de GitHub y añadirla en
+#    Netlify → Site configuration → Access & security → OAuth → GitHub.
+backend:
+  name: github
+  repo: Fersenriks/sitio-web-estudio
+  # Rama de trabajo actual. Cámbiala a main cuando el sitio se publique desde main.
+  branch: site/es-v1
+  commit_messages:
+    create: 'Blog: nuevo artículo «{{slug}}»'
+    update: 'Blog: editar «{{slug}}»'
+    delete: 'Blog: borrar «{{slug}}»'
+    uploadMedia: 'Blog: subir imagen {{path}}'
+    deleteMedia: 'Blog: borrar imagen {{path}}'
+
+site_url: https://tesela.netlify.app
+
+# Imágenes subidas desde el panel
+media_folder: public/img/blog
+public_folder: /img/blog
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog_es
+    label: Blog (español)
+    label_singular: Artículo
+    description: Artículos en /blog/. La dirección del artículo sale del campo «Dirección (slug)».
+    folder: src/pages/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.slug}}'
+    identifier_field: title
+    summary: '{{title}} · {{date}}{{draft | ternary(" · BORRADOR", "")}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Borradores, field: draft, pattern: true }
+    preview_path: /blog/{{slug}}/
+    fields:
+      - { name: layout, widget: hidden, default: ../../layouts/Post.astro }
+      - { name: title, label: Título, widget: string }
+      - name: slug
+        label: Dirección (slug)
+        widget: string
+        hint: 'Parte final de la URL, en minúsculas y con guiones, p. ej. «precio-tienda-online». No se cambia después de publicar.'
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Solo minúsculas, números y guiones']
+      - { name: seoTitle, label: Título para Google (opcional), widget: string, required: false, hint: 'Hasta ~55 caracteres. Si lo dejas vacío se usa el título.' }
+      - { name: description, label: Descripción para Google, widget: text, hint: '140–160 caracteres. Aparece en los resultados de búsqueda.' }
+      - { name: date, label: Fecha de publicación, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY }
+      - { name: updated, label: Fecha de actualización (opcional), widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY, required: false }
+      - { name: summary, label: Resumen, widget: text, hint: 'Una o dos frases al principio del artículo. Empieza en minúscula: va detrás de «En resumen:».' }
+      - { name: cover, label: Imagen de portada (opcional), widget: image, required: false }
+      - { name: coverAlt, label: Texto alternativo de la portada, widget: string, required: false }
+      - { name: draft, label: Borrador, widget: boolean, default: false, required: false, hint: 'Un borrador no sale en la lista del blog, ni en el sitemap, y Google no lo indexa.' }
+      - { name: body, label: Texto, widget: markdown }
+
+  - name: blog_en
+    label: Blog (English)
+    label_singular: Article
+    description: Artículos en /en/blog/.
+    folder: src/pages/en/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.slug}}'
+    identifier_field: title
+    summary: '{{title}} · {{date}}{{draft | ternary(" · DRAFT", "")}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    preview_path: /en/blog/{{slug}}/
+    fields:
+      - { name: layout, widget: hidden, default: ../../../layouts/Post.astro }
+      - { name: title, label: Title, widget: string }
+      - name: slug
+        label: URL (slug)
+        widget: string
+        hint: 'Last part of the URL, lowercase with hyphens. Do not change it after publishing.'
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only']
+      - name: es
+        label: Versión en español
+        widget: relation
+        collection: blog_es
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: 'El mismo artículo en español: así el selector de idioma y Google enlazan las dos versiones.'
+      - { name: seoTitle, label: Title for Google (optional), widget: string, required: false }
+      - { name: description, label: Description for Google, widget: text }
+      - { name: date, label: Publication date, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY }
+      - { name: updated, label: Updated (optional), widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY, required: false }
+      - { name: summary, label: Summary, widget: text, hint: 'Starts lowercase: it follows «In short:».' }
+      - { name: cover, label: Cover image (optional), widget: image, required: false }
+      - { name: coverAlt, label: Cover alt text, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: blog_ru
+    label: Blog (русский)
+    label_singular: Статья
+    description: Artículos en /ru/blog/.
+    folder: src/pages/ru/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.slug}}'
+    identifier_field: title
+    summary: '{{title}} · {{date}}{{draft | ternary(" · ЧЕРНОВИК", "")}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Черновики, field: draft, pattern: true }
+    preview_path: /ru/blog/{{slug}}/
+    fields:
+      - { name: layout, widget: hidden, default: ../../../layouts/Post.astro }
+      - { name: title, label: Title, widget: string }
+      - name: slug
+        label: URL (slug)
+        widget: string
+        hint: 'Last part of the URL, lowercase with hyphens. Do not change it after publishing.'
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only']
+      - name: es
+        label: Versión en español
+        widget: relation
+        collection: blog_es
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: 'El mismo artículo en español: así el selector de idioma y Google enlazan las dos versiones.'
+      - { name: seoTitle, label: Title for Google (optional), widget: string, required: false }
+      - { name: description, label: Description for Google, widget: text }
+      - { name: date, label: Publication date, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY }
+      - { name: updated, label: Updated (optional), widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY, required: false }
+      - { name: summary, label: Summary, widget: text, hint: 'Starts lowercase: it follows «Коротко:».' }
+      - { name: cover, label: Cover image (optional), widget: image, required: false }
+      - { name: coverAlt, label: Cover alt text, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: blog_uk
+    label: Blog (українська)
+    label_singular: Стаття
+    description: Artículos en /uk/blog/.
+    folder: src/pages/uk/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.slug}}'
+    identifier_field: title
+    summary: '{{title}} · {{date}}{{draft | ternary(" · ЧЕРНЕТКА", "")}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Чернетки, field: draft, pattern: true }
+    preview_path: /uk/blog/{{slug}}/
+    fields:
+      - { name: layout, widget: hidden, default: ../../../layouts/Post.astro }
+      - { name: title, label: Title, widget: string }
+      - name: slug
+        label: URL (slug)
+        widget: string
+        hint: 'Last part of the URL, lowercase with hyphens. Do not change it after publishing.'
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only']
+      - name: es
+        label: Versión en español
+        widget: relation
+        collection: blog_es
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: 'El mismo artículo en español: así el selector de idioma y Google enlazan las dos versiones.'
+      - { name: seoTitle, label: Title for Google (optional), widget: string, required: false }
+      - { name: description, label: Description for Google, widget: text }
+      - { name: date, label: Publication date, widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY }
+      - { name: updated, label: Updated (optional), widget: datetime, time_format: false, format: YYYY-MM-DD, date_format: DD.MM.YYYY, required: false }
+      - { name: summary, label: Summary, widget: text, hint: 'Starts lowercase: it follows «Коротко:».' }
+      - { name: cover, label: Cover image (optional), widget: image, required: false }
+      - { name: coverAlt, label: Cover alt text, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false }
+      - { name: body, label: Text, widget: markdown }

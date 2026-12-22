@@ -1,0 +1,40 @@
+---
+// Textos: src/data/pages/Demo.ts
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Summary from '../components/Summary.astro';
+import { LINKS } from '../config';
+import { hl } from '../lib/hl';
+import { TEXTS } from '../data/pages/Demo';
+import { langOf, route } from '../i18n';
+
+const lang = langOf(Astro.url);
+const x = TEXTS[lang];
+const r = (p: string) => route(lang, p);
+---
+<Base
+  title={x.title}
+  description={x.description}
+  breadcrumbs={[{ name: x.name, href: r('/presupuesto/') }]}
+>
+  <div class="glow glow-v" style="width:520px;height:520px;left:-240px;top:120px;opacity:.4" aria-hidden="true"></div>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
+  <section class="container intro" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <div class="stack" style="flex:1 1 420px">
+      <Breadcrumbs items={[{ name: x.name }]} />
+      <p class="lbl lbl-accent">{x.label}</p>
+      <h1 class="d" style="font-size:clamp(34px,5vw,50px);line-height:1.1;letter-spacing:-0.03em" set:html={hl(x.h1)} />
+      <p class="lead">{x.lead}</p>
+      <Summary>{x.summary}</Summary>
+      <ul class="checks">
+        {x.checks.map((c) => <li>{c}</li>)}
+      </ul>
+      <div class="row">
+        <a href={LINKS.whatsapp(x.waText)} class="btn btn-outline" target="_blank" rel="noopener">{x.wa} <span class="arr" aria-hidden="true">↗</span></a>
+        <a href={LINKS.telegram} class="btn btn-outline" target="_blank" rel="noopener">Telegram <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div style="flex:1 1 480px"><ContactForm name="demo" title={x.formTitle} /></div>
+  </section>
+</Base>

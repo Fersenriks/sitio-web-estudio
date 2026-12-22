@@ -1,0 +1,141 @@
+---
+// Visor de PDF en un <dialog>. Se abre desde cualquier botón con data-pdf-open.
+import { langOf, route, UI } from '../i18n';
+const lang = langOf(Astro.url);
+const t = UI[lang].pdf;
+---
+<dialog class="pdfv" aria-labelledby="pdfv-title">
+  <div class="pdfv-box">
+    <div class="pdfv-bar">
+      <div class="pdfv-meta">
+        <span id="pdfv-title" class="pdfv-title"></span>
+        <span class="lbl pdfv-tags" style="font-size:11px"></span>
+      </div>
+      <div class="pdfv-group">
+        <button type="button" class="pdfv-btn" data-act="prev" aria-label={t.prev}>‹</button>
+        <span class="pdfv-count" aria-live="polite"><span data-page>1</span> / <span data-pages>–</span></span>
+        <button type="button" class="pdfv-btn" data-act="next" aria-label={t.next}>›</button>
+      </div>
+      <div class="pdfv-group">
+        <button type="button" class="pdfv-btn" data-act="out" aria-label={t.out}>−</button>
+        <span class="pdfv-count"><span data-zoom>100</span>%</span>
+        <button type="button" class="pdfv-btn" data-act="in" aria-label={t.in}>+</button>
+      </div>
+      <button type="button" class="pdfv-close" data-act="close" aria-label={t.close}>×</button>
+    </div>
+    <div class="pdfv-stage">
+      <canvas aria-label={t.canvas}></canvas>
+      <p class="pdfv-empty muted" hidden>{t.empty}</p>
+      <p class="pdfv-loading muted" hidden>{t.loading}</p>
+    </div>
+    <div class="pdfv-foot">
+      <span class="small muted pdfv-summary"></span>
+      <a href={route(lang, '/presupuesto/')} class="btn btn-primary" style="min-height:44px">{t.cta}</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Build «legacy»: compatible con navegadores algo más antiguos (Safari, Chrome no actualizados).
+  import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
+  import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+  const dlg = document.querySelector<HTMLDialogElement>('.pdfv')!;
+  const canvas = dlg.querySelector('canvas')!;
+  // Sin descarga: tampoco «Guardar imagen como…» con clic derecho.
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  const $ = (s: string) => dlg.querySelector<HTMLElement>(s)!;
+  let doc: pdfjs.PDFDocumentProxy | null = null;
+  let page = 1;
+  let zoom = 100;
+  let task: pdfjs.RenderTask | null = null;
+
+  async function render() {
+    if (!doc) return;
+    $('[data-page]').textContent = String(page);
+    $('[data-zoom]').textContent = String(zoom);
+    const p = await doc.getPage(page);
+    const stage = $('.pdfv-stage');
+    const base = p.getViewport({ scale: 1 });
+    const fit = (stage.clientWidth - 32) / base.width;
+    const scale = fit * (zoom / 100);
+    // Las páginas largas (webs completas) pueden superar el límite de tamaño de canvas
+    // (≈16,7 Mpx en Safari/iOS): bajamos la densidad lo justo para no pasarnos.
+    const MAX_PX = 16_000_000;
+    const css = base.width * scale * base.height * scale;
+    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, Math.sqrt(MAX_PX / css)));
+    const vp = p.getViewport({ scale: scale * dpr });
+    canvas.width = vp.width;
+    canvas.height = vp.height;
+    canvas.style.width = `${vp.width / dpr}px`;
+    canvas.style.height = `${vp.height / dpr}px`;
+    task?.cancel();
+    task = p.render({ canvas, viewport: vp });
+    try { await task.promise; } catch { /* cancelado */ }
+  }
+
+  async function open(btn: HTMLElement) {
+    const { pdf, title, tags, summary } = btn.dataset;
+    $('.pdfv-title').textContent = title ?? '';
+    $('.pdfv-tags').textContent = `${tags ?? ''} · PDF`;
+    $('.pdfv-summary').textContent = summary ?? '';
+    page = 1; zoom = 100; doc = null;
+    canvas.hidden = true;
+    $('.pdfv-empty').hidden = !!pdf;
+    dlg.showModal();
+    if (!pdf) { $('[data-pages]').textContent = '–'; return; }
+    $('.pdfv-loading').hidden = false;
+    try {
+      doc = await pdfjs.getDocument({ url: pdf }).promise;
+      $('[data-pages]').textContent = String(doc.numPages);
+      canvas.hidden = false;
+      await render();
+    } catch (err) {
+      console.error('[pdf-viewer]', err);
+      $('.pdfv-empty').hidden = false;
+    } finally {
+      $('.pdfv-loading').hidden = true;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-pdf-open]').forEach((b) => b.addEventListener('click', () => open(b)));
+  // Enlace directo a un diseño: /portfolio/#fontaneros-valencia
+  const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1))?.querySelector<HTMLElement>('[data-pdf-open]');
+  if (linked) open(linked);
+  dlg.addEventListener('click', (e) => {
+    const act = (e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;
+    if (e.target === dlg || act === 'close') return dlg.close();
+    if (!doc || !act) return;
+    if (act === 'prev' && page > 1) page--;
+    else if (act === 'next' && page < doc.numPages) page++;
+    else if (act === 'in') zoom = Math.min(200, zoom + 25);
+    else if (act === 'out') zoom = Math.max(50, zoom - 25);
+    else return;
+    render();
+  });
+  dlg.addEventListener('keydown', (e) => {
+    if (!doc) return;
+    if (e.key === 'ArrowRight' && page < doc.numPages) { page++; render(); }
+    if (e.key === 'ArrowLeft' && page > 1) { page--; render(); }
+  });
+  let t: number | undefined;
+  window.addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(() => dlg.open && render(), 150); });
+</script>
+
+<style>
+  .pdfv { width: min(1180px, calc(100vw - 24px)); height: min(1000px, calc(100dvh - 24px)); max-width: none; max-height: none; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--text); overflow: hidden; }
+  .pdfv::backdrop { background: rgba(10, 10, 10, 0.88); }
+  .pdfv-box { display: flex; flex-direction: column; height: 100%; }
+  .pdfv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .pdfv-meta { flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .pdfv-title { font-size: 17px; font-weight: 600; }
+  .pdfv-group { display: flex; align-items: center; gap: 8px; }
+  .pdfv-btn, .pdfv-close { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-size: 18px; }
+  .pdfv-close { border: 0; background: var(--text); color: var(--on-accent); font-size: 22px; }
+  .pdfv-count { font-size: 15px; min-width: 56px; text-align: center; }
+  .pdfv-stage { flex: 1; min-height: 0; overflow: auto; background: #0e0e0e; padding: 16px; display: flex; justify-content: center; align-items: flex-start; }
+  .pdfv-stage canvas { border-radius: 6px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); max-width: none; }
+  .pdfv-empty, .pdfv-loading { align-self: center; margin: auto; max-width: 420px; text-align: center; }
+  .pdfv-foot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; }
+</style>

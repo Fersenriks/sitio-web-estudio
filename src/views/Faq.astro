@@ -1,0 +1,46 @@
+---
+// Textos: src/data/pages/Faq.ts
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqSchema } from '../lib/schema';
+import { hl } from '../lib/hl';
+import { DATA } from '../data';
+import { TEXTS } from '../data/pages/Faq';
+import { langOf, route } from '../i18n';
+
+const lang = langOf(Astro.url);
+const x = TEXTS[lang];
+const r = (p: string) => route(lang, p);
+const d = DATA[lang];
+const groups = [
+  { t: x.groups[0], items: d.faq },
+  { t: x.groups[1], items: d.kitFaq },
+];
+---
+<Base
+  title={x.title}
+  description={x.description}
+  breadcrumbs={[{ name: x.name, href: r('/preguntas-frecuentes/') }]}
+  schema={[faqSchema(groups.flatMap((g) => g.items))]}
+>
+  <div class="glow glow-a" style="width:480px;height:560px;right:-220px;top:-80px;opacity:.4" aria-hidden="true"></div>
+  <section class="container page-hero">
+    <div class="stack intro">
+      <Breadcrumbs items={[{ name: x.name }]} />
+      <p class="lbl lbl-accent">FAQ</p>
+      <h1 class="d display-l" set:html={hl(x.h1)} />
+      <p class="lead">{x.lead}</p>
+    </div>
+  </section>
+  {groups.map((g) => (
+    <section class="section-tight">
+      <div class="container split">
+        <h2 class="d" style="font-size:clamp(26px,3vw,34px);line-height:1.15">{g.t}</h2>
+        <FaqList items={g.items} />
+      </div>
+    </section>
+  ))}
+  <CtaBand />
+</Base>

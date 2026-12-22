@@ -1,0 +1,45 @@
+---
+import { BRAND, CONTACT, LINKS } from '../config';
+import { DATA } from '../data';
+import { langOf, route, UI } from '../i18n';
+const lang = langOf(Astro.url);
+const t = UI[lang];
+const services = DATA[lang].services;
+const svcBase = route(lang, '/servicios/');
+const kitHref = route(lang, '/servicios/rescate-web-kit-digital/');
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="glow glow-v" style="width:500px;height:300px;left:30%;bottom:-200px;opacity:.3" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="d gt" style="font-size:30px">{BRAND.name.toLowerCase()}</span>
+        <span class="subtle" style="line-height:1.6">{t.footerAbout}</span>
+      </div>
+      <nav class="footer-col" aria-labelledby="f-serv">
+        <h2 id="f-serv">{t.footerServices}</h2>
+        {services.map((s) => <a href={`${svcBase}${s.slug}/`}>{s.title}</a>)}
+        <a href={kitHref}>{t.kitRescue}</a>
+      </nav>
+      <nav class="footer-col" aria-labelledby="f-est">
+        <h2 id="f-est">{t.footerStudio}</h2>
+        {t.footerLinks.map(([href, label]) => <a href={route(lang, href)}>{label}</a>)}
+      </nav>
+      <div class="footer-col">
+        <h2>{t.footerContact}</h2>
+        <a href={LINKS.whatsapp(t.waText)} rel="noopener" target="_blank">WhatsApp</a>
+        <a href={LINKS.telegram} rel="noopener" target="_blank">Telegram</a>
+        <a href={LINKS.email}>{CONTACT.email}</a>
+        <span class="subtle">{t.hours}</span>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© {year} {BRAND.name}</span>
+      {t.legalLinks.map(([href, label]) => <a href={route(lang, href)}>{label}</a>)}
+      <a href="/sitemap-index.xml">{t.sitemap}</a>
+    </div>
+  </div>
+</footer>

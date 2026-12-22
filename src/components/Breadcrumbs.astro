@@ -1,0 +1,15 @@
+---
+import { langOf, route, UI } from '../i18n';
+interface Props { items: { name: string; href?: string }[] }
+const { items } = Astro.props;
+const lang = langOf(Astro.url);
+const t = UI[lang];
+---
+<nav class="breadcrumbs" aria-label={t.crumbsAria}>
+  <ol>
+    <li><a href={route(lang, '/')}>{t.home}</a></li>
+    {items.map((it) => (
+      <li>{it.href ? <a href={it.href}>{it.name}</a> : <span aria-current="page">{it.name}</span>}</li>
+    ))}
+  </ol>
+</nav>
